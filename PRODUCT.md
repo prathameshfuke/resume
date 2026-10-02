@@ -34,7 +34,7 @@ Visitors arrive from LinkedIn, GitHub, application portals, or cold email links.
 Existing surface:
 - React 19 SPA with React Router v7, Vite 7, Tailwind CSS v4, Three.js / React Three Fiber, Framer Motion, and Lucide icons.
 - **Landing Page (`/`)**: 3D astronomical scene with procedural black hole, glowing accretion disk, and orbiting planetary section markers. Strictly preserved and protected.
-- **Interior Portfolio (`/portfolio`)**: Cybernetic Developer Studio hub featuring comfortable editorial typography (Plus Jakarta Sans + Inter), Linear/Raycast luxury dark aesthetic, and interactive slide-out technical dossiers (`ProjectDossierDrawer.jsx`).
+- **Interior Portfolio (`/portfolio`)**: Precision Systems Studio hub featuring architectural typography (Space Grotesk + Outfit / Geist / JetBrains Mono), luxury dark aesthetic with dynamic cursor spotlight physics (`SpotlightCard.jsx`), bespoke visual telemetry previews (`ProjectTelemetryVisuals.jsx`), semester SGPA progression visualizer (`SGPATrajectoryChart.jsx`), and interactive slide-out technical dossiers (`ProjectDossierDrawer.jsx`).
 - **Production Experience**: ~1.2 years of real engineering and research internships (VenXR, AIGenity/Datasmith AI, Kombai, Infosys Springboard, Multiverz, Nelviq, Ruvah, IUCAA). Graduating in 2027.
 - **Document Links**: Strictly labeled "View CV" / "CV".
 
