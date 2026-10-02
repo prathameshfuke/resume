@@ -67,7 +67,7 @@ Writing rules (binding):
   3. AI Fluency Framework and Foundations: `https://verify.skilljar.com/c/9gf2un6427s6`
   4. AI Fluency for Builders: `https://academy.claude.com/verify/a78aff1c18abffbfd7fe087ed523b2d3`
 - **Cloud & Industry Accreditations**:
-  - Google Cloud: 47 Skill Badges (Vertex AI, Kubernetes, BigQuery ML).
+  - Google Cloud: 47 Skill Badges (Vertex AI, Kubernetes, BigQuery ML): `https://www.skills.google/public_profiles/51593f1b-e3d7-4e4d-bdea-9322678914bd`
   - Oracle Cloud AI Foundations (1Z0-1122-25, Credential 102972266OCI25AICFA).
   - Infosys Springboard AI/ML: 15 certifications.
 - **Hackathons & Competitions**:

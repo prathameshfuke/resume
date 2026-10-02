@@ -345,7 +345,7 @@ export const resumeData = {
         { title: 'Anthropic: AI Fluency Framework and Foundations', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/9gf2un6427s6' },
         { title: 'Anthropic: AI Fluency for Builders', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a78aff1c18abffbfd7fe087ed523b2d3' },
         { title: 'Oracle Cloud AI Foundations (1Z0-1122-25)', description: 'Credential 102972266OCI25AICFA.', year: '2025' },
-        { title: 'Google Cloud: 47 Skill Badges', description: 'Vertex AI, Kubernetes, BigQuery ML, and more.', year: '2025' },
+        { title: 'Google Cloud: 47 Skill Badges', description: 'Vertex AI, Kubernetes, BigQuery ML, and more.', year: '2025', verifyLink: 'https://www.skills.google/public_profiles/51593f1b-e3d7-4e4d-bdea-9322678914bd' },
         { title: 'Infosys Springboard AI/ML', description: '15 certifications.', year: '2025' }
     ],
 
