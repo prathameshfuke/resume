@@ -23,3 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 user_name_temp.txt
+
+# Agent and AI assistant local directories
+.agent/
+.claude/
+.gemini/
+.impeccable/

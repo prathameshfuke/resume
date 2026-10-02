@@ -1,30 +1,9 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/SpaceGrotesk-Regular.woff2') format('woff2');
-  font-weight: 300 700;
-  font-style: normal;
-}
-
-@font-face {
   font-family: 'TT Commons Pro';
   src: url('/fonts/TTCommonsPro-Regular.otf') format('opentype');
   font-weight: 400;
-  font-style: normal;
-}
-
-/* Fallback for the TT Commons Pro demo/trial characters */
-@font-face {
-  font-family: 'Punctuation Fallback';
-  src: local('HelveticaNeue'), local('Helvetica Neue'), local('Helvetica'), local('Arial'), local('sans-serif');
-  unicode-range: U+0020-002F, U+003A-0040, U+005B-0060, U+007B-007E, U+2000-206F;
-}
-
-@font-face {
-  font-family: 'Helvetica Bold';
-  src: url('/fonts/Helvetica-Bold.ttf') format('truetype');
-  font-weight: 700;
   font-style: normal;
 }
 
@@ -39,26 +18,67 @@
   --color-neutral-300: #d4d4d4;
   --color-neutral-200: #e5e5e5;
   
-  --font-mono: 'Space Grotesk', monospace;
-  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-heading: 'Helvetica Bold', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  --font-sans: 'Outfit', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Space Grotesk', var(--font-sans);
+  --font-display: 'Space Grotesk', var(--font-sans);
 
-  /* Space / cosmic theme tokens */
+  /* Space / cosmic theme tokens (landing page) */
   --color-cosmic-violet: #7C3AED;
   --color-cosmic-indigo: #4F46E5;
   --color-cosmic-purple-dim: rgba(139, 92, 246, 0.3);
   --color-glass-front: rgba(15, 15, 30, 0.7);
   --color-glass-back: rgba(25, 20, 50, 0.85);
+
+  /* Cybernetic Studio theme tokens */
+  --color-cyber-dark: #07080b;
+  --color-cyber-surface: #0e121a;
+  --color-cyber-elevated: #151b26;
+  --color-cyber-border: rgba(255, 255, 255, 0.08);
+  --color-cyber-mint: #00f59b;
+  --color-cyber-mint-dim: rgba(0, 245, 155, 0.12);
+  --color-cyber-violet: #818cf8;
+  --color-cyber-violet-dim: rgba(129, 140, 248, 0.12);
+  --color-cyber-cyan: #38bdf8;
+  --color-cyber-cyan-dim: rgba(56, 189, 248, 0.12);
+  --color-cyber-amber: #fbbf24;
+  --color-cyber-amber-dim: rgba(251, 191, 36, 0.12);
+
+  /* Backward compatibility tokens */
+  --color-console-dark: #07080b;
+  --color-console-panel: #0e121a;
+  --color-console-border: rgba(255, 255, 255, 0.08);
+  --color-phosphor-green: #00f59b;
+  --color-phosphor-green-dim: rgba(0, 245, 155, 0.12);
+  --color-console-amber: #fbbf24;
+  --color-console-amber-dim: rgba(251, 191, 36, 0.12);
+  --color-signal-red: #ff4d4d;
+  --color-signal-red-dim: rgba(255, 77, 77, 0.15);
+  --color-ice-blue: #818cf8;
+  --color-ice-blue-dim: rgba(129, 140, 248, 0.15);
 }
 
 html {
-  background-color: #000000;
+  background-color: #07080b;
 }
 
 :root {
   font-family: var(--font-sans);
-  background-color: #0a0a0a;
-  color: #FAFAFA;
+  background-color: #07080b;
+  color: #f8fafc;
+
+  /* Cybernetic Studio theme custom properties */
+  --color-console-dark: #07080b;
+  --color-console-panel: #0e121a;
+  --color-console-border: rgba(255, 255, 255, 0.08);
+  --color-phosphor-green: #00f59b;
+  --color-phosphor-green-dim: rgba(0, 245, 155, 0.12);
+  --color-console-amber: #fbbf24;
+  --color-console-amber-dim: rgba(251, 191, 36, 0.12);
+  --color-signal-red: #ff4d4d;
+  --color-signal-red-dim: rgba(255, 77, 77, 0.15);
+  --color-ice-blue: #818cf8;
+  --color-ice-blue-dim: rgba(129, 140, 248, 0.15);
 }
 
 body {
@@ -335,3 +355,236 @@ body {
   padding: 3rem 0;
   width: 100%;
 }
+
+/* ═══════════════════════════════════════════
+   SECTION 6 — CONSOLE THEME (Portfolio Page)
+═══════════════════════════════════════════ */
+
+/* Console panel */
+.console-panel {
+  background: var(--color-console-panel);
+  border: 1px solid var(--color-console-border);
+  transition: border-color 0.2s ease;
+}
+.console-panel:hover {
+  border-color: rgba(0, 232, 123, 0.25);
+}
+
+/* Status LED */
+.status-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-neutral-700);
+  transition: all 0.4s ease;
+}
+.status-led-active {
+  background: var(--color-phosphor-green);
+  box-shadow: 0 0 6px var(--color-phosphor-green), 0 0 12px rgba(0, 232, 123, 0.3);
+}
+.status-led-amber {
+  background: var(--color-console-amber);
+  box-shadow: 0 0 6px var(--color-console-amber), 0 0 12px rgba(232, 198, 58, 0.3);
+}
+.status-led-red {
+  background: var(--color-signal-red);
+  box-shadow: 0 0 6px var(--color-signal-red), 0 0 12px rgba(255, 59, 59, 0.3);
+}
+
+/* Console section divider */
+.console-rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-console-border), transparent);
+}
+
+/* Readout value styling */
+.readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+/* Channel strip */
+.channel-strip {
+  border-left: 1px solid var(--color-console-border);
+  padding-left: 1rem;
+  position: relative;
+}
+.channel-strip::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-phosphor-green);
+  box-shadow: 0 0 8px rgba(0, 232, 123, 0.4);
+}
+
+/* Console text selection theming */
+.console-page ::selection {
+  background: rgba(0, 232, 123, 0.25);
+  color: #fff;
+}
+.console-page ::-moz-selection {
+  background: rgba(0, 232, 123, 0.25);
+  color: #fff;
+}
+
+/* Console focus ring */
+.console-page *:focus-visible {
+  outline: 2px solid var(--color-phosphor-green);
+  outline-offset: 2px;
+}
+
+/* Console link styling */
+.console-link {
+  color: var(--color-ice-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(142, 202, 255, 0.4);
+  transition: text-decoration-color 0.2s ease;
+}
+.console-link:hover {
+  text-decoration-color: var(--color-ice-blue);
+}
+
+/* ═══════════════════════════════════════════
+   CYBERNETIC DEVELOPER STUDIO UTILITIES
+   (Linear / Raycast luxury dark mode)
+═══════════════════════════════════════════ */
+
+/* Page container */
+.cyber-page, .console-page {
+  background-color: #07080b;
+  color: #f8fafc;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+.cyber-page::-webkit-scrollbar, .console-page::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+.cyber-page::-webkit-scrollbar-track, .console-page::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cyber-page::-webkit-scrollbar-thumb, .console-page::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+.cyber-page::-webkit-scrollbar-thumb:hover, .console-page::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Text selection theming */
+.cyber-page ::selection, .console-page ::selection {
+  background: rgba(0, 245, 155, 0.25);
+  color: #ffffff;
+}
+.cyber-page ::-moz-selection, .console-page ::-moz-selection {
+  background: rgba(0, 245, 155, 0.25);
+  color: #ffffff;
+}
+
+/* Focus ring */
+.cyber-page *:focus-visible, .console-page *:focus-visible {
+  outline: 2px solid #00f59b;
+  outline-offset: 2px;
+}
+
+/* Spotlight Card */
+.cyber-card, .console-panel {
+  position: relative;
+  background: #0d1017;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+.cyber-card:hover, .console-panel:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Filter pills */
+.cyber-filter, .console-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.cyber-filter:hover, .console-filter:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+}
+.cyber-filter-active, .console-filter-active {
+  background: rgba(0, 245, 155, 0.12);
+  border-color: rgba(0, 245, 155, 0.4);
+  color: #00f59b;
+}
+
+/* Metric chip */
+.cyber-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  background: rgba(0, 245, 155, 0.08);
+  border: 1px solid rgba(0, 245, 155, 0.25);
+  color: #00f59b;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════
+   PREMIUM MOTION & LIGHTING UTILITIES
+═══════════════════════════════════════════ */
+
+/* Shimmer button animation */
+@keyframes button-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.animate-shimmer {
+  animation: button-shimmer 2.8s infinite;
+}
+
+/* Timeline glow pulse */
+@keyframes timeline-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+.timeline-glow {
+  animation: timeline-pulse 3s ease-in-out infinite;
+}
+
+/* Custom scrollbar for dossiers & drawers */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+

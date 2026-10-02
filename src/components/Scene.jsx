@@ -19,11 +19,13 @@ export default function Scene({ onNavigate, mousePosition = { x: 0.5, y: 0.5 } }
                 dpr={[1, 2]}
                 resize={{ offsetSize: true }}
             >
-                <PerspectiveCamera makeDefault position={[0, 12, 28]} fov={55} />
+                <PerspectiveCamera makeDefault position={[0, 14, 32]} fov={54} />
                 <OrbitControls
                     enableZoom={false}
                     enablePan={false}
                     enableRotate={true}
+                    maxPolarAngle={Math.PI / 2 + 0.15}
+                    minPolarAngle={Math.PI / 6}
                 />
 
                 {/* Ambient fill */}

@@ -1,368 +1,400 @@
 export const resumeData = {
-    name: "Prathamesh Surendra Fuke",
-    role: "AI/ML Engineer | Generative AI | LLM Research",
-    resumeLink: "https://drive.google.com/file/d/1YUmV-TOoTW6kS7edxMDebwppdRjX0e8M/view?usp=sharing",
+    name: 'Prathamesh Surendra Fuke',
+    role: 'Full Stack Developer Intern at VenXR | AI/ML Engineer',
+    resumeLink: 'https://drive.google.com/file/d/1YUmV-TOoTW6kS7edxMDebwppdRjX0e8M/view?usp=sharing',
 
     personal: {
-        email: "prathameshfuke@icloud.com",
-        phone: "+91-7249371213",
-        location: "Pune, Maharashtra, India",
+        email: 'prathameshfuke@icloud.com',
+        phone: '+91-7249371213',
+        location: 'Kothrud, Pune, Maharashtra 411038',
         links: {
-            linkedin: "https://linkedin.com/in/prathamesh-fuke-094642282",
-            github: "https://github.com/prathameshfuke",
-            codeforces: "https://codeforces.com/profile/shuracodes"
+            linkedin: 'https://linkedin.com/in/prathamesh-fuke-094642282',
+            github: 'https://github.com/prathameshfuke',
+            codeforces: 'https://codeforces.com/profile/shuracodes',
+            portfolio: 'https://prathameshfukeresume.netlify.app',
+            gcp: 'https://www.skills.google/public_profiles/51593f1b-e3d7-4e4d-bdea-9322678914bd'
         },
-        oneLiner: "Building production AI systems - from agentic workflows and RAG pipelines to fine-tuned LLMs and applied ML research.",
-        bio: "3rd year B.E. student in Electronics and Telecommunication Engineering (Honours in Data Science) at MMCOE Pune. I spend most of my time building AI systems that actually ship. I am a Founding Engineer at Nelviq (formerly Seris Tech), an AI healthcare startup, and currently work as a Generative AI Engineer at Datasmith AI. Deeply curious about Game Theory, Computational Social Choice, and the mathematics of how intelligent systems make decisions."
+        oneLiner: 'Building production AI systems, from agentic workflows and RAG pipelines to fine-tuned LLMs and applied ML research.',
+        bio: 'Final-year B.E. student in Electronics and Telecommunication Engineering (Honours in Data Science) at MMCOE Pune. Full Stack Developer Intern at VenXR. Previously shipped a hybrid RAG pipeline that cut government document review by 95%, filed a patent on IoT healthcare hardware, and built graph-based fraud detection systems.'
     },
 
-    sections: [
+    experience: [
         {
-            id: 'experience',
-            name: 'Experience',
-            icon: 'Briefcase',
-            color: '#00E5FF', // cyan
-            lat: 0,
-            lon: 90,
-            orbitRadius: 7,
-            content: [
-                {
-                    company: 'Datasmith AI',
-                    role: 'Generative AI Intern',
-                    duration: 'Feb 2026 - Present',
-                    location: 'Hybrid, Pune',
-                    description: 'Architected a production hybrid RAG pipeline combining BM25 sparse retrieval and FAISS semantic embeddings using LangChain, reducing government tender document review from hours to under 3 minutes.',
-                    achievements: [
-                        'Architected a hybrid RAG pipeline (BM25 + FAISS) with LangChain, reducing tender document review time from hours to under 3 minutes.',
-                        'Fine-tuned and quantized LLMs (LLaMA, Mistral) using GGUF/GGML for zero-cost CPU inference without GPU infrastructure.',
-                        'Designed multi-turn agentic workflows using LangGraph with tool-calling agents and long-term memory.',
-                        'Evaluated end-to-end pipeline quality using RAGAS metrics.'
-                    ],
-                    skills: ['LangChain', 'LangGraph', 'FAISS', 'BM25', 'LLaMA', 'Mistral', 'GGUF', 'FastAPI', 'RAGAS']
-                },
-                {
-                    company: 'Kombai AI',
-                    role: 'Developer Advocate (Research & Evaluation)',
-                    duration: 'Jan 2026 - Feb 2026',
-                    location: 'Remote',
-                    description: 'Systematically evaluated Kombai\'s AI-to-frontend code generation agent for hallucinations, layout inconsistencies, and semantic drift.',
-                    achievements: [
-                        'Evaluated Kombai\'s AI-to-frontend generation agent for hallucinations and layout drifts.',
-                        'Designed adversarial prompt suites to stress-test agent robustness across forms, navigation, and tables.',
-                        'Produced structured evaluation reports mapping failure patterns to root causes.'
-                    ],
-                    skills: ['Prompt Engineering', 'LLM Evaluation', 'Frontend Systems']
-                },
-                {
-                    company: 'Infosys Springboard',
-                    role: 'AI/ML Research Intern & Team Lead',
-                    duration: 'Oct 2025 - Dec 2025',
-                    location: 'Remote',
-                    description: 'Led applied ML research on clinical data classification.',
-                    achievements: [
-                        'Built an ensemble stacking meta-learner (LightGBM) achieving 97.2% accuracy on imbalanced clinical data.',
-                        'Applied SHAP for post-hoc interpretability and feature attribution.',
-                        'Engineered Scikit-learn Pipelines with ColumnTransformer, cutting preprocessing code by 70%.'
-                    ],
-                    skills: ['Python', 'Scikit-learn', 'LightGBM', 'SHAP', 'Optuna', 'Pandas']
-                },
-                {
-                    company: 'Multiverz',
-                    role: 'Agentic AI Intern',
-                    duration: 'Nov 2025 - Dec 2025',
-                    location: 'Remote',
-                    description: 'Designed AgentBoard - a four-agent enterprise AI advisory system for a public listed company in Sri Lanka.',
-                    achievements: [
-                        'Orchestrated multi-agent system using LangGraph and CrewAI with hybrid RAG (vector DB + knowledge graph).',
-                        'Delivered board-ready strategic insights in under 30 minutes.'
-                    ],
-                    skills: ['LangGraph', 'CrewAI', 'Vector DB', 'Knowledge Graph', 'Python']
-                },
-                {
-                    company: 'Nelviq',
-                    role: 'Founding Engineer',
-                    duration: 'Aug 2025 - Present',
-                    location: 'Pune, Maharashtra',
-                    description: 'Founding Engineer of Nelviq (formerly Seris Tech), an AI healthcare startup building HealthSentinel and AgeWell.',
-                    achievements: [
-                        'Built stacking ensemble achieving 94% F1-score using Optuna TPE on imbalanced medical datasets.',
-                        'Built OCR + NER pipeline at 95% precision via async FastAPI.',
-                        'Designed end-to-end MLOps: MLflow tracking, automated versioning, drift detection, and retraining triggers.'
-                    ],
-                    skills: ['Python', 'FastAPI', 'MLflow', 'Optuna', 'spaCy', 'EasyOCR', 'Docker', 'Firebase']
-                },
-                {
-                    company: 'IUCAA',
-                    role: 'Research Intern',
-                    duration: 'May 2019',
-                    location: 'Pune, India',
-                    description: 'Contributed to planetary motion research (Mars Retrograde Motion) at the Inter-University Centre for Astronomy & Astrophysics.',
-                    achievements: [
-                        'Developed IoT-based instrumentation.',
-                        'Collaborated on computational problem-solving with senior faculty.'
-                    ],
-                    skills: ['Physics', 'IoT', 'Computational Analysis']
-                }
-            ]
+            company: 'VenXR',
+            role: 'Full Stack Developer Intern',
+            duration: 'Sep 2026 - Present',
+            location: 'Pune',
+            description: 'Current role. Details to be confirmed.',
+            achievements: [],
+            skills: [],
+            active: true
         },
         {
-            id: 'projects',
-            name: 'Projects',
-            icon: 'Rocket',
-            color: '#FFB300', // amber
-            lat: -30,
-            lon: 180,
-            orbitRadius: 13,
-            content: [
-                {
-                    title: 'ContextWeave',
-                    tags: ['AI/ML', 'Open Source'],
-                    description: 'A local-first, model-agnostic memory and context persistence layer for multi-agent AI systems. Built on SQLite with hybrid BM25 sparse + vector search, a FastAPI backend, and a D3.js force-directed knowledge graph viewer. Exposes 15 developer tools via a stdio FastMCP server with Claude Code hook automation (SessionStart, Pre/PostToolUse). Zero cloud dependency — runs entirely on your machine.',
-                    tech: ['SQLite', 'BM25', 'FastAPI', 'D3.js', 'FastMCP', 'Claude Code'],
-                    timeline: '2026',
-                    github: 'https://github.com/prathameshfuke/contextweave',
-                    demo: null
-                },
-                {
-                    title: 'TenderExtractPro',
-                    tags: ['AI/ML'],
-                    description: 'Hybrid RAG pipeline that extracts structured data from government tender documents. Combines BM25 sparse retrieval and FAISS semantic search with a GGUF-quantized LLaMA model for zero-cost CPU inference. FastAPI backend with structured JSON outputs and source-level citations. Achieved 85-90% accuracy and reduced document review time from hours to under 3 minutes.',
-                    tech: ['LangChain', 'BM25', 'FAISS', 'LLaMA', 'GGUF', 'FastAPI'],
-                    timeline: 'Feb 2026',
-                    github: 'https://github.com/prathameshfuke/TenderExtractPro',
-                    demo: null
-                },
-                {
-                    title: 'HealthSentinel',
-                    tags: ['AI/ML', 'Hackathon'],
-                    description: 'National finalist and 2nd place winner out of 120 teams at SIH 2025, Government of India. Medical NER system that detects diagnoses, medications, and symptoms from clinical text using fine-tuned bert-base-uncased with LoRA and PEFT adapters. Deployed via Firebase Cloud Functions with Firestore real-time database and a React Native mobile app with Redux Toolkit.',
-                    tech: ['BERT', 'LoRA/PEFT', 'HuggingFace', 'Firebase', 'React Native', 'Redux Toolkit'],
-                    timeline: 'Jan 2025',
-                    github: 'https://github.com/prathameshfuke/healthsentinel',
-                    demo: 'https://youtu.be/JUrta4EyUmA'
-                },
-                {
-                    title: 'AgeWell',
-                    tags: ['AI/ML', 'Web Dev'],
-                    description: 'Real-time elderly health monitoring platform using ESP32 sensors to track SpO2, heart rate, temperature, and blood pressure. Kalman filter sensor fusion reduces noise by 40%. Includes prescription OCR for automated medication management, AI anomaly detection, and WhatsApp and push alerts to caregivers. Dual interface for both elderly users and caregivers built with Flutter and FastAPI.',
-                    tech: ['TensorFlow', 'OpenCV', 'FastAPI', 'Flutter', 'ESP32', 'FreeRTOS', 'MQTT'],
-                    timeline: 'Jan 2025',
-                    github: 'https://github.com/prathameshfuke/agewell',
-                    demo: 'https://agewell-pi.vercel.app'
-                },
-                {
-                    title: 'ScoreSight',
-                    tags: ['AI/ML', 'Web Dev', 'Research'],
-                    description: 'End-to-end ML system predicting EPL match outcomes and season results. Uses 54 leakage-safe features with careful temporal splits, LightGBM and XGBoost ensemble. Achieves 97.2% classification accuracy and R² of 0.977 for score regression. Deployed as an interactive Streamlit app with clean visual dashboards.',
-                    tech: ['LightGBM', 'XGBoost', 'Scikit-learn', 'Pandas', 'Streamlit'],
-                    timeline: '2026',
-                    github: 'https://github.com/prathameshfuke/scoresight',
-                    demo: 'https://scoresight.streamlit.app'
-                },
-                {
-                    title: 'PrimeTrade',
-                    tags: ['AI/ML'],
-                    description: 'NLP sentiment analysis system correlating the Bitcoin Fear and Greed Index with trader performance across 10,000+ records. Reveals momentum and contrarian behavioral trading patterns through statistical analysis of market psychology.',
-                    tech: ['Python', 'NLP', 'Pandas', 'Statistical Analysis'],
-                    timeline: '2024',
-                    github: 'https://github.com/prathameshfuke/primetrade',
-                    demo: null
-                },
-                {
-                    title: 'FuelUp',
-                    tags: ['Web Dev'],
-                    description: 'Vehicle fuel tracking web app built with Next.js 14, TypeScript, Tailwind CSS, shadcn/ui, and Supabase with Google OAuth. Includes map integration via Leaflet.js and OpenStreetMap. Deployed on Vercel.',
-                    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Leaflet.js'],
-                    timeline: '2026',
-                    github: null,
-                    demo: null
-                },
-                {
-                    title: 'L_EXEC',
-                    tags: ['Research'],
-                    description: 'Custom PyTorch loss function that penalizes LOB predictions based on real trading execution costs including spread, queue depth, and fill probability. Trained on the FI-2010 benchmark with a DeepLOB backbone. Achieved a Sharpe ratio of 1.87 versus 1.24 baseline and +1.8% PnL improvement (p < 0.001). Validated using Diebold-Mariano tests. Submitted to arXiv (q-fin.TR).',
-                    tech: ['PyTorch', 'DeepLOB', 'FI-2010', 'NumPy', 'Statistical Testing'],
-                    timeline: '2026',
-                    github: 'https://github.com/prathameshfuke/quantres',
-                    demo: null
-                },
-                {
-                    title: 'DIPY — Diffusion MRI in Python',
-                    tags: ['Open Source'],
-                    description: 'Contributing to one of the leading scientific Python libraries for diffusion MRI processing and tractography. PR #3793 documenting the PAM5 file format was successfully merged. PR #3800 restructuring the QuickBundles clustering tutorial is currently in review.',
-                    tech: ['Python', 'Scientific Computing', 'MRI Processing'],
-                    timeline: '2026',
-                    github: 'https://github.com/dipy/dipy',
-                    demo: null
-                },
-                {
-                    title: 'FURY-GL — Scientific 3D Visualization',
-                    tags: ['Open Source'],
-                    description: 'Contributing to an OpenGL-based scientific visualization library. Fixed a Windows documentation build crash in apigen.py and resolved RST title underline warnings across release files.',
-                    tech: ['Python', 'OpenGL', '3D Visualization'],
-                    timeline: '2026',
-                    github: 'https://github.com/fury-gl/fury',
-                    demo: null
-                },
-                {
-                    title: 'GyanBit',
-                    tags: ['Hackathon'],
-                    description: 'DIY handheld game console kit designed to bring STEM education to children across India. Inspired by Hack Club\'s Sprig, priced at approximately ₹1,999 to stay accessible. Submitted to Toycathon with a full slide deck and pixel art visuals.',
-                    tech: ['Hardware', 'IoT', 'C++', 'STEM Education'],
-                    timeline: '2024',
-                    github: null,
-                    demo: null
-                }
-            ]
+            company: 'AIGenity (formerly Datasmith AI)',
+            role: 'Generative AI Engineer Intern',
+            duration: 'Feb 2026 - Aug 2026',
+            location: 'Hybrid, Pune',
+            description: 'Architected production RAG systems for government tender document processing. The company was called Datasmith AI during the internship and has since rebranded to AIGenity.',
+            achievements: [
+                'Reduced government tender document review time by over 95% (4+ hours to under 3 minutes per document) by architecting a production hybrid RAG pipeline combining BM25 and FAISS via LangChain with GGUF-quantized LLaMA and Mistral at zero GPU infrastructure cost.',
+                'Achieved 85 to 90% structured extraction accuracy across 50+ complex PDF types by designing a dedicated table extraction stage evaluated end to end with RAGAS (semantic similarity, answer relevance, factual correctness).',
+                'Engineered multi-turn stateful LangGraph agentic workflows with tool-calling, persistent memory and structured JSON output, served through a FastAPI backend with PostgreSQL storage and Redis caching.'
+            ],
+            skills: ['LangChain', 'LangGraph', 'FAISS', 'BM25', 'LLaMA', 'Mistral', 'GGUF', 'FastAPI', 'RAGAS', 'PostgreSQL', 'Redis']
         },
         {
-            id: 'skills',
-            name: 'Skills',
-            icon: 'Cpu',
-            color: '#FF0055', // pink
-            lat: 30,
-            lon: 0,
-            orbitRadius: 8.5,
-            content: {
-                programming: ['Python', 'SQL', 'C++', 'JavaScript', 'TypeScript'],
-                ml_ai: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'LightGBM', 'HuggingFace', 'BERT', 'LoRA/PEFT', 'SHAP', 'Optuna', 'YOLOv5'],
-                gen_ai_rag: ['Model Context Protocol (MCP)', 'AI Fluency', 'LangChain', 'LangGraph', 'CrewAI', 'FAISS', 'BM25', 'LLaMA', 'Mistral', 'GGUF Quantization', 'Prompt Engineering', 'RAGAS'],
-                mlops_cloud: ['MLflow', 'FastAPI', 'Docker', 'GCP (47 Badges)', 'Vertex AI', 'BigQuery ML', 'Firebase', 'PostgreSQL', 'MongoDB', 'Redis'],
-                frontend: ['React', 'React Native', 'Flutter', 'TypeScript', 'HTML/CSS']
-            }
+            company: 'Kombai',
+            companyLocation: 'San Francisco, CA',
+            role: 'Developer Advocate, Research and Evaluation',
+            duration: 'Jan 2026 - Feb 2026',
+            location: 'Remote',
+            description: 'Evaluated an AI-to-frontend code generation agent for reliability and accuracy.',
+            achievements: [
+                'Identified and documented 3 major failure categories (hallucinations, layout drift, CSS misattribution) across 100+ test cases by building adversarial prompt suites against an AI-to-frontend code generation agent.',
+                'Produced structured root-cause taxonomy reports that informed pipeline improvements.'
+            ],
+            skills: ['Prompt Engineering', 'LLM Evaluation', 'Frontend Systems']
         },
         {
-            id: 'education',
-            name: 'Education',
-            icon: 'GraduationCap',
-            color: '#a485ff', // purple
-            lat: 0,
-            lon: -90,
-            orbitRadius: 16,
-            content: {
-                degree: {
-                    name: 'B.E. Electrical & Electronics Engineering (Honours: Data Science)',
-                    university: "Marathwada Mitra Mandal's College of Engineering (MMCOE)",
-                    location: 'Pune, Maharashtra',
-                    year: '2023 - 2027',
-                    cgpa: '9.45',
-                    highlight: 'Top 0.1% of class | Rank 1 in two consecutive academic years | Sem breakdown: 9.59 - 9.50 - 8.86 - 10.00 - 9.29'
-                },
-                secondary: [
-                    {
-                        name: 'Higher Secondary Certificate (HSC)',
-                        institution: 'Abasaheb Garware College, Pune',
-                        year: '2023',
-                        score: '80%'
-                    },
-                    {
-                        name: 'Secondary School Certificate (SSC)',
-                        institution: "Bharatiya Vidya Bhavan's",
-                        year: '2021',
-                        score: '92%'
-                    }
-                ],
-                certifications: [
-                    'AI Fluency: Framework & Foundations — Anthropic (Credential ID: 9gf2un6427s6-1779906184)',
-                    'Introduction to Model Context Protocol (MCP) — Anthropic (Credential ID: 65opg2ksk5qv)',
-                    'Introduction to Project Management with ClickUp — Coursera (Credential ID: V9DPOYCJLX7N)',
-                    'Production Certificates Certificate (AI Agents) — Multiverz (Credential ID: 0d7256fe7b7c4d69b78ea89154d335fe)',
-                    'Oracle Cloud Infrastructure 2025 AI Foundations Associate (1Z0-1122-25)',
-                    'Infosys Springboard - 10 AI/ML Certifications (DL, NLP, CV, GenAI, RPA)',
-                    'Google Cloud - 47 Badges (Vertex AI MLOps, Responsible AI, BQ ML, K8s, DE)',
-                    'Advanced Python (Udemy)',
-                    'Advanced C++ (IIT Bombay Spoken Tutorial)',
-                    'Networking Basics (Cisco)'
-                ]
-            }
+            company: 'Infosys Springboard',
+            role: 'AI/ML Intern',
+            duration: 'Oct 2025 - Dec 2025',
+            location: 'Remote',
+            description: 'Led a team of 5 on applied ML research. Built ScoreSight, an EPL match and season outcome predictor.',
+            achievements: [
+                'Led a team of 5 on applied ML research and built ScoreSight, an EPL match and season outcome predictor, with 54 leakage-safe features, strict temporal train-test splits and a LightGBM and XGBoost ensemble. Result: 97.2% accuracy for league winner classification and R-squared of 0.977 for score regression.',
+                'Reduced preprocessing code by 70% across 10 MLflow-tracked experiments by designing reusable Scikit-learn pipelines with ColumnTransformer.',
+                'Applied SHAP for post-hoc interpretability in publication-ready visuals for senior researchers.',
+                'Completed 15 AI/ML certifications (90% on the AI Primer test).'
+            ],
+            skills: ['Python', 'Scikit-learn', 'LightGBM', 'XGBoost', 'SHAP', 'Optuna', 'MLflow', 'Pandas']
         },
         {
-            id: 'achievements',
-            name: 'Achievements',
-            icon: 'Trophy',
-            color: '#00ff88', // green
-            lat: 50,
-            lon: 45,
-            orbitRadius: 10,
-            content: [
-                {
-                    title: 'Patent: IoT-Enabled Automated Medicine Dispensing System for Elderly Care',
-                    description: 'Patent published under Application Number 202621035936 (Filed Mar 25, 2026). Filed a patent for an IoT-enabled automated medicine dispensing system designed specifically for elderly care, developed as part of the AgeWell platform. The system automates medication scheduling and dispensing using IoT hardware, reducing dependency on caregivers for routine medication management. Filed through Marathwada Mitra Mandal’s College of Engineering, Pune with the Office of the Controller General of Patents, Designs and Trade Marks, Government of India.'
-                },
-                {
-                    title: 'Smart India Hackathon 2025',
-                    description: '2nd / 120 teams, National Finals, Government of India.'
-                },
-                {
-                    title: 'Academic Rank 1',
-                    description: 'Rank 1 at MMCOE for two consecutive academic years (Top 3 across all semesters).'
-                },
-                {
-                    title: 'Codeforces Expert',
-                    description: 'Attained a 1600+ rating (Handle: shuracodes) proving advanced algorithmic problem solving.'
-                },
-                {
-                    title: 'Google Cloud Power User',
-                    description: 'Achieved 47 Skill Badges encompassing Vertex AI, Kubernetes, and BigQuery ML.'
-                }
-            ]
+            company: 'Multiverz',
+            role: 'Agentic AI Intern',
+            duration: 'Nov 2025 - Dec 2025',
+            location: 'Remote',
+            description: 'Designed a multi-agent enterprise advisory platform for a Sri Lankan listed company.',
+            achievements: [
+                'Delivered board-ready strategic insights in under 30 minutes by designing AgentBoard, a 4-agent enterprise advisory platform (Growth, Strategy and Ops, ESG, M&A) for a Sri Lankan listed company, orchestrated with LangGraph and CrewAI over a hybrid RAG layer combining a vector database and a knowledge graph.'
+            ],
+            skills: ['LangGraph', 'CrewAI', 'Vector DB', 'Knowledge Graph', 'Python']
         },
         {
-            id: 'open_source',
-            name: 'Open Source',
-            icon: 'Globe',
-            color: '#00E5FF', // cyan
-            lat: 60,
-            lon: -45,
-            orbitRadius: 14.5,
-            content: [
-                {
-                    title: 'DIPY - Diffusion MRI in Python',
-                    link: 'https://github.com/dipy/dipy',
-                    description: 'Contributions to diffusion MRI processing, tractography workflows, and scientific computing utilities.'
-                },
-                {
-                    title: 'FURY-GL - Scientific 3D Visualization',
-                    link: 'https://github.com/fury-gl/fury',
-                    description: 'Contributions to OpenGL-based 3D scientific visualization components and rendering pipelines.'
-                }
-            ]
+            company: 'Nelviq',
+            role: 'Forward Deployed Engineer',
+            duration: 'Aug 2025 - Sep 2026',
+            location: 'Pune',
+            description: 'Built AgeWell (eldercare IoT health monitoring) and SAHA (agentic meeting intelligence). Patent filed with the Government of India.',
+            achievements: [
+                'AgeWell: eldercare IoT health monitoring platform. React + Vite frontend, Flask backend, Supabase (PostgreSQL), Groq and Gemini APIs for the LLM health assistant.',
+                'Real-time monitoring of SpO2, heart rate, temperature and blood pressure via ESP32 sensors over MQTT. Kalman filter sensor fusion cut sensor noise by 40%, with false caregiver alerts under 2% in production.',
+                'Prescription OCR at 95% accuracy, multi-channel emergency alerting (WhatsApp and push), caregiver-elder linking through 6-character codes, and medication dispensing hardware integration.',
+                'Government of India patent filed: App. No. 202621035936.',
+                'Top 300 of 3,000+ applicants at VibeCon 2026. Produced the MMRPS seed funding proposal and NDA.',
+                'SAHA: agentic meeting intelligence platform with multi-GPU inference, multilingual ASR, speaker diarisation, and semantic search.'
+            ],
+            skills: ['React', 'Vite', 'Flask', 'Supabase', 'ESP32', 'MQTT', 'Groq', 'Gemini', 'PyTorch']
         },
         {
-            id: 'interests',
-            name: 'Interests',
-            icon: 'Heart',
-            color: '#ff0055',
-            lat: 80,
-            lon: 0,
-            orbitRadius: 17.5,
-            content: [
-                'Quantitative Finance & Market Microstructure',
-                'Game Theory & Computational Social Choice',
-                'Generative AI & LLM Research',
-                'Behavioural AI & Human-AI Interaction',
-                'Competitive Programming'
-            ]
+            company: 'Ruvah',
+            role: 'Co-Founder',
+            duration: '2025 - Present',
+            location: 'Pune',
+            description: 'B2B creative-tech studio co-founded with Kashish Oswal.',
+            achievements: [
+                'Built the Ruvah website in React with IntersectionObserver scroll reveals, Framer Motion and a signature animated SVG "Breath Line" concept. Palette: burgundy and ice-mint.',
+                'Built a verified lead list for Pune outreach.'
+            ],
+            skills: ['React', 'Framer Motion', 'SVG Animation']
         },
         {
-            id: 'contact',
-            name: 'Contact',
-            icon: 'Mail',
-            color: '#FFB300', // amber
-            lat: -50,
-            lon: -45,
-            orbitRadius: 11.5,
-            content: {
-                email: "prathameshfuke@icloud.com",
-                phone: "+91-7249371213",
-                location: "Pune, Maharashtra, India",
-                links: {
-                    linkedin: "https://linkedin.com/in/prathamesh-fuke-094642282",
-                    github: "https://github.com/prathameshfuke",
-                    codeforces: "https://codeforces.com/profile/shuracodes"
-                },
-                availability: "Currently open to new opportunities and collaborations."
-            }
+            company: 'IUCAA',
+            role: 'Research Intern',
+            duration: 'May 2019',
+            location: 'Pune',
+            description: 'School Students Summer Programme at the Inter-University Centre for Astronomy and Astrophysics.',
+            achievements: [
+                'Studied Mars retrograde motion and its gravitational effects, developed IoT-based instrumentation, and worked with senior researchers on computational data analysis.'
+            ],
+            skills: ['Physics', 'IoT', 'Computational Analysis']
         }
-    ]
+    ],
+
+    projects: [
+        {
+            title: 'ARGUS',
+            subtitle: 'Abuse-Ring Graph-based User Sentinel',
+            tags: ['AI/ML', 'Web Dev'],
+            description: 'Graph-based collusion detection and analyst triage platform for merchant fraud prevention. Fraud rings are invisible to rule-based engines because each account looks legitimate on its own.',
+            details: [
+                'IDF-weighted multigraph where accounts are vertices and shared identifiers are edges (device 1.0, payment token 0.9, IP 0.7, billing or shipping address 0.5).',
+                'Louvain community detection (gamma 1.00) with a residual re-detection pass for tight sub-rings.',
+                '6-factor composite collusion score: graph density 30%, refund rate 25%, promo usage 20%, transaction velocity 10%, young account fraction 10%, edge type diversity 5%.',
+                'Threshold calibration: 0.50 gives 93.9% precision and 62.0% recall (31 rings, $1,325 review cost).',
+                'Dataset: 50,000 synthetic accounts, 587 fraud ring accounts, 50 injected rings, 2,508,209 transactions, 39,269 edges.',
+                'Analyst workstation: score cutoff slider, ranked triage queue, evidence dossier with 6-bar score decomposition, interactive network graph. 28 automated tests passing.'
+            ],
+            tech: ['Python', 'FastAPI', 'React 19', 'Cytoscape.js', 'NetworkX', 'Louvain', 'Docker'],
+            metrics: { precision: '93.9%', recall: '62.0%', rings: 31 },
+            github: 'https://github.com/prathameshfuke/argus',
+            demo: 'https://argus-ten-topaz.vercel.app',
+            year: '2026'
+        },
+        {
+            title: 'AgeWell',
+            subtitle: 'AI-Powered Elderly Health Monitoring Platform',
+            tags: ['AI/ML', 'Web Dev', 'IoT'],
+            description: 'Real-time elderly health monitoring platform using ESP32 sensors for SpO2, heart rate, temperature and blood pressure. Government of India patent filed.',
+            details: [
+                'React + Vite frontend, Flask backend, Supabase (PostgreSQL). Not Flutter, FastAPI or raw PostgreSQL.',
+                'Kalman filter sensor fusion cut sensor noise by 40%, with false caregiver alerts under 2% in production.',
+                'Prescription OCR at 95% accuracy, multi-channel emergency alerting, caregiver-elder linking through 6-character codes.',
+                'Patent App. No. 202621035936 (IoT-Enabled Automated Medicine Dispensing System).'
+            ],
+            tech: ['React', 'Vite', 'Flask', 'Supabase', 'ESP32', 'MQTT', 'Groq', 'Gemini'],
+            metrics: { ocrAccuracy: '95%', noiseReduction: '40%', falseAlerts: '<2%' },
+            github: 'https://github.com/prathameshfuke/agewell',
+            demo: 'https://agewell-pi.vercel.app',
+            patent: '202621035936',
+            year: '2025'
+        },
+        {
+            title: 'ScoreSight',
+            subtitle: 'EPL Match and Season Outcome Prediction',
+            tags: ['AI/ML', 'Research'],
+            description: 'End-to-end ML system predicting EPL match outcomes and season results. Built during the Infosys Springboard internship.',
+            details: [
+                '54 leakage-safe features with strict temporal train-test splits.',
+                'LightGBM and XGBoost ensemble: 97.2% classification accuracy, R-squared 0.977 for score regression.',
+                '10 MLflow-tracked experiments with reusable Scikit-learn pipelines.'
+            ],
+            tech: ['Python', 'LightGBM', 'XGBoost', 'Scikit-learn', 'Streamlit', 'MLflow'],
+            metrics: { accuracy: '97.2%', rSquared: '0.977' },
+            github: 'https://github.com/prathameshfuke/scoresight',
+            demo: 'https://scoresight.streamlit.app',
+            year: '2025'
+        },
+        {
+            title: 'TenderExtractPro',
+            subtitle: 'Production Hybrid RAG Pipeline',
+            tags: ['AI/ML'],
+            description: 'Hybrid retrieval pipeline for structured data extraction from government tender documents at zero infrastructure cost.',
+            details: [
+                'Hybrid retrieval: BM25 sparse + FAISS dense + dedicated table extraction.',
+                '85 to 90% accuracy on 50+ government tender PDF types.',
+                'GGUF-quantized LLaMA on CPU via FastAPI, structured JSON output with per-source citations.',
+                'Built-in RAGAS evaluation (semantic similarity, answer relevance, factual correctness).'
+            ],
+            tech: ['Python', 'LangChain', 'BM25', 'FAISS', 'LLaMA', 'GGUF', 'FastAPI', 'RAGAS'],
+            metrics: { accuracy: '85-90%', reviewTime: '<3 min' },
+            github: 'https://github.com/prathameshfuke/TenderExtractPro',
+            demo: null,
+            year: '2026'
+        },
+        {
+            title: 'L-EXEC',
+            subtitle: 'Execution-Aware Loss for Limit Order Book Prediction',
+            tags: ['Research'],
+            description: 'Custom PyTorch loss that penalises LOB price predictions by real execution costs (spread, queue depth, fill probability). Preprint in preparation; NOT published.',
+            details: [
+                'Sharpe 1.87 against a 1.24 CrossEntropy baseline, about +1.8% PnL and +0.5 Sharpe (p < 0.001).',
+                'Validated with Diebold-Mariano tests across 3 volatility regimes, with a full ablation over the 3 loss components.',
+                'Trained on the FI-2010 benchmark with a DeepLOB backbone.'
+            ],
+            tech: ['PyTorch', 'DeepLOB', 'FI-2010', 'NumPy', 'SciPy'],
+            metrics: { sharpe: '1.87', pnlImprovement: '+1.8%' },
+            github: 'https://github.com/prathameshfuke/quantres',
+            demo: null,
+            year: '2026'
+        },
+        {
+            title: 'ContextWeave',
+            subtitle: 'Persistent Agentic Memory Layer',
+            tags: ['AI/ML', 'Open Source'],
+            description: 'Local-first memory and knowledge graph for AI coding agents. Hybrid BM25 and vector search, cosine-similarity memory consolidation, 15 MCP tools, Claude Code integration.',
+            details: [
+                'SQLite (WAL mode), FTS5, sqlite-vec for hybrid search.',
+                '15 tools via FastMCP server with Pre/PostToolUse hooks.',
+                'Obsidian vault sync and D3.js force-directed knowledge graph viewer.'
+            ],
+            tech: ['Python', 'SQLite', 'FTS5', 'sqlite-vec', 'FastMCP', 'sentence-transformers'],
+            metrics: { tools: 15 },
+            github: 'https://github.com/prathameshfuke/contextweave',
+            demo: null,
+            year: '2026'
+        },
+        {
+            title: 'GyanBit',
+            subtitle: 'DIY 8-Bit STEM Game Console',
+            tags: ['Hackathon', 'IoT'],
+            description: 'Complete software stack for a STEM game console aimed at students aged 12 to 17. A working game takes about 10 lines of code.',
+            details: [
+                'C HAL, PIO assembly display driver, JS interpreter in 264KB RAM, and a bit.* API.',
+                'Judges Choice Special Award at HackSprint v7.0 (Toycathon 2026 category, 120+ teams).'
+            ],
+            tech: ['C', 'PIO Assembly', 'Raspberry Pi RP2040', 'JavaScript'],
+            metrics: { award: 'Judges Choice Special Award' },
+            github: null,
+            demo: null,
+            year: '2026'
+        },
+        {
+            title: 'HealthSentinel',
+            subtitle: 'Medical NER and Outbreak Detection',
+            tags: ['AI/ML', 'Hackathon'],
+            description: 'SIH 2025 semi-finalist, 2nd of 120 teams in the internal round.',
+            details: [
+                'bert-base-uncased fine-tuned with LoRA adapters: 95% precision on medical NER.',
+                '40% fewer trainable parameters, sub-500ms inference on Firebase Cloud Functions.',
+                'React Native app with Firestore real-time sync.'
+            ],
+            tech: ['Python', 'BERT', 'LoRA/PEFT', 'HuggingFace', 'Firebase', 'React Native', 'TypeScript'],
+            metrics: { precision: '95%', inferenceTime: '<500ms' },
+            github: 'https://github.com/prathameshfuke/healthsentinel',
+            demo: 'https://youtu.be/JUrta4EyUmA',
+            year: '2025'
+        },
+        {
+            title: 'AgentBoard',
+            subtitle: 'Multi-Agent Enterprise Advisory Platform',
+            tags: ['AI/ML'],
+            description: 'Built at Multiverz. 4-agent enterprise advisory system for a public listed company in Sri Lanka.',
+            details: [
+                'Growth, Strategy and Ops, ESG, and M&A agents orchestrated with LangGraph and CrewAI.',
+                'Hybrid RAG over vector database and knowledge graph.',
+                'Board-ready strategic insights in under 30 minutes.'
+            ],
+            tech: ['LangGraph', 'CrewAI', 'Vector DB', 'Knowledge Graph'],
+            metrics: { responseTime: '<30 min' },
+            github: null,
+            demo: null,
+            year: '2025'
+        },
+        {
+            title: 'PrimeTrade',
+            subtitle: 'Crypto Behavioural Finance Analysis',
+            tags: ['AI/ML'],
+            description: 'NLP sentiment analysis linking the Bitcoin Fear and Greed Index to 10,000+ trader records.',
+            details: [
+                'Momentum and contrarian patterns found (p < 0.05).'
+            ],
+            tech: ['Python', 'NLP', 'Pandas'],
+            metrics: {},
+            github: 'https://github.com/prathameshfuke/primetrade',
+            demo: null,
+            year: '2024'
+        }
+    ],
+
+    skills: {
+        languages: ['Python', 'JavaScript'],
+        ai_ml: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'LightGBM', 'HuggingFace Transformers', 'BERT', 'LoRA/PEFT', 'SHAP', 'Optuna', 'MLflow', 'YOLOv5'],
+        llms_agents: ['LangChain', 'LangGraph', 'CrewAI', 'FAISS', 'BM25', 'LLaMA', 'Mistral', 'GGUF quantization', 'RAG', 'RAGAS', 'MCP (FastMCP)', 'Prompt Engineering', 'NLP'],
+        backend_db: ['FastAPI', 'Flask', 'REST APIs', 'SQL', 'PostgreSQL', 'Supabase', 'Firebase', 'Redis', 'SQLite', 'MongoDB basics'],
+        frontend: ['React', 'React Native', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS', 'Framer Motion'],
+        cloud_devops: ['GCP (47 badges)', 'Vertex AI', 'AWS basics', 'Docker', 'Git', 'GitHub', 'Linux', 'Vercel', 'Netlify'],
+        embedded: ['Raspberry Pi RP2040', 'PIO Assembly', 'ESP32', 'MQTT']
+    },
+
+    education: {
+        degree: {
+            name: 'B.E. Electronics and Telecommunication Engineering (Honours in Data Science)',
+            university: "Marathwada Mitra Mandal's College of Engineering (MMCOE), Pune",
+            affiliation: 'Savitribai Phule Pune University',
+            location: 'Pune, Maharashtra',
+            year: '2023 - 2027',
+            cgpa: '9.56',
+            highlight: 'Academic Rank 1 for two consecutive years. Top 3 across all semesters.',
+            semesters: [
+                { sem: 'I', sgpa: '9.59' },
+                { sem: 'II', sgpa: '9.50' },
+                { sem: 'III', sgpa: '8.86' },
+                { sem: 'IV', sgpa: '10.00' },
+                { sem: 'V', sgpa: '9.43' },
+                { sem: 'VI', sgpa: '10.00' }
+            ]
+        },
+        secondary: [
+            {
+                name: 'Higher Secondary Certificate (PCM)',
+                institution: 'Abasaheb Garware College, Pune',
+                year: '2021 - 2023',
+                score: '80%'
+            },
+            {
+                name: 'Secondary School Certificate',
+                institution: "Bharatiya Vidya Bhavan's Paranjpye Vidya Mandir",
+                year: '2021',
+                score: '92%'
+            }
+        ]
+    },
+
+    achievements: [
+        { title: 'Amazon ML Summer School 2026 Trainee', description: 'Selected from 1,34,000+ applicants.', year: '2026' },
+        { title: 'Academic Rank 1 at MMCOE', description: 'Two consecutive years.', year: '2023-2025' },
+        { title: 'Patent Filed', description: 'IoT-Enabled Automated Medicine Dispensing System. App. No. 202621035936, Government of India.', year: '2026' },
+        { title: 'Judges Choice Special Award, HackSprint v7.0', description: '120+ teams. Toycathon 2026 category.', year: '2026' },
+        { title: 'ET India Hackathon Semi-finalist', description: 'Solo participant.', year: '2026' },
+        { title: 'VibeCon 2026', description: 'Top 300 of 3,000+ applicants.', year: '2026' },
+        { title: 'SIH 2025 Semi-finalist', description: '2nd of 120 teams, internal round.', year: '2025' },
+        { title: 'Codeforces Specialist', description: 'Handle: shuracodes.', year: '2026' },
+        { title: 'Anthropic: Introduction to Model Context Protocol', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/65opg2ksk5qv' },
+        { title: 'Anthropic: Model Context Protocol: Advanced Topics', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a830d2f6543f1dc97cf510c8eb246174' },
+        { title: 'Anthropic: AI Fluency Framework and Foundations', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/9gf2un6427s6' },
+        { title: 'Anthropic: AI Fluency for Builders', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a78aff1c18abffbfd7fe087ed523b2d3' },
+        { title: 'Oracle Cloud AI Foundations (1Z0-1122-25)', description: 'Credential 102972266OCI25AICFA.', year: '2025' },
+        { title: 'Google Cloud: 47 Skill Badges', description: 'Vertex AI, Kubernetes, BigQuery ML, and more.', year: '2025' },
+        { title: 'Infosys Springboard AI/ML', description: '15 certifications.', year: '2025' }
+    ],
+
+    openSource: [
+        {
+            title: 'DIPY',
+            subtitle: 'Diffusion MRI in Python',
+            link: 'https://github.com/dipy/dipy',
+            description: 'PR #3793 merged. PR #3800 in review.',
+            details: 'Contributions to diffusion MRI processing and tractography.'
+        },
+        {
+            title: 'FURY-GL',
+            subtitle: 'Scientific 3D Visualization',
+            link: 'https://github.com/fury-gl/fury',
+            description: 'OpenGL rendering components, Windows documentation build crash fix, RST warning resolution.',
+            details: 'Contributions to OpenGL-based scientific visualization.'
+        }
+    ],
+
+    interests: [
+        'Quantitative Finance and Market Microstructure',
+        'Game Theory and Computational Social Choice',
+        'Generative AI and LLM Research',
+        'Behavioural AI and Human-AI Interaction',
+        'Competitive Programming'
+    ],
+
+    contact: {
+        email: 'prathameshfuke@icloud.com',
+        phone: '+91-7249371213',
+        location: 'Kothrud, Pune, Maharashtra 411038',
+        links: {
+            linkedin: 'https://linkedin.com/in/prathamesh-fuke-094642282',
+            github: 'https://github.com/prathameshfuke',
+            codeforces: 'https://codeforces.com/profile/shuracodes'
+        },
+        availability: 'Open to new opportunities and collaborations.'
+    }
 }
+
+resumeData.sections = [
+    { id: 'experience', name: 'Experience', icon: 'Briefcase', color: '#00E5FF', lat: 0, lon: 90, orbitRadius: 10.5, content: resumeData.experience },
+    { id: 'skills', name: 'Skills', icon: 'Cpu', color: '#FF0055', lat: 30, lon: 0, orbitRadius: 12.0, content: resumeData.skills },
+    { id: 'achievements', name: 'Achievements', icon: 'Trophy', color: '#00ff88', lat: 50, lon: 45, orbitRadius: 13.5, content: resumeData.achievements },
+    { id: 'contact', name: 'Contact', icon: 'Mail', color: '#FFB300', lat: -50, lon: -45, orbitRadius: 15.0, content: resumeData.contact },
+    { id: 'projects', name: 'Projects', icon: 'Rocket', color: '#FFB300', lat: -30, lon: 180, orbitRadius: 16.5, content: resumeData.projects },
+    { id: 'open_source', name: 'Open Source', icon: 'Globe', color: '#00E5FF', lat: 60, lon: -45, orbitRadius: 18.0, content: resumeData.openSource },
+    { id: 'education', name: 'Education', icon: 'GraduationCap', color: '#a485ff', lat: 0, lon: -90, orbitRadius: 19.5, content: resumeData.education },
+    { id: 'interests', name: 'Interests', icon: 'Heart', color: '#ff0055', lat: 80, lon: 0, orbitRadius: 21.0, content: resumeData.interests }
+]
+
