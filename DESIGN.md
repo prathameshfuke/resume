@@ -15,25 +15,25 @@ colors:
   text-muted: "#94a3b8"
 typography:
   display:
-    fontFamily: "Space Grotesk, Syne, Geist, sans-serif"
+    fontFamily: "Space Grotesk, Plus Jakarta Sans, Syne, sans-serif"
     fontSize: "clamp(2.5rem, 6vw, 4.5rem)"
     fontWeight: 800
     lineHeight: 1.08
     letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Space Grotesk, Syne, Geist, sans-serif"
+    fontFamily: "Space Grotesk, Plus Jakarta Sans, Syne, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Space Grotesk, Outfit, Geist, sans-serif"
+    fontFamily: "Space Grotesk, Plus Jakarta Sans, Outfit, Geist, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "normal"
   body:
-    fontFamily: "Outfit, Geist, Inter, sans-serif"
+    fontFamily: "Plus Jakarta Sans, Outfit, Geist, Inter, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.7

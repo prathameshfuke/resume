@@ -1,130 +1,53 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { resumeData } from '../data/resumeData'
-import SpotlightCard from '../components/SpotlightCard'
 import ProjectDossierDrawer from '../components/ProjectDossierDrawer'
 import SGPATrajectoryChart from '../components/SGPATrajectoryChart'
 import {
-  ArgusGraphVisual,
-  AgeWellTelemetryVisual,
-  ScoreSightTacticalVisual,
-  TenderExtractPipelineVisual,
-  LExecLOBVisual
-} from '../components/ProjectTelemetryVisuals'
-import {
-  ArrowLeft, ExternalLink, Github, Mail, Phone, MapPin,
+  ArrowLeft, ArrowUpRight, ExternalLink, Github, Mail, Phone, MapPin,
   Linkedin, Download, Terminal, Cpu, Database, Layout, Cloud,
   ShieldCheck, Award, Sparkles, ChevronRight, CheckCircle2,
-  ArrowUpRight, Copy, Check, GitPullRequest, GitMerge,
-  FileText, Activity, Layers, Code, Zap, Globe
+  Copy, Check, GitMerge, FileText, Layers, Grid, List
 } from 'lucide-react'
 
-const SECTIONS = [
-  { id: 'experience', label: 'Experience' },
+const NAV_LINKS = [
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
-  { id: 'achievements', label: 'Credentials' },
-  { id: 'open-source', label: 'Open Source' },
-  { id: 'contact', label: 'Connect' }
+  { id: 'credentials', label: 'Credentials' },
+  { id: 'contact', label: 'Contact' }
 ]
 
-const FILTER_TAGS = ['All', 'AI/ML', 'Web Dev', 'Research', 'Open Source', 'Hackathon', 'IoT']
-
-function getCompanyBadge(company = '') {
-  const c = company.toLowerCase()
-  if (c.includes('voxai')) {
-    return { initials: 'VX', bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', text: 'text-[#00f59b]' }
-  }
-  if (c.includes('agewell')) {
-    return { initials: 'AW', bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', text: 'text-[#00f59b]' }
-  }
-  if (c.includes('kraftbase')) {
-    return { initials: 'KB', bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-300' }
-  }
-  if (c.includes('infosys')) {
-    return { initials: 'IS', bg: 'bg-sky-500/10', border: 'border-sky-500/30', text: 'text-sky-300' }
-  }
-  if (c.includes('multiverz')) {
-    return { initials: 'MZ', bg: 'bg-indigo-500/10', border: 'border-indigo-500/30', text: 'text-indigo-300' }
-  }
-  if (c.includes('nelviq')) {
-    return { initials: 'NQ', bg: 'bg-amber-500/10', border: 'border-amber-500/30', text: 'text-amber-300' }
-  }
-  if (c.includes('ruvah')) {
-    return { initials: 'RV', bg: 'bg-rose-500/10', border: 'border-rose-500/30', text: 'text-rose-300' }
-  }
-  if (c.includes('iucaa')) {
-    return { initials: 'IU', bg: 'bg-blue-500/10', border: 'border-blue-500/30', text: 'text-blue-300' }
-  }
-  const initials = company.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'SYS'
-  return { initials, bg: 'bg-white/[0.04]', border: 'border-white/10', text: 'text-neutral-200' }
-}
-
-/* ── Section Heading Component with clean typography ── */
-function SectionHeader({ id, title, count, description }) {
-  return (
-    <div id={id} className="scroll-mt-28 mb-10">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-white/[0.08]">
-        <div>
-          <div className="flex items-center gap-3">
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              {title}
-            </h2>
-            {count != null && (
-              <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-neutral-400">
-                {count}
-              </span>
-            )}
-          </div>
-          {description && (
-            <p className="mt-1.5 text-sm text-neutral-400 font-sans">
-              {description}
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
+const PROJECT_CATEGORIES = ['All', 'AI/ML', 'Full Stack', 'Research', 'IoT & Hardware']
 
 export default function PortfolioPage() {
   const location = useLocation()
-  const [activeSection, setActiveSection] = useState('experience')
-  const [activeFilter, setActiveFilter] = useState('All')
+  const [activeSection, setActiveSection] = useState('projects')
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0)
+  const [viewMode, setViewMode] = useState('interactive') // 'interactive' or 'catalog'
   const [selectedProject, setSelectedProject] = useState(null)
   const [isDossierOpen, setIsDossierOpen] = useState(false)
-  const [toastMessage, setToastMessage] = useState(null)
   const [copiedKey, setCopiedKey] = useState(null)
-  const [cursorPos, setCursorPos] = useState({ x: -1000, y: -1000 })
-  const containerRef = useRef(null)
+  const [toastMessage, setToastMessage] = useState(null)
 
-  // Track cursor for page-wide ambient lighting
+  // Scroll to anchor on load or hash change
   useEffect(() => {
-    const handlePointerMove = (e) => {
-      setCursorPos({ x: e.clientX, y: e.clientY })
-    }
-    window.addEventListener('pointermove', handlePointerMove, { passive: true })
-    return () => window.removeEventListener('pointermove', handlePointerMove)
-  }, [])
-
-  // Smooth scroll to hash on initial load or route transition
-  useEffect(() => {
-    const hash = location.hash?.substring(1)
-    if (hash) {
-      const timer = setTimeout(() => {
-        const el = document.getElementById(hash)
-        if (el) {
+    if (location.hash) {
+      const id = location.hash.replace('#', '')
+      const el = document.getElementById(id)
+      if (el) {
+        setTimeout(() => {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          setActiveSection(hash)
-        }
-      }, 150)
-      return () => clearTimeout(timer)
+          setActiveSection(id)
+        }, 120)
+      }
     }
-  }, [location])
+  }, [location.hash])
 
-  // Active section observer
+  // Track active section via IntersectionObserver
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -134,29 +57,16 @@ export default function PortfolioPage() {
           }
         })
       },
-      { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+      { rootMargin: '-20% 0px -55% 0px' }
     )
 
-    SECTIONS.forEach((sec) => {
-      const el = document.getElementById(sec.id)
+    NAV_LINKS.forEach(({ id }) => {
+      const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
 
     return () => observer.disconnect()
   }, [])
-
-  const scrollTo = useCallback((id) => {
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      setActiveSection(id)
-    }
-  }, [])
-
-  const openDossier = (project) => {
-    setSelectedProject(project)
-    setIsDossierOpen(true)
-  }
 
   const copyToClipboard = (text, key, message = 'Copied to clipboard') => {
     navigator.clipboard.writeText(text)
@@ -165,718 +75,771 @@ export default function PortfolioPage() {
     setTimeout(() => {
       setCopiedKey(null)
       setToastMessage(null)
-    }, 2400)
+    }, 2200)
   }
 
-  const filteredProjects = resumeData.projects?.filter((p) => {
-    if (activeFilter === 'All') return true
-    return (p.tags || []).includes(activeFilter)
-  }) || []
+  const openDossier = (project) => {
+    setSelectedProject(project)
+    setIsDossierOpen(true)
+  }
+
+  const scrollTo = (id) => {
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setActiveSection(id)
+    }
+  }
+
+  // Filter projects by category
+  const filteredProjects = useMemo(() => {
+    const list = resumeData.projects || []
+    if (selectedCategory === 'All') return list
+    if (selectedCategory === 'Full Stack') {
+      return list.filter((p) => (p.tags || []).includes('Web Dev'))
+    }
+    if (selectedCategory === 'IoT & Hardware') {
+      return list.filter((p) => (p.tags || []).includes('IoT') || (p.tags || []).includes('Hackathon'))
+    }
+    return list.filter((p) => (p.tags || []).includes(selectedCategory))
+  }, [selectedCategory])
+
+  const activeProject = filteredProjects[activeProjectIndex] || filteredProjects[0]
 
   return (
-    <div className="cyber-page min-h-screen bg-[#060709] text-neutral-100 font-sans selection:bg-[#00f59b]/25 selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#08090c] text-neutral-100 font-sans selection:bg-white selection:text-neutral-900 relative">
 
-      {/* Dynamic Cursor Ambient Spotlight */}
+      {/* Subtle architectural grid guidelines */}
       <div
-        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 opacity-60"
-        style={{
-          background: `radial-gradient(800px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(129, 140, 248, 0.04), transparent 60%)`
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Subtle Architectural Grid Lines */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.035]"
+        className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 1px, transparent 1px)
+            linear-gradient(to right, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 1px, transparent 1px)
           `,
-          backgroundSize: '80px 80px'
+          backgroundSize: '96px 96px'
         }}
         aria-hidden="true"
       />
 
-      {/* ═══ FLOATING LUXURY NAVBAR ═══ */}
-      <header className="sticky top-0 z-40 px-4 sm:px-6 pt-4 pb-2">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 p-2 rounded-2xl bg-[#090a0f]/85 border border-white/[0.08] backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
-
-          {/* Left: 3D Orbit Gateway Return */}
+      {/* ═══ FLOATING STUDIO NAVIGATION ═══ */}
+      <header className="sticky top-0 z-40 px-4 sm:px-6 pt-5 pb-3">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-2.5 rounded-full bg-[#0d0f14]/85 border border-white/10 backdrop-blur-xl shadow-2xl">
+          
+          {/* Left: Return to 3D Orbit Gateway */}
           <Link
             to="/"
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-neutral-300 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all text-xs font-medium group cursor-pointer shrink-0"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium text-neutral-300 hover:text-white hover:bg-white/[0.08] transition-colors shrink-0 group cursor-pointer"
           >
-            <ArrowLeft size={14} className="text-neutral-400 group-hover:text-[#00f59b] group-hover:-translate-x-0.5 transition-all" />
-            <span className="font-mono uppercase tracking-wider text-xs hidden sm:inline">
-              3D Orbit
-            </span>
+            <ArrowLeft size={14} className="text-neutral-400 group-hover:text-white group-hover:-translate-x-0.5 transition-transform" />
+            <span className="font-mono text-xs uppercase tracking-wider">3D Orbit</span>
           </Link>
 
-          {/* Center: Desktop Navigation with Spring Layout Pill */}
-          <nav className="hidden lg:flex items-center gap-1 relative">
-            {SECTIONS.map((sec) => {
-              const isActive = activeSection === sec.id
+          {/* Center: In-page navigation links */}
+          <nav className="hidden md:flex items-center gap-1 text-xs">
+            {NAV_LINKS.map(({ id, label }) => {
+              const isActive = activeSection === id
               return (
                 <button
-                  key={sec.id}
-                  onClick={() => scrollTo(sec.id)}
-                  className={`relative px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
-                    isActive ? 'text-white font-semibold' : 'text-neutral-400 hover:text-neutral-200'
+                  key={id}
+                  onClick={() => scrollTo(id)}
+                  className={`relative px-3.5 py-1.5 rounded-full transition-colors cursor-pointer font-medium ${
+                    isActive ? 'text-white' : 'text-neutral-400 hover:text-neutral-200'
                   }`}
                 >
                   {isActive && (
                     <motion.div
-                      layoutId="active-nav-pill"
-                      className="absolute inset-0 rounded-xl bg-white/[0.1] border border-white/[0.15] shadow-sm -z-10"
+                      layoutId="active-nav-indicator"
+                      className="absolute inset-0 rounded-full bg-white/10 border border-white/15 -z-10"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
-                  {sec.label}
+                  {label}
                 </button>
               )
             })}
           </nav>
 
-          {/* Right: Active Role & CV Download */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            {/* Live Role Chip */}
-            <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-medium text-emerald-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00f59b] shadow-[0_0_8px_#00f59b] animate-pulse" />
-              <span>VENXR • PUNE</span>
-            </div>
-
-            {/* View CV Primary Action */}
-            {resumeData.resumeLink && (
-              <a
-                href={resumeData.resumeLink}
-                target="_blank"
-                rel="noreferrer"
-                className="relative overflow-hidden inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#00f59b] text-neutral-950 font-bold text-xs sm:text-sm hover:bg-[#22ffad] transition-all shadow-[0_0_18px_rgba(0,245,155,0.25)] hover:shadow-[0_0_26px_rgba(0,245,155,0.4)] group"
-              >
-                {/* Animated shimmer sheen */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none" />
-                <Download size={14} className="shrink-0" />
-                <span>View CV</span>
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* Mobile Horizontal Navigation Strip */}
-        <div className="flex lg:hidden overflow-x-auto max-w-6xl mx-auto mt-2 px-2 py-1.5 gap-1.5 custom-scrollbar">
-          {SECTIONS.map((sec) => (
-            <button
-              key={sec.id}
-              onClick={() => scrollTo(sec.id)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
-                activeSection === sec.id
-                  ? 'bg-white/10 text-white font-semibold border border-white/10'
-                  : 'text-neutral-400 hover:text-neutral-200'
-              }`}
+          {/* Right: Direct Resume / CV Action */}
+          <div className="flex items-center gap-2">
+            <a
+              href={resumeData.resumeLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-neutral-950 hover:bg-neutral-200 transition-colors text-xs font-semibold shrink-0 cursor-pointer"
             >
-              {sec.label}
-            </button>
-          ))}
+              <Download size={13} />
+              <span>Resume</span>
+            </a>
+          </div>
         </div>
       </header>
 
-      {/* ═══ HERO / CANDIDATE IDENTITY ═══ */}
-      <section className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 md:pt-24 md:pb-24">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {/* Status Capsule */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs font-mono text-neutral-300 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00f59b] shadow-[0_0_8px_#00f59b]" />
-            <span>FULL STACK DEVELOPER INTERN & AI/ML SYSTEMS ENGINEER</span>
-          </div>
+      {/* ═══ MAIN STUDIO WORKSPACE ═══ */}
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-36 flex flex-col gap-28">
 
-          {/* Candidate Name in Syne Display */}
-          <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.08] max-w-4xl">
-            {resumeData.name}
-          </h1>
+        {/* ═══ 1. EDITORIAL HERO SECTION ═══ */}
+        <section className="pt-6 sm:pt-12 border-b border-white/10 pb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col gap-8"
+          >
+            {/* Candidate Identity Title */}
+            <div>
+              <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
+                {resumeData.name}
+              </h1>
+              <p className="mt-3 text-xl sm:text-2xl text-neutral-300 font-medium">
+                {resumeData.role}
+              </p>
+            </div>
 
-          {/* Role Headline */}
-          <p className="mt-4 text-lg sm:text-xl md:text-2xl text-neutral-300 font-medium tracking-normal">
-            {resumeData.role}
-          </p>
+            {/* Editorial Biography */}
+            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-3xl font-normal">
+              {resumeData.personal?.bio}
+            </p>
 
-          {/* Editorial Bio */}
-          <p className="mt-6 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-3xl font-normal">
-            {resumeData.personal?.bio}
-          </p>
-
-          {/* Quick Links & Verifiable Credentials Strip */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {resumeData.personal?.links?.github && (
-              <a
-                href={resumeData.personal.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs sm:text-sm font-medium text-neutral-200 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-all"
-              >
-                <Github size={15} /> GitHub
-              </a>
-            )}
-            {resumeData.personal?.links?.linkedin && (
-              <a
-                href={resumeData.personal.links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs sm:text-sm font-medium text-neutral-200 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-all"
-              >
-                <Linkedin size={15} /> LinkedIn
-              </a>
-            )}
-            {resumeData.personal?.links?.codeforces && (
-              <a
-                href={resumeData.personal.links.codeforces}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs sm:text-sm font-mono text-neutral-300 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-all"
-              >
-                Codeforces <span className="text-[#00f59b] font-semibold">Specialist</span>
-              </a>
-            )}
-            {resumeData.personal?.links?.gcp && (
-              <a
-                href={resumeData.personal.links.gcp}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs sm:text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-all"
-              >
-                <Cloud size={15} className="text-[#00f59b]" /> GCP (47 Badges)
-              </a>
-            )}
-          </div>
-
-          {/* Architectural Signal Deck: Key Impact Numbers */}
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-white/[0.08]">
-            <SpotlightCard className="p-5" borderGlowColor="rgba(0, 245, 155, 0.25)">
-              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
-                Academic Distinction
-              </span>
-              <div className="flex items-baseline gap-1 mt-1.5">
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#00f59b]">9.56</span>
-                <span className="text-xs text-neutral-400 font-mono">/ 10 CGPA</span>
+            {/* High-Status Verified Provenance Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
+                <span className="text-xs font-mono text-neutral-400 block uppercase tracking-wider">
+                  Academic Rank 1
+                </span>
+                <div className="flex items-baseline gap-1 mt-1">
+                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white">9.56</span>
+                  <span className="text-xs text-neutral-400 font-mono">/ 10 CGPA</span>
+                </div>
+                <span className="text-xs text-neutral-300 block mt-1">
+                  MMCOE Pune (2 Consecutive Years)
+                </span>
               </div>
-              <span className="text-xs text-neutral-300 block mt-2 font-medium">
-                Academic Rank 1, MMCOE (2 Years)
-              </span>
-            </SpotlightCard>
 
-            <SpotlightCard className="p-5" borderGlowColor="rgba(255, 255, 255, 0.18)">
-              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
-                Production Experience
-              </span>
-              <div className="flex items-baseline gap-1 mt-1.5">
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono text-white">~1.2</span>
-                <span className="text-xs text-neutral-400 font-mono">years</span>
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
+                <span className="text-xs font-mono text-neutral-400 block uppercase tracking-wider">
+                  Government Patent
+                </span>
+                <div className="flex items-baseline gap-1 mt-1">
+                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white">1</span>
+                  <span className="text-xs text-neutral-400 font-mono">Filing</span>
+                </div>
+                <span className="text-xs text-neutral-300 block mt-1">
+                  Govt. of India App. 202621035936
+                </span>
               </div>
-              <span className="text-xs text-neutral-300 block mt-2 font-medium">
-                Production AI & Research Systems
-              </span>
-            </SpotlightCard>
 
-            <SpotlightCard className="p-5" borderGlowColor="rgba(251, 191, 36, 0.3)">
-              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
-                Intellectual Property
-              </span>
-              <div className="flex items-baseline gap-1 mt-1.5">
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono text-amber-300">1</span>
-                <span className="text-xs text-neutral-400 font-mono">Patent</span>
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
+                <span className="text-xs font-mono text-neutral-400 block uppercase tracking-wider">
+                  Elite Trainee
+                </span>
+                <div className="flex items-baseline gap-1 mt-1">
+                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white">Top 0.1%</span>
+                </div>
+                <span className="text-xs text-neutral-300 block mt-1">
+                  Amazon ML Summer School 2026
+                </span>
               </div>
-              <span className="text-xs text-neutral-300 block mt-2 font-medium">
-                Govt. of India App. 202621035936
-              </span>
-            </SpotlightCard>
 
-            <SpotlightCard className="p-5" borderGlowColor="rgba(0, 245, 155, 0.25)">
-              <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
-                Elite Selection
-              </span>
-              <div className="flex items-baseline gap-1 mt-1.5">
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#00f59b]">Top 0.1%</span>
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
+                <span className="text-xs font-mono text-neutral-400 block uppercase tracking-wider">
+                  Competitive Coding
+                </span>
+                <div className="flex items-baseline gap-1 mt-1">
+                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white">Specialist</span>
+                </div>
+                <span className="text-xs text-neutral-300 block mt-1 font-mono">
+                  Codeforces: shuracodes
+                </span>
               </div>
-              <span className="text-xs text-neutral-300 block mt-2 font-medium">
-                Amazon ML Summer School Trainee
-              </span>
-            </SpotlightCard>
-          </div>
-        </motion.div>
-      </section>
+            </div>
 
-      {/* ═══ MAIN SECTIONS ═══ */}
-      <main ref={containerRef} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-40 flex flex-col gap-32">
-
-        {/* ═══ WORK EXPERIENCE (CINEMATIC TIMELINE) ═══ */}
-        <section>
-          <SectionHeader
-            id="experience"
-            title="Work Experience"
-            count={resumeData.experience?.length}
-            description="Production Systems Engineering & Applied Research Internships"
-          />
-
-          <div className="relative border-l border-white/[0.08] ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-10">
-            {/* Glowing animated line pulse */}
-            <div className="absolute top-0 bottom-0 -left-[1px] w-[2px] bg-gradient-to-b from-[#00f59b] via-white/20 to-transparent pointer-events-none" />
-
-            {resumeData.experience?.map((exp, i) => {
-              const badge = getCompanyBadge(exp.company)
-              return (
-                <motion.div
-                  key={exp.company + i}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: 0.5, delay: i * 0.05 }}
-                  className="relative"
+            {/* Quick Action Links */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              {resumeData.personal?.links?.github && (
+                <a
+                  href={resumeData.personal.links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-neutral-200 hover:text-white hover:bg-white/[0.08] transition-colors"
                 >
-                  {/* Timeline Node Marker */}
-                  <div className="absolute -left-[31px] sm:-left-[47px] top-6 w-3 h-3 rounded-full bg-[#060709] border-2 border-white/20 flex items-center justify-center">
-                    {exp.active ? (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#00f59b] shadow-[0_0_8px_#00f59b] animate-ping" />
-                    ) : (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                    )}
-                  </div>
-
-                  {/* Role Card with Spotlight Lighting */}
-                  <SpotlightCard className="p-6 sm:p-8" borderGlowColor={exp.active ? 'rgba(0, 245, 155, 0.3)' : 'rgba(255, 255, 255, 0.12)'}>
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-                      <div className="flex items-start gap-3.5">
-                        <div className={`w-12 h-12 rounded-xl ${badge.bg} border ${badge.border} flex items-center justify-center shrink-0 font-mono font-bold text-sm tracking-wider ${badge.text} shadow-[0_4px_16px_rgba(0,0,0,0.4)] mt-0.5`}>
-                          {badge.initials}
-                        </div>
-                        <div>
-                          <h3 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
-                            {exp.role}
-                          </h3>
-                          <div className="flex flex-wrap items-center gap-2 mt-1">
-                            <span className="text-base sm:text-lg font-semibold text-[#00f59b]">
-                              {exp.company}
-                            </span>
-                            {exp.companyLocation && (
-                              <span className="text-xs font-mono text-neutral-400">
-                                ({exp.companyLocation})
-                              </span>
-                            )}
-                            <span className="text-neutral-600">•</span>
-                            <div className="flex items-center gap-1 text-xs font-mono text-neutral-400">
-                              <MapPin size={12} className="text-neutral-500" />
-                              <span>{exp.location}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-                        <span className="font-mono text-xs text-neutral-300 bg-white/[0.04] border border-white/10 px-3 py-1 rounded-xl">
-                          {exp.duration}
-                        </span>
-                        {exp.active && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono font-semibold text-[#00f59b]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#00f59b] animate-pulse" />
-                            ACTIVE ROLE
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                  {/* Summary Description */}
-                  {exp.description && (
-                    <p className="text-base text-neutral-200 leading-relaxed mb-5 font-normal">
-                      {exp.description}
-                    </p>
-                  )}
-
-                  {/* Verifiable Impact & Achievements */}
-                  {exp.achievements?.length > 0 && (
-                    <ul className="space-y-3 mb-6">
-                      {exp.achievements.map((ach, j) => (
-                        <li key={j} className="flex gap-3 text-sm sm:text-base text-neutral-200 leading-relaxed items-start">
-                          <CheckCircle2 size={17} className="text-[#00f59b] shrink-0 mt-1" />
-                          <span>{ach}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {/* Technical Stack Tags */}
-                  {exp.skills?.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-5 border-t border-white/[0.06]">
-                      {exp.skills.map((s) => (
-                        <span
-                          key={s}
-                          className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/[0.08] text-neutral-300 hover:text-white hover:border-white/20 transition-colors"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </SpotlightCard>
-              </motion.div>
-            )})}
-          </div>
+                  <Github size={15} /> GitHub
+                </a>
+              )}
+              {resumeData.personal?.links?.linkedin && (
+                <a
+                  href={resumeData.personal.links.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-neutral-200 hover:text-white hover:bg-white/[0.08] transition-colors"
+                >
+                  <Linkedin size={15} /> LinkedIn
+                </a>
+              )}
+              {resumeData.personal?.links?.gcp && (
+                <a
+                  href={resumeData.personal.links.gcp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-neutral-200 hover:text-white hover:bg-white/[0.08] transition-colors"
+                >
+                  <Cloud size={15} /> GCP (47 Skill Badges)
+                </a>
+              )}
+              <button
+                onClick={() => scrollTo('contact')}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-neutral-200 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+              >
+                <Mail size={15} /> Contact Directly
+              </button>
+            </div>
+          </motion.div>
         </section>
 
-        {/* ═══ FEATURED PROJECTS ═══ */}
-        <section>
-          <SectionHeader
-            id="projects"
-            title="Featured Projects"
-            count={resumeData.projects?.length}
-            description="System Architectures, Quantitative Benchmarks & Live Deployments"
-          />
+        {/* ═══ 2. FEATURED PROJECTS (INTERACTIVE SHOWCASE) ═══ */}
+        <section id="projects" className="scroll-mt-28">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+            <div>
+              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Featured Projects
+              </h2>
+              <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
+                Architectural breakdowns, quantitative benchmarks, and live deployments
+              </p>
+            </div>
 
-          {/* Interactive Filter Pills */}
-          <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter projects by category">
-            {FILTER_TAGS.map((tag) => {
-              const isActive = activeFilter === tag
-              return (
+            {/* View Mode Toggle & Category Filters */}
+            <div className="flex items-center gap-3 shrink-0">
+              <div className="flex items-center p-1 rounded-lg bg-white/[0.03] border border-white/10">
                 <button
-                  key={tag}
-                  onClick={() => setActiveFilter(tag)}
-                  className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                    isActive ? 'text-neutral-950 font-bold' : 'text-neutral-400 hover:text-white bg-white/[0.03] border border-white/[0.08]'
+                  onClick={() => setViewMode('interactive')}
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    viewMode === 'interactive' ? 'bg-white text-neutral-950 font-bold' : 'text-neutral-400 hover:text-white'
                   }`}
+                  aria-label="Interactive showcase view"
                 >
-                  {isActive && (
-                    <motion.div
-                      layoutId="project-filter-pill"
-                      className="absolute inset-0 rounded-full bg-[#00f59b] shadow-[0_0_14px_rgba(0,245,155,0.4)] -z-10"
-                      transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                    />
-                  )}
-                  {tag}
+                  <Layers size={13} />
+                  <span>Showcase</span>
                 </button>
-              )
-            })}
+                <button
+                  onClick={() => setViewMode('catalog')}
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    viewMode === 'catalog' ? 'bg-white text-neutral-950 font-bold' : 'text-neutral-400 hover:text-white'
+                  }`}
+                  aria-label="Full catalog list view"
+                >
+                  <List size={13} />
+                  <span>List</span>
+                </button>
+              </div>
+            </div>
           </div>
 
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {filteredProjects.map((project, idx) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: idx * 0.04 }}
-                className="h-full"
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap gap-2 mb-8">
+            {PROJECT_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => {
+                  setSelectedCategory(cat)
+                  setActiveProjectIndex(0)
+                }}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  selectedCategory === cat
+                    ? 'bg-white text-neutral-950 font-semibold'
+                    : 'bg-white/[0.02] border border-white/10 text-neutral-400 hover:text-white hover:bg-white/[0.05]'
+                }`}
               >
-                <SpotlightCard
-                  className="p-6 sm:p-7 flex flex-col justify-between h-full group"
-                  borderGlowColor={project.patent ? 'rgba(251, 191, 36, 0.3)' : 'rgba(0, 245, 155, 0.25)'}
-                >
-                  <div>
-                    {/* Top Meta Row */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {(project.tags || []).map((t) => (
-                          <span
-                            key={t}
-                            className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/[0.04] text-neutral-300 border border-white/10"
-                          >
-                            {t}
-                          </span>
-                        ))}
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* INTERACTIVE SHOWCASE VIEW */}
+          {viewMode === 'interactive' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              
+              {/* Left Column: Project Selector List */}
+              <div className="lg:col-span-5 flex flex-col gap-2">
+                {filteredProjects.map((project, idx) => {
+                  const isSelected = (filteredProjects[activeProjectIndex]?.title || filteredProjects[0]?.title) === project.title
+                  return (
+                    <button
+                      key={project.title}
+                      onClick={() => setActiveProjectIndex(idx)}
+                      className={`w-full text-left p-4 rounded-xl transition-all border cursor-pointer group ${
+                        isSelected
+                          ? 'bg-white/[0.06] border-white/25 text-white'
+                          : 'bg-transparent border-white/5 text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.02] hover:border-white/10'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-3 mb-1">
+                        <span className="font-mono text-xs uppercase tracking-wider text-neutral-400">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-mono text-xs text-neutral-400">
+                          {project.year || '2026'}
+                        </span>
+                      </div>
+                      <div className="font-heading text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-white flex items-center justify-between">
+                        <span>{project.title}</span>
                         {project.patent && (
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25 flex items-center gap-1">
-                            <ShieldCheck size={11} /> Patent App.
+                          <span className="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                            Patent
                           </span>
                         )}
                       </div>
-                      <span className="font-mono text-xs text-neutral-400 bg-white/[0.04] px-2.5 py-0.5 rounded-lg border border-white/10">
-                        {project.year || '2026'}
-                      </span>
-                    </div>
-
-                    {/* Title & Subtitle */}
-                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-[#00f59b] transition-colors flex items-center justify-between">
-                      <span>{project.title}</span>
-                      <ArrowUpRight size={18} className="text-neutral-500 group-hover:text-[#00f59b] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </h3>
-                    {project.subtitle && (
-                      <p className="text-sm sm:text-base text-neutral-400 font-medium mt-1">
+                      <p className="text-xs text-neutral-400 mt-1 line-clamp-1">
                         {project.subtitle}
                       </p>
-                    )}
+                    </button>
+                  )
+                })}
+              </div>
 
-                    {/* Quantitative Metrics Chips */}
-                    {project.metrics && Object.keys(project.metrics).length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-4">
-                        {Object.entries(project.metrics).map(([key, val]) => (
-                          <div
-                            key={key}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#00f59b]/[0.08] border border-[#00f59b]/25 text-[#00f59b] font-mono text-xs font-semibold"
-                          >
-                            <span className="text-neutral-400 font-normal uppercase text-xs">
-                              {formatMetricKey(key)}:
-                            </span>
-                            <span>{val}</span>
+              {/* Right Column: Active Project Case Study Stage */}
+              <div className="lg:col-span-7">
+                <AnimatePresence mode="wait">
+                  {activeProject && (
+                    <motion.div
+                      key={activeProject.title}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.3, ease: 'easeOut' }}
+                      className="p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-white/15 flex flex-col justify-between gap-6"
+                    >
+                      <div>
+                        {/* Header Row */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+                          <div className="flex flex-wrap gap-2">
+                            {(activeProject.tags || []).map((t) => (
+                              <span key={t} className="px-2.5 py-0.5 rounded-md text-xs font-mono bg-white/[0.05] text-neutral-300 border border-white/10">
+                                {t}
+                              </span>
+                            ))}
+                            {activeProject.patent && (
+                              <span className="px-2.5 py-0.5 rounded-md text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25 flex items-center gap-1">
+                                <ShieldCheck size={12} /> Patent App. 202621035936
+                              </span>
+                            )}
                           </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Dynamic Bespoke Visual Telemetry for Flagship Projects */}
-                    {project.title === 'ARGUS' && <ArgusGraphVisual />}
-                    {project.title === 'AgeWell' && <AgeWellTelemetryVisual />}
-                    {project.title === 'ScoreSight' && <ScoreSightTacticalVisual />}
-                    {project.title === 'TenderExtractPro' && <TenderExtractPipelineVisual />}
-                    {project.title === 'L-EXEC' && <LExecLOBVisual />}
-
-                    {/* Description */}
-                    <p className="mt-4 text-base text-neutral-200 leading-relaxed font-normal">
-                      {project.description}
-                    </p>
-
-                    {/* Top Architectural Details */}
-                    {project.details && project.details.length > 0 && (
-                      <ul className="mt-4 space-y-2 text-sm text-neutral-300">
-                        {project.details.slice(0, 2).map((detail, dIdx) => (
-                          <li key={dIdx} className="flex gap-2 items-start">
-                            <span className="text-[#00f59b] font-mono font-bold mt-0.5">•</span>
-                            <span className="leading-relaxed">{detail}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-
-                  {/* Card Bottom: Tech Pills & Actions */}
-                  <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-col gap-4">
-                    {/* Tech Badges */}
-                    {project.tech && (
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tech.map((t) => (
-                          <span
-                            key={t}
-                            className="px-2 py-0.5 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/[0.08] text-neutral-300"
-                          >
-                            {t}
+                          <span className="font-mono text-xs text-neutral-400">
+                            {activeProject.year}
                           </span>
-                        ))}
-                      </div>
-                    )}
+                        </div>
 
-                    {/* Action Row */}
-                    <div className="flex items-center justify-between gap-3 pt-1">
-                      <div className="flex items-center gap-3">
-                        {project.demo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#00f59b] hover:underline"
-                          >
-                            <ExternalLink size={13} /> Demo
-                          </a>
+                        {/* Title & Subtitle */}
+                        <div className="mt-6">
+                          <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            {activeProject.title}
+                          </h3>
+                          {activeProject.subtitle && (
+                            <p className="text-base text-neutral-300 font-medium mt-1">
+                              {activeProject.subtitle}
+                            </p>
+                          )}
+                        </div>
+
+                        {/* Quantitative Benchmarks */}
+                        {activeProject.metrics && Object.keys(activeProject.metrics).length > 0 && (
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
+                            {Object.entries(activeProject.metrics).map(([key, val]) => (
+                              <div key={key} className="p-3 rounded-xl bg-white/[0.02] border border-white/10">
+                                <span className="font-mono text-xs text-neutral-400 block uppercase tracking-wider">
+                                  {formatMetricKey(key)}
+                                </span>
+                                <span className="font-mono text-lg font-bold text-white block mt-1">
+                                  {val}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
                         )}
-                        {project.github && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-300 hover:text-white"
-                          >
-                            <Github size={13} /> Repo
-                          </a>
+
+                        {/* Description & Problem Narrative */}
+                        <div className="mt-6">
+                          <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                            System Architecture
+                          </h4>
+                          <p className="text-base text-neutral-200 leading-relaxed font-normal">
+                            {activeProject.description}
+                          </p>
+                        </div>
+
+                        {/* Technical Implementation Bullets */}
+                        {activeProject.details && activeProject.details.length > 0 && (
+                          <div className="mt-6">
+                            <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                              Engineering Decisions
+                            </h4>
+                            <ul className="space-y-2.5">
+                              {activeProject.details.map((detail, dIdx) => (
+                                <li key={dIdx} className="flex gap-2.5 text-sm text-neutral-300 leading-relaxed items-start">
+                                  <span className="text-neutral-500 font-mono mt-0.5">•</span>
+                                  <span>{detail}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         )}
+
+                        {/* Technology Stack Tags */}
+                        {activeProject.tech && (
+                          <div className="mt-6 pt-5 border-t border-white/10">
+                            <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 block mb-2">
+                              Technologies
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {activeProject.tech.map((t) => (
+                                <span key={t} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-300">
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Action Row */}
+                      <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex items-center gap-4">
+                          {activeProject.demo && (
+                            <a
+                              href={activeProject.demo}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:underline"
+                            >
+                              <ExternalLink size={14} /> Live Demo
+                            </a>
+                          )}
+                          {activeProject.github && (
+                            <a
+                              href={activeProject.github}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-300 hover:text-white"
+                            >
+                              <Github size={14} /> Repository
+                            </a>
+                          )}
+                        </div>
+
+                        <button
+                          onClick={() => openDossier(activeProject)}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-neutral-950 hover:bg-neutral-200 transition-colors text-xs font-bold cursor-pointer"
+                        >
+                          <span>Full Technical Dossier</span>
+                          <ChevronRight size={14} />
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          )}
+
+          {/* FULL CATALOG LIST VIEW */}
+          {viewMode === 'catalog' && (
+            <div className="flex flex-col gap-6">
+              {filteredProjects.map((project, idx) => (
+                <div
+                  key={project.title}
+                  className="p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all flex flex-col gap-6"
+                >
+                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="font-mono text-xs text-neutral-400">
+                          0{idx + 1}
+                        </span>
+                        <span className="text-neutral-600">•</span>
+                        <span className="font-mono text-xs text-neutral-400">
+                          {project.year || '2026'}
+                        </span>
                         {project.patent && (
-                          <span className="inline-flex items-center gap-1 text-xs font-mono text-amber-300">
-                            <ShieldCheck size={13} /> Patent App.
+                          <span className="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                            Govt. Patent App.
                           </span>
                         )}
                       </div>
+                      <h3 className="font-heading text-2xl font-bold text-white tracking-tight">
+                        {project.title}
+                      </h3>
+                      {project.subtitle && (
+                        <p className="text-sm text-neutral-300 font-medium mt-1">
+                          {project.subtitle}
+                        </p>
+                      )}
+                    </div>
 
-                      {/* View Dossier Button */}
+                    <div className="flex items-center gap-3 shrink-0">
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-medium text-white hover:bg-white/[0.08]"
+                        >
+                          <ExternalLink size={13} /> Demo
+                        </a>
+                      )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-medium text-neutral-300 hover:text-white"
+                        >
+                          <Github size={13} /> Repo
+                        </a>
+                      )}
                       <button
                         onClick={() => openDossier(project)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 hover:border-[#00f59b]/40 hover:bg-[#00f59b]/10 hover:text-[#00f59b] text-neutral-200 text-xs font-semibold transition-all cursor-pointer group/btn"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white text-neutral-950 font-bold text-xs hover:bg-neutral-200 cursor-pointer"
                       >
-                        <span>View Dossier</span>
-                        <ChevronRight size={13} className="group-hover/btn:translate-x-0.5 transition-transform" />
+                        <span>Dossier</span>
+                        <ChevronRight size={13} />
                       </button>
                     </div>
                   </div>
-                </SpotlightCard>
-              </motion.div>
+
+                  <p className="text-base text-neutral-300 leading-relaxed font-normal">
+                    {project.description}
+                  </p>
+
+                  {/* Quantitative Metrics */}
+                  {project.metrics && Object.keys(project.metrics).length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {Object.entries(project.metrics).map(([key, val]) => (
+                        <span key={key} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-200">
+                          <span className="text-neutral-400 uppercase">{formatMetricKey(key)}:</span>{' '}
+                          <span className="font-bold text-white">{val}</span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Tech stack */}
+                  {project.tech && (
+                    <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
+                      {project.tech.map((t) => (
+                        <span key={t} className="px-2 py-0.5 rounded text-xs font-mono text-neutral-400 bg-white/[0.02]">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* ═══ 3. WORK EXPERIENCE ═══ */}
+        <section id="experience" className="scroll-mt-28">
+          <div className="pb-6 border-b border-white/10 mb-8">
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Work Experience
+            </h2>
+            <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
+              Production systems engineering and applied research roles
+            </p>
+          </div>
+
+          <div className="flex flex-col divide-y divide-white/10">
+            {resumeData.experience?.map((exp, i) => (
+              <div key={exp.company + i} className="py-8 first:pt-0 last:pb-0">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
+                  <div>
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+                      {exp.role}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-2 mt-1">
+                      <span className="text-base font-semibold text-white">
+                        {exp.company}
+                      </span>
+                      {exp.companyLocation && (
+                        <span className="text-xs font-mono text-neutral-400">
+                          ({exp.companyLocation})
+                        </span>
+                      )}
+                      <span className="text-neutral-600">•</span>
+                      <div className="flex items-center gap-1 text-xs font-mono text-neutral-400">
+                        <MapPin size={12} className="text-neutral-500" />
+                        <span>{exp.location}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="font-mono text-xs text-neutral-300 bg-white/[0.04] border border-white/10 px-3 py-1 rounded-md">
+                      {exp.duration}
+                    </span>
+                    {exp.active && (
+                      <span className="px-2.5 py-1 rounded-md bg-white text-neutral-950 font-bold text-xs font-mono">
+                        Active Role
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {exp.description && (
+                  <p className="text-base text-neutral-300 leading-relaxed mb-4 font-normal">
+                    {exp.description}
+                  </p>
+                )}
+
+                {exp.achievements?.length > 0 && (
+                  <ul className="space-y-2 mb-5">
+                    {exp.achievements.map((ach, j) => (
+                      <li key={j} className="flex gap-2.5 text-sm sm:text-base text-neutral-300 leading-relaxed items-start">
+                        <span className="text-neutral-500 font-mono mt-1">•</span>
+                        <span>{ach}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {exp.skills?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {exp.skills.map((s) => (
+                      <span key={s} className="px-2.5 py-0.5 rounded-md text-xs font-mono bg-white/[0.03] border border-white/10 text-neutral-300">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </section>
 
-        {/* ═══ TECHNICAL SKILLS MATRIX ═══ */}
-        <section>
-          <SectionHeader
-            id="skills"
-            title="Technical Skills Matrix"
-            description="Core Competencies, Applied Frameworks & Distributed Infrastructure"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* 1. AI / ML */}
-            <SpotlightCard className="p-6 flex flex-col justify-between" borderGlowColor="rgba(255, 255, 255, 0.15)">
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="p-2 rounded-xl bg-white/[0.04] text-white">
-                    <Sparkles size={18} />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-white">
-                    AI / ML & Applied Research
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {resumeData.skills?.ai_ml?.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/[0.08] text-neutral-200 hover:border-white/20 transition-colors"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
-
-            {/* 2. LLMs & Agentic Systems */}
-            <SpotlightCard className="p-6 flex flex-col justify-between" borderGlowColor="rgba(0, 245, 155, 0.25)">
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="p-2 rounded-xl bg-emerald-500/10 text-[#00f59b]">
-                    <Terminal size={18} />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-white">
-                    LLMs & Agentic Architectures
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {resumeData.skills?.llms_agents?.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/[0.08] text-neutral-200 hover:border-white/20 transition-colors"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
-
-            {/* 3. Backend & Databases */}
-            <SpotlightCard className="p-6 flex flex-col justify-between" borderGlowColor="rgba(255, 255, 255, 0.15)">
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="p-2 rounded-xl bg-white/[0.04] text-[#00f59b]">
-                    <Database size={18} />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-white">
-                    Backend & Databases
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {resumeData.skills?.backend_db?.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/[0.08] text-neutral-200 hover:border-white/20 transition-colors"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
-
-            {/* 4. Frontend Engineering */}
-            <SpotlightCard className="p-6 flex flex-col justify-between" borderGlowColor="rgba(168, 85, 247, 0.25)">
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="p-2 rounded-xl bg-purple-500/10 text-purple-400">
-                    <Layout size={18} />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-white">
-                    Frontend Engineering
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {resumeData.skills?.frontend?.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/[0.08] text-neutral-200 hover:border-white/20 transition-colors"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
-
-            {/* 5. Cloud & Infrastructure */}
-            <SpotlightCard className="p-6 flex flex-col justify-between" borderGlowColor="rgba(56, 189, 248, 0.25)">
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400">
-                    <Cloud size={18} />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-white">
-                    Cloud & DevOps
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {resumeData.skills?.cloud_devops?.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/[0.08] text-neutral-200 hover:border-white/20 transition-colors"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
-
-            {/* 6. Embedded & Hardware */}
-            <SpotlightCard className="p-6 flex flex-col justify-between" borderGlowColor="rgba(251, 191, 36, 0.25)">
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="p-2 rounded-xl bg-amber-500/10 text-amber-300">
-                    <Cpu size={18} />
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-white">
-                    Embedded Systems & Hardware
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {resumeData.skills?.embedded?.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/[0.08] text-neutral-200 hover:border-white/20 transition-colors"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
+        {/* ═══ 4. TECHNICAL SKILLS MATRIX ═══ */}
+        <section id="skills" className="scroll-mt-28">
+          <div className="pb-6 border-b border-white/10 mb-8">
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Technical Skills Matrix
+            </h2>
+            <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
+              Core competencies, frameworks, and distributed architecture tooling
+            </p>
           </div>
 
-          {/* Primary Programming Languages Bar */}
-          <div className="mt-6 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between">
-            <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* AI / ML */}
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2.5 mb-4 text-white">
+                  <Sparkles size={18} />
+                  <h3 className="font-heading text-lg font-bold">AI / ML & Applied Research</h3>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {resumeData.skills?.ai_ml?.map((s) => (
+                    <span key={s} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-200">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* LLMs & Agents */}
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2.5 mb-4 text-white">
+                  <Terminal size={18} />
+                  <h3 className="font-heading text-lg font-bold">LLMs & Agentic Systems</h3>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {resumeData.skills?.llms_agents?.map((s) => (
+                    <span key={s} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-200">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Backend & Databases */}
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2.5 mb-4 text-white">
+                  <Database size={18} />
+                  <h3 className="font-heading text-lg font-bold">Backend & Databases</h3>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {resumeData.skills?.backend_db?.map((s) => (
+                    <span key={s} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-200">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Frontend */}
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2.5 mb-4 text-white">
+                  <Layout size={18} />
+                  <h3 className="font-heading text-lg font-bold">Frontend Engineering</h3>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {resumeData.skills?.frontend?.map((s) => (
+                    <span key={s} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-200">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Cloud & DevOps */}
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2.5 mb-4 text-white">
+                  <Cloud size={18} />
+                  <h3 className="font-heading text-lg font-bold">Cloud & Infrastructure</h3>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {resumeData.skills?.cloud_devops?.map((s) => (
+                    <span key={s} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-200">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Embedded & Hardware */}
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2.5 mb-4 text-white">
+                  <Cpu size={18} />
+                  <h3 className="font-heading text-lg font-bold">Embedded & Hardware</h3>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {resumeData.skills?.embedded?.map((s) => (
+                    <span key={s} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-200">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Languages Bar */}
+          <div className="mt-6 p-4 rounded-xl bg-white/[0.02] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
               Primary Programming Languages:
             </span>
             <div className="flex items-center gap-2">
               {resumeData.skills?.languages?.map((lang) => (
-                <span
-                  key={lang}
-                  className="px-3.5 py-1 rounded-lg text-xs font-mono font-semibold bg-[#00f59b]/10 border border-[#00f59b]/30 text-[#00f59b]"
-                >
+                <span key={lang} className="px-3.5 py-1 rounded-md text-xs font-mono font-bold bg-white text-neutral-950">
                   {lang}
                 </span>
               ))}
@@ -884,50 +847,48 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* ═══ EDUCATION & SGPA VISUALIZATION ═══ */}
-        <section>
-          <SectionHeader
-            id="education"
-            title="Education"
-            description="University Progression, Rigorous Coursework & Semester-Wise SGPA Trajectory"
-          />
+        {/* ═══ 5. EDUCATION & SGPA TRAJECTORY ═══ */}
+        <section id="education" className="scroll-mt-28">
+          <div className="pb-6 border-b border-white/10 mb-8">
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Education
+            </h2>
+            <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
+              University progression, academic distinctions, and semester SGPA trajectory
+            </p>
+          </div>
 
           {resumeData.education && (
             <div className="flex flex-col gap-6">
-              {/* Undergraduate Degree Card */}
-              <SpotlightCard className="p-6 sm:p-8" borderGlowColor="rgba(0, 245, 155, 0.25)">
+              {/* Undergraduate Degree */}
+              <div className="p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/15">
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-neutral-300 text-xs font-medium mb-3">
-                      <span>Undergraduate Degree</span>
-                    </div>
-                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight">
                       {resumeData.education.degree?.name}
                     </h3>
-                    <p className="text-base sm:text-lg text-[#00f59b] font-semibold mt-1">
+                    <p className="text-base sm:text-lg text-white font-medium mt-1">
                       {resumeData.education.degree?.university}
                     </p>
                     {resumeData.education.degree?.affiliation && (
-                      <p className="text-sm text-neutral-400 mt-1 font-sans">
+                      <p className="text-sm text-neutral-400 mt-0.5">
                         {resumeData.education.degree.affiliation} • {resumeData.education.degree.location}
                       </p>
                     )}
                   </div>
-                  <div className="shrink-0">
-                    <span className="font-mono text-xs sm:text-sm text-neutral-300 bg-white/[0.04] border border-white/10 px-3.5 py-1.5 rounded-xl">
-                      {resumeData.education.degree?.year}
-                    </span>
-                  </div>
+                  <span className="font-mono text-xs sm:text-sm text-neutral-300 bg-white/[0.04] border border-white/10 px-3.5 py-1.5 rounded-md self-start">
+                    {resumeData.education.degree?.year}
+                  </span>
                 </div>
 
-                {/* CGPA & Academic Rank Distinction */}
-                <div className="flex flex-col sm:flex-row sm:items-center gap-6 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] mb-8">
+                {/* CGPA & Academic Rank */}
+                <div className="p-5 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row sm:items-center gap-6 mb-8">
                   <div>
                     <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 block">
                       Cumulative CGPA
                     </span>
                     <div className="flex items-baseline gap-1 mt-0.5">
-                      <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#00f59b]">
+                      <span className="text-3xl sm:text-4xl font-extrabold font-mono text-white">
                         {resumeData.education.degree?.cgpa}
                       </span>
                       <span className="text-sm text-neutral-400 font-mono">/ 10.0</span>
@@ -940,31 +901,29 @@ export default function PortfolioPage() {
                   </div>
                 </div>
 
-                {/* Interactive SGPA Progression Visualization */}
+                {/* Mathematical SGPA Chart */}
                 {resumeData.education.degree?.semesters && (
                   <SGPATrajectoryChart
                     semesters={resumeData.education.degree.semesters}
                     cgpa={resumeData.education.degree.cgpa}
                   />
                 )}
-              </SpotlightCard>
+              </div>
 
               {/* Secondary Education */}
               {resumeData.education.secondary?.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {resumeData.education.secondary.map((sec, i) => (
-                    <SpotlightCard key={i} className="p-5 sm:p-6">
-                      <div className="flex justify-between items-start gap-4">
-                        <div>
-                          <h4 className="text-base font-bold text-white">{sec.name}</h4>
-                          <p className="text-sm text-neutral-400 mt-1 font-sans">{sec.institution}</p>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <span className="font-mono text-xl font-bold text-[#00f59b]">{sec.score}</span>
-                          <span className="font-mono text-xs text-neutral-400 block mt-0.5">{sec.year}</span>
-                        </div>
+                    <div key={i} className="p-5 sm:p-6 rounded-xl bg-white/[0.02] border border-white/10 flex justify-between items-start gap-4">
+                      <div>
+                        <h4 className="text-base font-bold text-white">{sec.name}</h4>
+                        <p className="text-sm text-neutral-400 mt-1">{sec.institution}</p>
                       </div>
-                    </SpotlightCard>
+                      <div className="text-right shrink-0">
+                        <span className="font-mono text-xl font-bold text-white">{sec.score}</span>
+                        <span className="font-mono text-xs text-neutral-400 block mt-0.5">{sec.year}</span>
+                      </div>
+                    </div>
                   ))}
                 </div>
               )}
@@ -972,196 +931,135 @@ export default function PortfolioPage() {
           )}
         </section>
 
-        {/* ═══ HONORS, PATENTS & CREDENTIALS ═══ */}
-        <section>
-          <SectionHeader
-            id="achievements"
-            title="Honors, Patents & Credentials"
-            count={resumeData.achievements?.length}
-            description="Verified Accreditations, Fellowships & Government Filings"
-          />
+        {/* ═══ 6. CREDENTIALS, PATENTS & HONORS ═══ */}
+        <section id="credentials" className="scroll-mt-28">
+          <div className="pb-6 border-b border-white/10 mb-8">
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Honors, Patents & Credentials
+            </h2>
+            <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
+              Verified accreditations, fellowships, and government intellectual property filings
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {resumeData.achievements?.map((ach, i) => {
               const isPatent = ach.title.toLowerCase().includes('patent')
-              const isAmazon = ach.title.toLowerCase().includes('amazon')
-              const isAnthropic = ach.title.toLowerCase().includes('anthropic')
 
               return (
-                <SpotlightCard
+                <div
                   key={i}
-                  className="p-5 flex flex-col justify-between"
-                  borderGlowColor={
+                  className={`p-6 rounded-xl border flex flex-col justify-between gap-4 ${
                     isPatent
-                      ? 'rgba(251, 191, 36, 0.35)'
-                      : isAmazon || isAnthropic
-                      ? 'rgba(0, 245, 155, 0.3)'
-                      : 'rgba(255, 255, 255, 0.12)'
-                  }
+                      ? 'bg-amber-500/[0.03] border-amber-500/25'
+                      : 'bg-white/[0.02] border-white/10'
+                  }`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3 mb-2.5">
-                      <div className="flex items-center gap-2.5">
-                        {isPatent ? (
-                          <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-300 shrink-0">
-                            <ShieldCheck size={16} />
-                          </div>
-                        ) : isAmazon ? (
-                          <div className="p-1.5 rounded-lg bg-white/[0.04] text-[#00f59b] shrink-0">
-                            <Award size={16} />
-                          </div>
-                        ) : isAnthropic ? (
-                          <div className="p-1.5 rounded-lg bg-emerald-500/10 text-[#00f59b] shrink-0">
-                            <CheckCircle2 size={16} />
-                          </div>
-                        ) : (
-                          <div className="p-1.5 rounded-lg bg-white/[0.04] text-neutral-400 shrink-0">
-                            <CheckCircle2 size={16} />
-                          </div>
-                        )}
-                        <h3 className="text-base font-bold text-white tracking-tight leading-snug">
-                          {ach.title}
-                        </h3>
-                      </div>
-                      <span className="font-mono text-xs text-neutral-400 bg-white/[0.04] px-2.5 py-0.5 rounded-lg border border-white/10 shrink-0">
+                    <div className="flex items-start justify-between gap-3 mb-2">
+                      <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                        {ach.title}
+                      </h3>
+                      <span className="font-mono text-xs text-neutral-400 bg-white/[0.04] px-2.5 py-0.5 rounded-md border border-white/10 shrink-0">
                         {ach.year}
                       </span>
                     </div>
-
-                    <p className="text-sm text-neutral-300 leading-relaxed pl-9">
+                    <p className="text-sm text-neutral-300 leading-relaxed">
                       {ach.description}
                     </p>
                   </div>
 
                   {ach.verifyLink && (
-                    <div className="pt-3 pl-9 mt-3 border-t border-white/[0.06]">
+                    <div className="pt-3 border-t border-white/10">
                       <a
                         href={ach.verifyLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#00f59b] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-white hover:underline"
                       >
                         <ExternalLink size={12} /> Verify Credential
                       </a>
                     </div>
                   )}
-                </SpotlightCard>
+                </div>
               )
             })}
           </div>
-        </section>
 
-        {/* ═══ OPEN SOURCE CONTRIBUTIONS ═══ */}
-        <section>
-          <SectionHeader
-            id="open-source"
-            title="Open Source Contributions"
-            count={resumeData.openSource?.length}
-            description="Upstream Engineering & Visualization Libraries"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {resumeData.openSource?.map((proj, i) => (
-              <SpotlightCard key={i} className="p-6 flex flex-col justify-between" borderGlowColor="rgba(255, 255, 255, 0.15)">
-                <div>
-                  <div className="flex items-start justify-between gap-3 mb-2">
+          {/* Open Source Contributions */}
+          {resumeData.openSource && resumeData.openSource.length > 0 && (
+            <div className="mt-8 pt-8 border-t border-white/10">
+              <h3 className="font-heading text-xl font-bold text-white mb-4">
+                Open Source Contributions
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {resumeData.openSource.map((proj, i) => (
+                  <div key={i} className="p-5 rounded-xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <GitMerge size={16} className="text-[#00f59b]" />
-                        <h3 className="font-heading text-xl font-bold text-white">
-                          {proj.title}
-                        </h3>
+                      <div className="flex items-start justify-between gap-3 mb-2">
+                        <div className="flex items-center gap-2">
+                          <GitMerge size={16} className="text-neutral-400" />
+                          <h4 className="font-heading text-lg font-bold text-white">{proj.title}</h4>
+                        </div>
+                        {proj.link && (
+                          <a
+                            href={proj.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-neutral-200 hover:text-white"
+                          >
+                            <Github size={12} /> Repo
+                          </a>
+                        )}
                       </div>
-                      {proj.subtitle && (
-                        <p className="text-sm text-neutral-400 font-medium">
-                          {proj.subtitle}
-                        </p>
+                      <p className="text-sm text-neutral-300 leading-relaxed mt-2">{proj.description}</p>
+                      {proj.details && (
+                        <p className="text-xs text-neutral-400 mt-2 font-mono">{proj.details}</p>
                       )}
                     </div>
-                    {proj.link && (
-                      <a
-                        href={proj.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono text-neutral-200 hover:text-white hover:bg-white/[0.08] transition-all"
-                      >
-                        <Github size={13} /> Repository
-                      </a>
-                    )}
                   </div>
-
-                  <p className="text-sm text-neutral-200 leading-relaxed mt-3">
-                    {proj.description}
-                  </p>
-                  {proj.details && (
-                    <p className="text-xs text-neutral-400 mt-2 font-mono">
-                      {proj.details}
-                    </p>
-                  )}
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
-        </section>
-
-        {/* ═══ CONTACT & CONNECT ═══ */}
-        <section>
-          <SectionHeader
-            id="contact"
-            title="Contact & Connect"
-            description="Open for Collaborations in AI/ML Systems & Full Stack Engineering"
-          />
-
-          <SpotlightCard className="p-6 sm:p-8" borderGlowColor="rgba(0, 245, 155, 0.3)">
-            {/* Terminal Command Station Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 mb-6 rounded-xl bg-black/50 border border-white/[0.08] font-mono text-xs">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00f59b] animate-ping" />
-                <span className="text-[#00f59b] font-bold tracking-wider">COMMAND DISPATCH CONSOLE</span>
-                <span className="text-neutral-600 hidden sm:inline">•</span>
-                <span className="text-neutral-400 hidden sm:inline">PUNE, IN (UTC+5:30)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-[#00f59b] font-semibold">
-                  STATUS: READY FOR PRODUCTION DISPATCH
-                </span>
+                ))}
               </div>
             </div>
+          )}
+        </section>
 
-            <p className="text-base sm:text-lg text-neutral-200 mb-8 leading-relaxed max-w-2xl font-normal">
-              {resumeData.contact?.availability || 'Open to new opportunities and collaborations in AI/ML systems and full stack engineering.'}
+        {/* ═══ 7. CONTACT & OUTREACH ═══ */}
+        <section id="contact" className="scroll-mt-28">
+          <div className="p-8 sm:p-12 rounded-2xl bg-white/[0.03] border border-white/15">
+            <h2 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              Let's connect.
+            </h2>
+            <p className="text-base sm:text-lg text-neutral-300 mt-3 mb-8 leading-relaxed max-w-2xl font-normal">
+              {resumeData.contact?.availability || 'Open for high-impact AI/ML engineering, research roles, and systems architecture collaborations.'}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Email */}
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05] transition-all flex items-center justify-between group">
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center justify-between group">
                 <a
                   href={`mailto:${resumeData.contact?.email}`}
                   className="flex items-center gap-3 text-sm sm:text-base text-neutral-200 group-hover:text-white transition-colors truncate"
                 >
-                  <div className="p-2 rounded-lg bg-emerald-500/10 text-[#00f59b] shrink-0">
-                    <Mail size={16} />
-                  </div>
+                  <Mail size={18} className="text-white shrink-0" />
                   <span className="truncate font-medium">{resumeData.contact?.email}</span>
                 </a>
                 <button
-                  onClick={() => copyToClipboard(resumeData.contact?.email, 'email', 'Copied email address')}
+                  onClick={() => copyToClipboard(resumeData.contact?.email, 'email', 'Copied email')}
                   aria-label="Copy email address"
                   className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
                 >
-                  {copiedKey === 'email' ? <Check size={16} className="text-[#00f59b]" /> : <Copy size={16} />}
+                  {copiedKey === 'email' ? <Check size={16} className="text-white" /> : <Copy size={16} />}
                 </button>
               </div>
 
               {/* Phone */}
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05] transition-all flex items-center justify-between group">
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center justify-between group">
                 <a
                   href={`tel:${resumeData.contact?.phone}`}
                   className="flex items-center gap-3 text-sm sm:text-base text-neutral-200 group-hover:text-white transition-colors"
                 >
-                  <div className="p-2 rounded-lg bg-emerald-500/10 text-[#00f59b] shrink-0">
-                    <Phone size={16} />
-                  </div>
+                  <Phone size={18} className="text-white shrink-0" />
                   <span className="font-mono text-sm">{resumeData.contact?.phone}</span>
                 </a>
                 <button
@@ -1169,16 +1067,14 @@ export default function PortfolioPage() {
                   aria-label="Copy phone number"
                   className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
                 >
-                  {copiedKey === 'phone' ? <Check size={16} className="text-[#00f59b]" /> : <Copy size={16} />}
+                  {copiedKey === 'phone' ? <Check size={16} className="text-white" /> : <Copy size={16} />}
                 </button>
               </div>
 
               {/* Location */}
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center gap-3 text-sm sm:text-base text-neutral-300">
-                <div className="p-2 rounded-lg bg-amber-500/10 text-amber-300 shrink-0">
-                  <MapPin size={16} />
-                </div>
-                <span className="font-medium">{resumeData.contact?.location}</span>
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center gap-3 text-sm sm:text-base text-neutral-300">
+                <MapPin size={18} className="text-neutral-400 shrink-0" />
+                <span>{resumeData.contact?.location}</span>
               </div>
 
               {/* LinkedIn */}
@@ -1187,37 +1083,32 @@ export default function PortfolioPage() {
                   href={resumeData.contact.links.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05] flex items-center justify-between text-sm sm:text-base text-neutral-200 hover:text-white transition-all group"
+                  className="p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-white/25 flex items-center justify-between text-sm sm:text-base text-neutral-200 hover:text-white transition-all group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 shrink-0">
-                      <Linkedin size={16} />
-                    </div>
-                    <span className="font-medium">LinkedIn Profile</span>
+                    <Linkedin size={18} className="text-neutral-400 shrink-0" />
+                    <span>LinkedIn Profile</span>
                   </div>
-                  <ArrowUpRight size={16} className="text-neutral-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight size={16} className="text-neutral-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               )}
             </div>
-          </SpotlightCard>
+          </div>
         </section>
       </main>
 
       {/* ═══ FOOTER ═══ */}
-      <footer className="border-t border-white/[0.08] py-12 bg-[#050608] relative z-10">
+      <footer className="border-t border-white/10 py-10 bg-[#050609] relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#00f59b]" />
-            <span className="font-mono text-xs text-neutral-400 uppercase tracking-wider">
-              {resumeData.name} • {new Date().getFullYear()}
-            </span>
-          </div>
+          <span className="font-mono text-xs text-neutral-400 uppercase tracking-wider">
+            {resumeData.name} • {new Date().getFullYear()}
+          </span>
 
-          <div className="flex items-center gap-4 text-xs font-mono text-neutral-500">
-            <span>Last updated: October 2026</span>
+          <div className="flex items-center gap-4 text-xs font-mono text-neutral-400">
+            <span>October 2026</span>
             <span>•</span>
-            <Link to="/" className="text-neutral-400 hover:text-[#00f59b] transition-colors cursor-pointer">
-              Return to 3D Orbital Gateway
+            <Link to="/" className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
+              Return to 3D Orbit Gateway
             </Link>
           </div>
         </div>
@@ -1238,9 +1129,9 @@ export default function PortfolioPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-[#0e121a] border border-[#00f59b]/40 text-white font-mono text-xs shadow-2xl flex items-center gap-2"
+            className="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-white text-neutral-950 font-sans text-xs font-semibold shadow-2xl flex items-center gap-2"
           >
-            <Check size={14} className="text-[#00f59b]" />
+            <Check size={14} />
             <span>{toastMessage}</span>
           </motion.div>
         )}
