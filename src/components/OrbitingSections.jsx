@@ -2,6 +2,7 @@ import { useRef, useState, useMemo, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import { resumeData } from '../data/resumeData'
+import { polarToCartesian } from '../utils/coordinateHelpers'
 import { Cpu, Briefcase, Rocket, GraduationCap, Mail, Trophy, Globe, Heart } from 'lucide-react'
 import * as THREE from 'three'
 
@@ -17,53 +18,39 @@ const iconMap = {
 }
 
 const sectionRoutes = {
-    skills: '/portfolio#skills',
-    experience: '/portfolio#experience',
-    projects: '/portfolio#projects',
-    education: '/portfolio#education',
-    achievements: '/portfolio#achievements',
-    open_source: '/portfolio#open-source',
-    interests: '/portfolio#contact',
-    contact: '/portfolio#contact'
+    skills: '/about#skills',
+    experience: '/experience',
+    projects: '/projects',
+    education: '/about#education',
+    achievements: '/about#achievements',
+    open_source: '/about#open-source',
+    interests: '/about#interests',
+    contact: '/contact'
 }
 
-const DEFAULT_SECTIONS = [
-    { id: 'experience', name: 'Experience', icon: 'Briefcase', color: '#00E5FF', orbitRadius: 10.5 },
-    { id: 'skills', name: 'Skills', icon: 'Cpu', color: '#FF0055', orbitRadius: 12.0 },
-    { id: 'achievements', name: 'Achievements', icon: 'Trophy', color: '#00ff88', orbitRadius: 13.5 },
-    { id: 'contact', name: 'Contact', icon: 'Mail', color: '#FFB300', orbitRadius: 15.0 },
-    { id: 'projects', name: 'Projects', icon: 'Rocket', color: '#FFB300', orbitRadius: 16.5 },
-    { id: 'open_source', name: 'Open Source', icon: 'Globe', color: '#00E5FF', orbitRadius: 18.0 },
-    { id: 'education', name: 'Education', icon: 'GraduationCap', color: '#a485ff', orbitRadius: 19.5 },
-    { id: 'interests', name: 'Interests', icon: 'Heart', color: '#ff0055', orbitRadius: 21.0 }
-]
-
-function SectionOrb({ section, isHovered, onHover, onNavigate, angleRef, speedMultiplierRef, mouseOffsetRef }) {
+function SectionOrb({ section, isHovered, onHover, onNavigate, gravityOffset }) {
     const IconComponent = iconMap[section.icon]
     const route = sectionRoutes[section.id]
-    const groupRef = useRef()
     const meshRef = useRef()
+    const groupRef = useRef()
 
+    // Apply gravity offset + floating animation
     useFrame((state) => {
-        if (!groupRef.current) return
-
-        // Compute current angle based on shared synchronized orbit time
-        const currentAngle = section.baseAngle + angleRef.current
-
-        // Subtle individual breathing per planet
-        const r = section.radius + Math.sin(state.clock.elapsedTime * 0.4 + section.index) * 0.12
-        const targetX = Math.cos(currentAngle) * r + (mouseOffsetRef?.current?.x || 0)
-        const targetZ = Math.sin(currentAngle) * r + (mouseOffsetRef?.current?.z || 0)
-        const targetY = Math.sin(state.clock.elapsedTime * 0.6 + section.index * 1.3) * 0.35
-
-        // Smooth position update directly on Three.js object (zero React re-renders)
-        groupRef.current.position.x = targetX
-        groupRef.current.position.y = targetY
-        groupRef.current.position.z = targetZ
-
-        // Floating spin
         if (meshRef.current) {
-            meshRef.current.rotation.y += 0.01
+            meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5 + section.index) * 0.3
+        }
+        if (groupRef.current && gravityOffset) {
+            // Smooth lerp to gravity offset position
+            groupRef.current.position.x = THREE.MathUtils.lerp(
+                groupRef.current.position.x,
+                section.position[0] + gravityOffset.x,
+                0.05
+            )
+            groupRef.current.position.z = THREE.MathUtils.lerp(
+                groupRef.current.position.z,
+                section.position[2] + gravityOffset.z,
+                0.05
+            )
         }
     })
 
@@ -77,38 +64,39 @@ function SectionOrb({ section, isHovered, onHover, onNavigate, angleRef, speedMu
     return (
         <group
             ref={groupRef}
+            position={section.position}
             onPointerOver={(e) => { e.stopPropagation(); onHover(section) }}
             onPointerOut={(e) => { e.stopPropagation(); onHover(null) }}
             onClick={handleClick}
         >
             <group ref={meshRef}>
-                {/* Planet Sphere */}
+                {/* Planet-like Orb */}
                 <mesh>
-                    <sphereGeometry args={[0.65, 32, 32]} />
+                    <sphereGeometry args={[0.6, 32, 32]} />
                     <meshStandardMaterial
                         color={section.color}
                         emissive={section.color}
-                        emissiveIntensity={isHovered ? 2.2 : 0.85}
-                        roughness={0.25}
-                        metalness={0.75}
+                        emissiveIntensity={isHovered ? 2 : 0.8}
+                        roughness={0.3}
+                        metalness={0.7}
                     />
                 </mesh>
 
                 {/* Atmosphere Glow */}
                 <mesh>
-                    <sphereGeometry args={[0.82, 32, 32]} />
+                    <sphereGeometry args={[0.75, 32, 32]} />
                     <meshBasicMaterial
                         color={section.color}
                         transparent
-                        opacity={isHovered ? 0.35 : 0.12}
-                        side={THREE.DoubleSide}
+                        opacity={isHovered ? 0.3 : 0.1}
+                        side={2}
                     />
                 </mesh>
             </group>
 
             {/* Label */}
             <Html
-                position={[0, 1.85, 0]}
+                position={[0, 1.8, 0]}
                 center
                 style={{
                     pointerEvents: 'auto',
@@ -122,23 +110,18 @@ function SectionOrb({ section, isHovered, onHover, onNavigate, angleRef, speedMu
                     style={{ cursor: 'pointer' }}
                 >
                     <div
-                        className={`w-10 h-10 flex items-center justify-center rounded-full backdrop-blur-md mb-1.5 transition-all duration-300 border shadow-lg ${isHovered
-                            ? 'bg-neutral-900/90 border-[var(--color-phosphor-green)] scale-110 shadow-[0_0_12px_rgba(0,232,123,0.3)]'
-                            : 'bg-black/80 border-white/20 hover:border-white/40'
+                        className={`w-10 h-10 flex items-center justify-center rounded-full backdrop-blur-sm mb-1 transition-all duration-300 border ${isHovered
+                            ? 'bg-white/20 border-white/40'
+                            : 'bg-black/80 border-white/20'
                             }`}
                         style={{ margin: '0 auto' }}
                     >
-                        {IconComponent && (
-                            <IconComponent
-                                size={18}
-                                color={isHovered ? '#00e87b' : '#ffffff'}
-                            />
-                        )}
+                        {IconComponent && <IconComponent size={18} color="#ffffff" />}
                     </div>
                     <span
-                        className="text-xs font-mono font-semibold uppercase tracking-wider whitespace-nowrap block text-white px-2.5 py-0.5 rounded bg-black/75 backdrop-blur-xs border border-white/10"
+                        className="text-[9px] font-medium uppercase tracking-wide whitespace-nowrap block text-white"
                         style={{
-                            textShadow: '0 0 8px rgba(0,0,0,1)'
+                            textShadow: '0 0 8px rgba(0,0,0,1), 0 0 15px rgba(0,0,0,1)'
                         }}
                     >
                         {section.name}
@@ -150,19 +133,28 @@ function SectionOrb({ section, isHovered, onHover, onNavigate, angleRef, speedMu
 }
 
 function OrbitalRing({ radius, color = '#00ff88' }) {
-    const geometry = useMemo(() => {
-        const points = []
-        const segments = 128
-        for (let i = 0; i <= segments; i++) {
-            const angle = (i / segments) * Math.PI * 2
-            points.push(new THREE.Vector3(Math.cos(angle) * radius, 0, Math.sin(angle) * radius))
+    const lineRef = useRef()
+    
+    useEffect(() => {
+        if (lineRef.current) {
+            const points = []
+            const segments = 128
+            
+            for (let i = 0; i <= segments; i++) {
+                const angle = (i / segments) * Math.PI * 2
+                const x = Math.cos(angle) * radius
+                const z = Math.sin(angle) * radius
+                points.push(new THREE.Vector3(x, 0, z))
+            }
+            
+            const geometry = new THREE.BufferGeometry().setFromPoints(points)
+            lineRef.current.geometry = geometry
         }
-        return new THREE.BufferGeometry().setFromPoints(points)
     }, [radius])
-
+    
     return (
-        <line geometry={geometry}>
-            <lineBasicMaterial color={color} opacity={0.16} transparent />
+        <line ref={lineRef}>
+            <lineBasicMaterial attach="material" color={color} opacity={0.15} transparent />
         </line>
     )
 }
@@ -170,89 +162,113 @@ function OrbitalRing({ radius, color = '#00ff88' }) {
 export default function OrbitingSections({ position = [0, 0, 0], onNavigate, mousePosition = { x: 0.5, y: 0.5 } }) {
     const groupRef = useRef()
     const [hoveredSection, setHoveredSection] = useState(null)
-    const hoveredRef = useRef(false)
-    const angleRef = useRef(0)
-    const currentSpeedRef = useRef(0.09) // Cruise orbital velocity
-    const speedMultiplierRef = useRef(1)
-    const mouseOffsetRef = useRef({ x: 0, z: 0 })
-
-    useEffect(() => {
-        hoveredRef.current = !!hoveredSection
-    }, [hoveredSection])
+    const elapsedTimeRef = useRef(0)
+    const frozenTimeRef = useRef(0)   // Tracks orbital time, paused/slowed on hover
+    const hoveredRef = useRef(false)  // Ref mirror of hoveredSection for useFrame
+    const mousePositionRef = useRef(mousePosition) // Ref mirror of mousePosition for useFrame
 
     // Setup base section data with orbital info
     const sectionData = useMemo(() => {
-        const sections = resumeData?.sections || DEFAULT_SECTIONS
-        const count = sections.length
+        const count = resumeData.sections.length
 
-        return sections.map((section, index) => {
-            const radius = section.orbitRadius || (10.5 + index * 1.5)
-            // Even angular spacing prevents collision and preserves balanced visual layout
+        return resumeData.sections.map((section, index) => {
+            const radius = section.orbitRadius || 14
             const baseAngle = (index / count) * Math.PI * 2 - Math.PI / 2
-            return {
-                ...section,
-                baseAngle,
-                radius,
-                index
+            return { 
+                ...section, 
+                baseAngle, 
+                radius, 
+                index,
+                orbitSpeed: 0.45 - (index * 0.02) // Medium orbital speeds, closer planets still move faster
             }
         })
     }, [])
 
-    // Get unique orbital radii for rings
+    // Get unique orbital radii for rendering rings
     const orbitalRadii = useMemo(() => {
-        return [...new Set(sectionData.map((s) => s.radius))].sort((a, b) => a - b)
+        const radii = [...new Set(sectionData.map(s => s.radius))].sort((a, b) => a - b)
+        return radii
     }, [sectionData])
 
-    // Global frame loop: smooth speed lerping and synchronized progression
-    useFrame((_, delta) => {
-        // When a planet is hovered, smoothly ease speed to slow-motion (0.01 rad/s)
-        const targetSpeed = hoveredRef.current ? 0.012 : 0.085
-        currentSpeedRef.current = THREE.MathUtils.lerp(
-            currentSpeedRef.current,
-            targetSpeed,
-            Math.min(delta * 4, 1)
-        )
+    // Calculate dynamic positions and gravity offsets
+    const getDynamicPositions = (elapsedTime, isHovering = false) => {
+        const count = sectionData.length
+        const positions = []
+        const offsets = []
 
-        // Advance synchronized orbit angle
-        angleRef.current += delta * currentSpeedRef.current
+        const mouseX = (mousePosition.x - 0.5) * 40
+        const mouseZ = (mousePosition.y - 0.5) * 40
 
-        // Smooth subtle gravitational drift toward mouse cursor
-        const targetMouseX = (mousePosition.x - 0.5) * 1.8
-        const targetMouseZ = (mousePosition.y - 0.5) * 1.8
-        mouseOffsetRef.current.x = THREE.MathUtils.lerp(
-            mouseOffsetRef.current.x,
-            targetMouseX,
-            0.05
-        )
-        mouseOffsetRef.current.z = THREE.MathUtils.lerp(
-            mouseOffsetRef.current.z,
-            targetMouseZ,
-            0.05
-        )
+        sectionData.forEach((section) => {
+            // Calculate orbital angle: base angle + time-based rotation
+            const currentAngle = section.baseAngle + (elapsedTime * section.orbitSpeed)
+            const pos = polarToCartesian(section.radius, currentAngle)
+            const currentPos = [pos[0], 0, pos[2]]
+
+            // Calculate gravity pull toward cursor (reduce strength during hover)
+            const dx = mouseX - currentPos[0]
+            const dz = mouseZ - currentPos[2]
+            const distance = Math.sqrt(dx * dx + dz * dz)
+            const gravityMultiplier = isHovering ? 0.1 : 1 // Reduce gravity during hover
+            const strength = Math.min(1.5, 10 / (distance + 5)) * gravityMultiplier
+            const offsetX = (dx / (distance + 1)) * strength * 0.3
+            const offsetZ = (dz / (distance + 1)) * strength * 0.3
+
+            positions.push({ ...section, position: currentPos, index: section.index })
+            offsets.push({ x: offsetX, z: offsetZ })
+        })
+
+        return { positions, offsets }
+    }
+
+    const [dynamicData, setDynamicData] = useState(() => getDynamicPositions(0, false))
+
+    // Keep refs in sync with latest props/state so useFrame never reads stale values
+    useEffect(() => { hoveredRef.current = !!hoveredSection }, [hoveredSection])
+    useEffect(() => { mousePositionRef.current = mousePosition }, [mousePosition])
+
+    // Update positions with two-stage speed control:
+    //   - Full speed   : mouse is away from all orbital rings
+    //   - Slow (15%)   : mouse is within ~2.5 units of any orbital ring
+    //   - Stopped (0%) : mouse is directly over a planet
+    useFrame((state, delta) => {
+        elapsedTimeRef.current = state.clock.elapsedTime
+
+        if (!hoveredRef.current) {
+            // Project mouse to world-space XZ plane (same mapping used for gravity)
+            const mp = mousePositionRef.current
+            const mouseX = (mp.x - 0.5) * 40
+            const mouseZ = (mp.y - 0.5) * 40
+            const mouseDistFromCenter = Math.sqrt(mouseX * mouseX + mouseZ * mouseZ)
+
+            // Check if cursor is close to any orbital ring
+            const nearOrbit = orbitalRadii.some(
+                (radius) => Math.abs(mouseDistFromCenter - radius) < 2.5
+            )
+
+            // Slow to 15% speed near orbits, full speed otherwise
+            frozenTimeRef.current += delta * (nearOrbit ? 0.15 : 1)
+        }
+
+        setDynamicData(getDynamicPositions(frozenTimeRef.current, hoveredRef.current))
     })
 
     return (
         <group ref={groupRef} position={position}>
             {/* Render orbital rings */}
-            {sectionData.map((section) => (
-                <OrbitalRing
-                    key={`orbit-${section.id}`}
-                    radius={section.radius}
-                    color={section.color || '#00ff88'}
-                />
+            {orbitalRadii.map((radius, idx) => (
+                <OrbitalRing key={`orbit-${idx}`} radius={radius} color="#00ff88" />
             ))}
 
             {/* Render planets */}
-            {sectionData.map((section) => (
+            {dynamicData.positions.map((sectionWithPos, index) => (
                 <SectionOrb
-                    key={section.id}
-                    section={section}
-                    isHovered={hoveredSection?.id === section.id}
+                    key={sectionWithPos.id}
+                    section={sectionWithPos}
+                    isHovered={hoveredSection?.id === sectionWithPos.id}
                     onHover={setHoveredSection}
                     onNavigate={onNavigate}
-                    angleRef={angleRef}
-                    speedMultiplierRef={speedMultiplierRef}
-                    mouseOffsetRef={mouseOffsetRef}
+                    gravityOffset={dynamicData.offsets[index]}
                 />
             ))}
         </group>

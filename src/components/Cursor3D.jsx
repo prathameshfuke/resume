@@ -78,11 +78,12 @@ export default function Cursor3D() {
                 }}
             >
                 <div
-                    className="rounded-full bg-white w-2 h-2"
+                    className="rounded-full bg-white"
                     style={{
+                        width: isHovered ? 12 : 8,
+                        height: isHovered ? 12 : 8,
                         boxShadow: '0 0 10px #00E5FF, 0 0 20px #00E5FF',
-                        transform: isHovered ? 'scale(1.5)' : 'scale(1)',
-                        transition: 'transform 0.15s ease-out'
+                        transition: 'width 0.15s ease-out, height 0.15s ease-out'
                     }}
                 />
             </div>
@@ -90,21 +91,16 @@ export default function Cursor3D() {
             {/* Trailing ring */}
             <div
                 ref={ringRef}
-                className="fixed top-0 left-0 pointer-events-none z-[9998]"
+                className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-[#00E5FF]/60 bg-[#00E5FF]/10"
                 style={{
+                    width: isHovered ? 24 : 20,
+                    height: isHovered ? 24 : 20,
+                    boxShadow: '0 0 15px rgba(0, 229, 255, 0.3)',
                     willChange: 'transform',
-                    backfaceVisibility: 'hidden'
+                    backfaceVisibility: 'hidden',
+                    transition: 'width 0.15s ease-out, height 0.15s ease-out, border-color 0.15s ease'
                 }}
-            >
-                <div
-                    className="w-5 h-5 rounded-full border border-[#00E5FF]/60 bg-[#00E5FF]/10"
-                    style={{
-                        boxShadow: '0 0 15px rgba(0, 229, 255, 0.3)',
-                        transform: isHovered ? 'scale(1.25)' : 'scale(1)',
-                        transition: 'transform 0.15s ease-out, border-color 0.15s ease'
-                    }}
-                />
-            </div>
+            />
         </>
     )
 }

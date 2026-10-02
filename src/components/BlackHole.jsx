@@ -34,8 +34,8 @@ export default function BlackHole({ position = [0, 0, 0] }) {
 
         for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2
-            const radius = 4.5 + Math.random() * 2.2
-            const height = (Math.random() - 0.5) * 0.22
+            const radius = 5 + Math.random() * 2.5
+            const height = (Math.random() - 0.5) * 0.25
 
             positions[i * 3] = Math.cos(angle) * radius
             positions[i * 3 + 1] = height
@@ -52,8 +52,8 @@ export default function BlackHole({ position = [0, 0, 0] }) {
 
         for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2
-            const radius = 6.6 + Math.random() * 1.7
-            const height = (Math.random() - 0.5) * 0.35
+            const radius = 7.5 + Math.random() * 3
+            const height = (Math.random() - 0.5) * 0.4
 
             positions[i * 3] = Math.cos(angle) * radius
             positions[i * 3 + 1] = height

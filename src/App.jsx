@@ -3,9 +3,16 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import { AnimatePresence } from 'framer-motion'
 import LandingPage from './components/LandingPage'
 import PortfolioPage from './pages/PortfolioPage'
+import Cursor3D from './components/Cursor3D'
 import HyperspaceLoader from './components/HyperspaceLoader'
 import PageTransition from './components/PageTransition'
 import ErrorBoundary from './components/ErrorBoundary'
+
+function CursorWrapper() {
+  const location = useLocation()
+  if (location.pathname.startsWith('/portfolio')) return null
+  return <Cursor3D />
+}
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -64,6 +71,7 @@ function App() {
   return (
     <Router>
       <ErrorBoundary>
+        <CursorWrapper />
         <AnimatedRoutes />
       </ErrorBoundary>
     </Router>
