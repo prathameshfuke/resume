@@ -1,6 +1,9 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
+import RevealText from '../components/RevealText'
+import MotionCard from '../components/MotionCard'
+import CountUp from '../components/CountUp'
 import { resumeData } from '../data/resumeData'
 import ProjectDossierDrawer from '../components/ProjectDossierDrawer'
 import SGPATrajectoryChart from '../components/SGPATrajectoryChart'
@@ -33,6 +36,8 @@ export default function PortfolioPage() {
   const [isDossierOpen, setIsDossierOpen] = useState(false)
   const [copiedKey, setCopiedKey] = useState(null)
   const [toastMessage, setToastMessage] = useState(null)
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })
 
   // Scroll to anchor on load or hash change
   useEffect(() => {
@@ -124,6 +129,12 @@ export default function PortfolioPage() {
       />
 
       {/* ═══ FLOATING STUDIO NAVIGATION ═══ */}
+      {/* Reading progress */}
+      <motion.div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left bg-gradient-to-r from-amber-300 via-orange-400 to-rose-500"
+        style={{ scaleX: progress }}
+      />
       <header className="sticky top-0 z-40 px-4 sm:px-6 pt-5 pb-3">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-2.5 rounded-full bg-[#0d0f14]/85 border border-white/10 backdrop-blur-xl shadow-2xl">
           
@@ -180,7 +191,7 @@ export default function PortfolioPage() {
       <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-36 flex flex-col gap-28">
 
         {/* ═══ 1. EDITORIAL HERO SECTION ═══ */}
-        <section className="pt-6 sm:pt-12 border-b border-white/10 pb-16">
+        <motion.section className="pt-6 sm:pt-12 border-b border-white/10 pb-16">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -190,7 +201,7 @@ export default function PortfolioPage() {
             {/* Candidate Identity Title */}
             <div>
               <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
-                {resumeData.name}
+                <RevealText text={resumeData.name} stagger={0.025} />
               </h1>
               <p className="mt-3 text-xl sm:text-2xl text-neutral-300 font-medium">
                 {resumeData.role}
@@ -209,7 +220,7 @@ export default function PortfolioPage() {
                   Academic Rank 1
                 </span>
                 <div className="flex items-baseline gap-1 mt-1">
-                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white">9.56</span>
+                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white"><CountUp to={9.56} decimals={2} /></span>
                   <span className="text-xs text-neutral-400 font-mono">/ 10 CGPA</span>
                 </div>
                 <span className="text-xs text-neutral-300 block mt-1">
@@ -222,7 +233,7 @@ export default function PortfolioPage() {
                   Government Patent
                 </span>
                 <div className="flex items-baseline gap-1 mt-1">
-                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white">1</span>
+                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white"><CountUp to={1} duration={0.8} /></span>
                   <span className="text-xs text-neutral-400 font-mono">Filing</span>
                 </div>
                 <span className="text-xs text-neutral-300 block mt-1">
@@ -295,10 +306,10 @@ export default function PortfolioPage() {
               </button>
             </div>
           </motion.div>
-        </section>
+        </motion.section>
 
         {/* ═══ 2. FEATURED PROJECTS (INTERACTIVE SHOWCASE) ═══ */}
-        <section id="projects" className="scroll-mt-28">
+        <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="projects" className="scroll-mt-28">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
             <div>
               <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -546,7 +557,7 @@ export default function PortfolioPage() {
           {viewMode === 'catalog' && (
             <div className="flex flex-col gap-6">
               {filteredProjects.map((project, idx) => (
-                <div
+                <MotionCard index={idx}
                   key={project.title}
                   className="p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all flex flex-col gap-6"
                 >
@@ -633,18 +644,18 @@ export default function PortfolioPage() {
                       ))}
                     </div>
                   )}
-                </div>
+                </MotionCard>
               ))}
             </div>
           )}
-        </section>
+        </motion.section>
 
         {/* ═══ OPEN SOURCE ═══ */}
         {resumeData.openSource?.length > 0 && (() => {
           const prs = resumeData.openSource.flatMap((p) => p.prs || [])
           const merged = prs.filter((pr) => pr.status === 'merged').length
           return (
-            <section id="open-source" className="scroll-mt-28">
+            <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="open-source" className="scroll-mt-28">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
                 <div>
                   <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -661,7 +672,7 @@ export default function PortfolioPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {resumeData.openSource.map((proj) => (
-                  <article key={proj.title} className="p-5 sm:p-6 rounded-xl bg-white/[0.02] border border-white/10 flex flex-col gap-4">
+                  <MotionCard as="article" key={proj.title} className="p-5 sm:p-6 rounded-xl bg-white/[0.02] border border-white/10 flex flex-col gap-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h3 className="font-heading text-lg font-bold text-white">{proj.title}</h3>
@@ -705,15 +716,15 @@ export default function PortfolioPage() {
                         ))}
                       </ul>
                     )}
-                  </article>
+                  </MotionCard>
                 ))}
               </div>
-            </section>
+            </motion.section>
           )
         })()}
 
         {/* ═══ 3. WORK EXPERIENCE ═══ */}
-        <section id="experience" className="scroll-mt-28">
+        <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="experience" className="scroll-mt-28">
           <div className="pb-6 border-b border-white/10 mb-8">
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Work Experience
@@ -725,7 +736,7 @@ export default function PortfolioPage() {
 
           <div className="flex flex-col divide-y divide-white/10">
             {resumeData.experience?.map((exp, i) => (
-              <div key={exp.company + i} className="py-8 first:pt-0 last:pb-0">
+              <MotionCard index={i} lift={false} key={exp.company + i} className="py-8 first:pt-0 last:pb-0">
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
                   <div>
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -786,13 +797,13 @@ export default function PortfolioPage() {
                     ))}
                   </div>
                 )}
-              </div>
+              </MotionCard>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* ═══ 4. TECHNICAL SKILLS MATRIX ═══ */}
-        <section id="skills" className="scroll-mt-28">
+        <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="skills" className="scroll-mt-28">
           <div className="pb-6 border-b border-white/10 mb-8">
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Technical Skills Matrix
@@ -919,10 +930,10 @@ export default function PortfolioPage() {
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* ═══ 5. EDUCATION & SGPA TRAJECTORY ═══ */}
-        <section id="education" className="scroll-mt-28">
+        <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="education" className="scroll-mt-28">
           <div className="pb-6 border-b border-white/10 mb-8">
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Education
@@ -1003,10 +1014,10 @@ export default function PortfolioPage() {
               )}
             </div>
           )}
-        </section>
+        </motion.section>
 
         {/* ═══ 6. CREDENTIALS, PATENTS & HONORS ═══ */}
-        <section id="credentials" className="scroll-mt-28">
+        <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="credentials" className="scroll-mt-28">
           <div className="pb-6 border-b border-white/10 mb-8">
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Honors, Patents & Credentials
@@ -1021,7 +1032,7 @@ export default function PortfolioPage() {
               const isPatent = ach.title.toLowerCase().includes('patent')
 
               return (
-                <div
+                <MotionCard index={i}
                   key={i}
                   className={`p-6 rounded-xl border flex flex-col justify-between gap-4 ${
                     isPatent
@@ -1055,15 +1066,15 @@ export default function PortfolioPage() {
                       </a>
                     </div>
                   )}
-                </div>
+                </MotionCard>
               )
             })}
           </div>
 
-        </section>
+        </motion.section>
 
         {/* ═══ 7. CONTACT & OUTREACH ═══ */}
-        <section id="contact" className="scroll-mt-28">
+        <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="contact" className="scroll-mt-28">
           <div className="p-8 sm:p-12 rounded-2xl bg-white/[0.03] border border-white/15">
             <h2 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
               Let's connect.
@@ -1132,7 +1143,7 @@ export default function PortfolioPage() {
               )}
             </div>
           </div>
-        </section>
+        </motion.section>
       </main>
 
       {/* ═══ FOOTER ═══ */}
