@@ -9,10 +9,11 @@ import RevealText from './RevealText'
 const MotionLink = motion.create(Link)
 const EASE = [0.16, 1, 0.3, 1]
 // Nav pills drop in one after another once the name has started to appear.
+// No filter here: Safari hides elements that combine filter with backdrop-filter (the pills' frosted glass).
 const navList = { hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.6 } } }
 const navItem = {
-    hidden: { opacity: 0, y: -14, filter: 'blur(6px)' },
-    show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.6, ease: EASE } },
+    hidden: { opacity: 0, y: -14 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 }
 const menuItem = {
     hidden: { opacity: 0, y: 24 },
