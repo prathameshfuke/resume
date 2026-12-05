@@ -1,195 +1,139 @@
 import { useRef, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Points, PointMaterial } from '@react-three/drei'
+import { Billboard } from '@react-three/drei'
 import * as THREE from 'three'
 
+// A black hole drawn with shaders, after the look of a lensed thin accretion disk:
+// a disk whose gas orbits faster near the hole, hottest at its inner edge and brighter on the
+// side moving toward the camera; the far side of the disk lensed into an arc over the shadow;
+// and a thin photon ring. Everything is additive, so the bloom pass in Scene makes it glow.
+
+const HORIZON = 2
+const DISK_INNER = 2.7
+const DISK_OUTER = 9.5
+
+const NOISE = /* glsl */ `
+  float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float noise(vec3 x) {
+    vec3 i = floor(x), f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+               mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+  }
+  float fbm(vec3 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
+  // Blackbody-ish ramp: deep red -> orange -> pale gold -> white.
+  vec3 heat(float t) {
+    return mix(mix(vec3(0.55, 0.06, 0.02), vec3(1.0, 0.42, 0.08), smoothstep(0.0, 0.45, t)),
+               mix(vec3(1.0, 0.78, 0.45), vec3(1.0, 0.97, 0.9), smoothstep(0.75, 1.0, t)), smoothstep(0.4, 0.8, t));
+  }
+`
+
+const diskVertex = /* glsl */ `
+  varying vec2 vPos;
+  void main() { vPos = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+`
+
+const diskFragment = /* glsl */ `
+  uniform float uTime;
+  varying vec2 vPos;
+  ${NOISE}
+  void main() {
+    float r = length(vPos);
+    float t = clamp((r - ${DISK_INNER.toFixed(2)}) / (${(DISK_OUTER - DISK_INNER).toFixed(2)}), 0.0, 1.0);
+    float a = atan(vPos.y, vPos.x);
+    // Keplerian shear: inner gas laps the outer gas, which winds the noise into spiral streaks.
+    float swirl = a + uTime * 1.6 / pow(r, 1.5);
+    vec3 p = vec3(cos(swirl) * 2.2, sin(swirl) * 2.2, r * 1.4);
+    float gas = fbm(p + vec3(0.0, 0.0, -uTime * 0.05));
+    float streaks = fbm(vec3(cos(swirl) * 7.0, sin(swirl) * 7.0, r * 5.0));
+    float density = smoothstep(0.25, 0.85, gas * 0.75 + streaks * 0.45);
+    // Bright, sharp inner edge; long soft fade outward.
+    float edge = smoothstep(0.0, 0.035, t) * pow(1.0 - t, 1.6);
+    // Relativistic beaming: the approaching side (local -x) is brighter.
+    float beam = 1.0 + 0.65 * (-vPos.x / r);
+    float temp = pow(1.0 - t, 1.3);
+    vec3 col = heat(temp) * (0.25 + 1.3 * density) * edge * beam * (0.35 + 0.9 * temp);
+    gl_FragColor = vec4(col, 1.0);
+  }
+`
+
+// Camera-facing quad around the shadow: the photon ring and the lensed far side of the disk.
+const haloVertex = diskVertex
+const haloFragment = /* glsl */ `
+  uniform float uTime;
+  varying vec2 vPos;
+  ${NOISE}
+  void main() {
+    float r = length(vPos);
+    float a = atan(vPos.y, vPos.x);
+    float up = sin(a); // +1 over the top of the shadow, -1 under it
+    // Photon ring: a thin bright circle just outside the shadow.
+    float ring = exp(-pow((r - ${(HORIZON * 1.06).toFixed(3)}) / 0.035, 2.0)) * 1.6;
+    // Lensed disk: a broad arc over the top, a thin sliver underneath.
+    float width = mix(0.18, 1.15, smoothstep(-0.6, 0.9, up));
+    float d = (r - ${(HORIZON * 1.1).toFixed(3)}) / width;
+    float arc = exp(-d * d * 2.2) * step(${HORIZON.toFixed(2)}, r);
+    float swirl = a + uTime * 0.35;
+    float gas = fbm(vec3(cos(swirl) * 3.0, sin(swirl) * 3.0, r * 2.0 + uTime * 0.08));
+    float beam = 1.0 + 0.5 * (-vPos.x / max(r, 0.001));
+    vec3 col = vec3(1.0, 0.62, 0.25) * arc * (0.45 + 0.9 * gas) * beam * mix(0.55, 1.0, smoothstep(-1.0, 1.0, up));
+    col += vec3(1.0, 0.92, 0.8) * ring;
+    // Soft outer glow.
+    col += vec3(1.0, 0.45, 0.15) * 0.06 * exp(-max(r - ${HORIZON.toFixed(2)}, 0.0) * 0.9) * step(${HORIZON.toFixed(2)}, r);
+    gl_FragColor = vec4(col, 1.0);
+  }
+`
+
+function useShader(vertexShader, fragmentShader) {
+    return useMemo(() => new THREE.ShaderMaterial({
+        uniforms: { uTime: { value: 0 } },
+        vertexShader,
+        fragmentShader,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        toneMapped: false,
+    }), [vertexShader, fragmentShader])
+}
+
 export default function BlackHole({ position = [0, 0, 0] }) {
-    const groupRef = useRef()
-    const accretionRef = useRef()
-    const outerParticlesRef = useRef()
-    const glowRef = useRef()
+    const disk = useShader(diskVertex, diskFragment)
+    const halo = useShader(haloVertex, haloFragment)
+    const tilt = useRef()
+    const diskMesh = useRef()
+    const haloMesh = useRef()
 
-    // Inner accretion disk particles (dense, hot - white/yellow core)
-    const innerParticles = useMemo(() => {
-        const count = 10000
-        const positions = new Float32Array(count * 3)
-
-        for (let i = 0; i < count; i++) {
-            const angle = Math.random() * Math.PI * 2
-            const radius = 2.5 + Math.random() * 2.5
-            const height = (Math.random() - 0.5) * 0.15 * (1 - (radius - 2.5) / 2.5)
-
-            positions[i * 3] = Math.cos(angle) * radius
-            positions[i * 3 + 1] = height
-            positions[i * 3 + 2] = Math.sin(angle) * radius
-        }
-
-        return positions
-    }, [])
-
-    // Mid accretion particles (orange/amber)
-    const midParticles = useMemo(() => {
-        const count = 6000
-        const positions = new Float32Array(count * 3)
-
-        for (let i = 0; i < count; i++) {
-            const angle = Math.random() * Math.PI * 2
-            const radius = 5 + Math.random() * 2.5
-            const height = (Math.random() - 0.5) * 0.25
-
-            positions[i * 3] = Math.cos(angle) * radius
-            positions[i * 3 + 1] = height
-            positions[i * 3 + 2] = Math.sin(angle) * radius
-        }
-
-        return positions
-    }, [])
-
-    // Outer accretion disk particles (sparse, cooler - red)
-    const outerParticles = useMemo(() => {
-        const count = 4000
-        const positions = new Float32Array(count * 3)
-
-        for (let i = 0; i < count; i++) {
-            const angle = Math.random() * Math.PI * 2
-            const radius = 7.5 + Math.random() * 3
-            const height = (Math.random() - 0.5) * 0.4
-
-            positions[i * 3] = Math.cos(angle) * radius
-            positions[i * 3 + 1] = height
-            positions[i * 3 + 2] = Math.sin(angle) * radius
-        }
-
-        return positions
-    }, [])
-
-    // Animation
-    useFrame((state, delta) => {
-        if (groupRef.current) {
-            groupRef.current.rotation.y += delta * 0.08
-        }
-        if (accretionRef.current) {
-            accretionRef.current.rotation.y += delta * 0.35
-        }
-        if (outerParticlesRef.current) {
-            outerParticlesRef.current.rotation.y += delta * 0.08
-        }
-        // Pulsing glow effect
-        if (glowRef.current) {
-            glowRef.current.scale.setScalar(1 + Math.sin(state.clock.elapsedTime * 2) * 0.02)
-        }
+    useFrame((state) => {
+        const t = state.clock.elapsedTime
+        diskMesh.current.material.uniforms.uTime.value = t
+        haloMesh.current.material.uniforms.uTime.value = t
+        if (tilt.current) tilt.current.rotation.z = Math.sin(t * 0.15) * 0.015 // a slow, barely-there wobble
     })
 
     return (
         <group position={position}>
-            {/* Core Black Sphere (Event Horizon) */}
-            <mesh>
-                <sphereGeometry args={[2, 64, 64]} />
+            {/* Event horizon: pure black, drawn first so it hides the disk behind it. */}
+            <mesh renderOrder={-1}>
+                <sphereGeometry args={[HORIZON, 64, 64]} />
                 <meshBasicMaterial color="#000000" />
             </mesh>
 
-            {/* Inner Photon Ring - Bright white/blue */}
-            <mesh ref={glowRef}>
-                <sphereGeometry args={[2.15, 64, 64]} />
-                <meshBasicMaterial
-                    color="#ffeecc"
-                    transparent
-                    opacity={0.25}
-                    side={THREE.BackSide}
-                />
-            </mesh>
-
-            {/* Mid Glow Layer - Orange */}
-            <mesh>
-                <sphereGeometry args={[2.4, 64, 64]} />
-                <meshBasicMaterial
-                    color="#ff8833"
-                    transparent
-                    opacity={0.15}
-                    side={THREE.BackSide}
-                />
-            </mesh>
-
-            {/* Outer Glow Layer - Red/Orange fade */}
-            <mesh>
-                <sphereGeometry args={[2.8, 64, 64]} />
-                <meshBasicMaterial
-                    color="#ff4400"
-                    transparent
-                    opacity={0.08}
-                    side={THREE.BackSide}
-                />
-            </mesh>
-
-            {/* Inner Accretion Disk - White/Yellow hot core */}
-            <group ref={groupRef}>
-                <Points ref={accretionRef} positions={innerParticles}>
-                    <PointMaterial
-                        size={0.07}
-                        color="#ffffaa"
-                        transparent
-                        opacity={1}
-                        sizeAttenuation
-                        blending={THREE.AdditiveBlending}
-                        depthWrite={false}
-                    />
-                </Points>
+            {/* Accretion disk in the orbital plane. */}
+            <group ref={tilt}>
+                <mesh ref={diskMesh} rotation={[-Math.PI / 2, 0, 0]} material={disk}>
+                    <ringGeometry args={[DISK_INNER, DISK_OUTER, 256, 1]} />
+                </mesh>
             </group>
 
-            {/* Mid Accretion Ring - Orange/Amber */}
-            <Points positions={midParticles} rotation={[0.05, 0, 0]}>
-                <PointMaterial
-                    size={0.05}
-                    color="#ffaa44"
-                    transparent
-                    opacity={0.9}
-                    sizeAttenuation
-                    blending={THREE.AdditiveBlending}
-                    depthWrite={false}
-                />
-            </Points>
+            {/* Photon ring and lensed arc always face the camera. */}
+            <Billboard>
+                <mesh ref={haloMesh} material={halo}>
+                    <planeGeometry args={[HORIZON * 5, HORIZON * 5]} />
+                </mesh>
+            </Billboard>
 
-            {/* Outer Particles - Red */}
-            <Points ref={outerParticlesRef} positions={outerParticles}>
-                <PointMaterial
-                    size={0.04}
-                    color="#ff5522"
-                    transparent
-                    opacity={0.7}
-                    sizeAttenuation
-                    blending={THREE.AdditiveBlending}
-                    depthWrite={false}
-                />
-            </Points>
-
-            {/* Gravitational Lensing Ring - Bright edge */}
-            <mesh rotation={[Math.PI / 2 + 0.1, 0, 0]}>
-                <ringGeometry args={[2.05, 2.25, 128]} />
-                <meshBasicMaterial
-                    color="#ffffff"
-                    transparent
-                    opacity={0.3}
-                    side={2}
-                    blending={THREE.AdditiveBlending}
-                />
-            </mesh>
-
-            {/* Secondary Lensing Ring */}
-            <mesh rotation={[Math.PI / 2 - 0.1, 0, 0]}>
-                <ringGeometry args={[2.08, 2.2, 128]} />
-                <meshBasicMaterial
-                    color="#ffcc88"
-                    transparent
-                    opacity={0.2}
-                    side={2}
-                    blending={THREE.AdditiveBlending}
-                />
-            </mesh>
-
-            {/* Light rays emanating effect */}
-            <pointLight position={[0, 0, 0]} intensity={3} color="#ff6600" distance={15} decay={2} />
-            <pointLight position={[0, 1, 0]} intensity={1.5} color="#ffaa44" distance={10} decay={2} />
-            <pointLight position={[0, -1, 0]} intensity={1.5} color="#ffaa44" distance={10} decay={2} />
+            <pointLight intensity={25} color="#ff9a4a" distance={40} decay={1.6} />
         </group>
     )
 }

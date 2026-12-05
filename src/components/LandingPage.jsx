@@ -82,7 +82,7 @@ export default function LandingPage() {
                         Connect
                     </Link>
                     <a
-                        href={resumeData.resumeLink}
+                        href={resumeData.cvLink}
                         target="_blank"
                         rel="noreferrer"
                         className="px-4 py-2 bg-white text-black rounded-full hover:bg-neutral-200 transition-all duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
@@ -107,7 +107,7 @@ export default function LandingPage() {
                     <Link to="/contact" onClick={() => setMenuOpen(false)} className="text-xl text-white uppercase tracking-widest flex items-center gap-3">
                         <Mail size={20} /> Connect
                     </Link>
-                    <a href={resumeData.resumeLink} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)} className="text-xl text-black bg-white px-6 py-2 rounded-full uppercase tracking-widest flex items-center gap-3 border border-white/20">
+                    <a href={resumeData.cvLink} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)} className="text-xl text-black bg-white px-6 py-2 rounded-full uppercase tracking-widest flex items-center gap-3 border border-white/20">
                         CV
                     </a>
                 </div>

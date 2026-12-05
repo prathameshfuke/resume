@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "resume": "node scripts/resume.mjs && cd build/resume && tectonic -X compile resume.tex && tectonic -X compile cv.tex && cp resume.pdf cv.pdf ../../public/"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",

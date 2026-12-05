@@ -4,6 +4,7 @@ import { OrbitControls, PerspectiveCamera } from '@react-three/drei'
 import BlackHole from './BlackHole'
 import OrbitingSections from './OrbitingSections'
 import StarField from './StarField'
+import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 
 /**
  * Landing page 3D scene — black hole + orbiting planet sections + star field.
@@ -24,6 +25,8 @@ export default function Scene({ onNavigate, mousePosition = { x: 0.5, y: 0.5 } }
                     enableZoom={false}
                     enablePan={false}
                     enableRotate={true}
+                    minPolarAngle={Math.PI * 0.2}
+                    maxPolarAngle={Math.PI * 0.48}
                 />
 
                 {/* Ambient fill */}
@@ -39,6 +42,12 @@ export default function Scene({ onNavigate, mousePosition = { x: 0.5, y: 0.5 } }
                         mousePosition={mousePosition}
                     />
                 </Suspense>
+
+                {/* Bloom turns the disk's bright additive shaders into a real glow. */}
+                <EffectComposer multisampling={0}>
+                    <Bloom intensity={0.7} luminanceThreshold={0.55} luminanceSmoothing={0.25} mipmapBlur />
+                    <Vignette offset={0.25} darkness={0.75} />
+                </EffectComposer>
             </Canvas>
         </div>
     )

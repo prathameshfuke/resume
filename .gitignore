@@ -29,3 +29,6 @@ user_name_temp.txt
 .claude/
 .gemini/
 .impeccable/
+
+# LaTeX output; the PDFs ship from public/
+build/

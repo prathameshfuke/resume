@@ -1,7 +1,9 @@
 export const resumeData = {
     name: 'Prathamesh Surendra Fuke',
     role: 'Full Stack Developer Intern at VenXR | AI/ML Engineer',
-    resumeLink: 'https://drive.google.com/file/d/1YUmV-TOoTW6kS7edxMDebwppdRjX0e8M/view?usp=sharing',
+    // Built from this file by scripts/resume.mjs on every push (see .github/workflows/resume.yml).
+    resumeLink: '/resume.pdf',
+    cvLink: '/cv.pdf',
 
     personal: {
         email: 'prathameshfuke@icloud.com',
@@ -394,14 +396,14 @@ export const resumeData = {
         { title: 'VibeCon 2026', description: 'Top 300 of 3,000+ applicants.', year: '2026' },
         { title: 'SIH 2025 Semi-finalist', description: '2nd of 120 teams, internal round.', year: '2025' },
         { title: 'Codeforces Specialist', description: 'Handle: shuracodes.', year: '2026' },
-        { title: 'Anthropic: Introduction to Model Context Protocol', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/65opg2ksk5qv' },
-        { title: 'Anthropic: Model Context Protocol: Advanced Topics', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a830d2f6543f1dc97cf510c8eb246174' },
-        { title: 'Anthropic: AI Fluency Framework and Foundations', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/9gf2un6427s6' },
-        { title: 'Anthropic: Building Effective Human-Agent Teams', description: 'Verified credential (beta).', year: '2026', verifyLink: 'https://academy.claude.com/verify/dfc0a08aa56b61fcf32258c119835203' },
-        { title: 'Anthropic: AI Fluency for Builders', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a78aff1c18abffbfd7fe087ed523b2d3' },
-        { title: 'Oracle Cloud AI Foundations (1Z0-1122-25)', description: 'Credential 102972266OCI25AICFA.', year: '2025' },
-        { title: 'Google Cloud: 47 Skill Badges', description: 'Vertex AI, Kubernetes, BigQuery ML, and more.', year: '2025', verifyLink: 'https://www.skills.google/public_profiles/51593f1b-e3d7-4e4d-bdea-9322678914bd' },
-        { title: 'Infosys Springboard AI/ML', description: '15 certifications.', year: '2025' }
+        { kind: 'certification', title: 'Anthropic: Introduction to Model Context Protocol', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/65opg2ksk5qv' },
+        { kind: 'certification', title: 'Anthropic: Model Context Protocol: Advanced Topics', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a830d2f6543f1dc97cf510c8eb246174' },
+        { kind: 'certification', title: 'Anthropic: AI Fluency Framework and Foundations', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/9gf2un6427s6' },
+        { kind: 'certification', title: 'Anthropic: Building Effective Human-Agent Teams', description: 'Verified credential (beta).', year: '2026', verifyLink: 'https://academy.claude.com/verify/dfc0a08aa56b61fcf32258c119835203' },
+        { kind: 'certification', title: 'Anthropic: AI Fluency for Builders', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a78aff1c18abffbfd7fe087ed523b2d3' },
+        { kind: 'certification', title: 'Oracle Cloud AI Foundations (1Z0-1122-25)', description: 'Credential 102972266OCI25AICFA.', year: '2025' },
+        { kind: 'certification', title: 'Google Cloud: 47 Skill Badges', description: 'Vertex AI, Kubernetes, BigQuery ML, and more.', year: '2025', verifyLink: 'https://www.skills.google/public_profiles/51593f1b-e3d7-4e4d-bdea-9322678914bd' },
+        { kind: 'certification', title: 'Infosys Springboard AI/ML', description: '15 certifications.', year: '2025' }
     ],
 
     // Each pull request: status 'merged' or 'open'. Keep descriptions factual; link every PR.
@@ -484,10 +486,10 @@ resumeData.sections = [
     { id: 'experience', name: 'Experience', icon: 'Briefcase', color: '#00E5FF', lat: 0, lon: 90, orbitRadius: 10.5, content: resumeData.experience },
     { id: 'skills', name: 'Skills', icon: 'Cpu', color: '#FF0055', lat: 30, lon: 0, orbitRadius: 12.0, content: resumeData.skills },
     { id: 'achievements', name: 'Achievements', icon: 'Trophy', color: '#00ff88', lat: 50, lon: 45, orbitRadius: 13.5, content: resumeData.achievements },
-    { id: 'contact', name: 'Contact', icon: 'Mail', color: '#FFB300', lat: -50, lon: -45, orbitRadius: 15.0, content: resumeData.contact },
+    { id: 'contact', name: 'Contact', icon: 'Mail', color: '#ff8a3d', lat: -50, lon: -45, orbitRadius: 15.0, content: resumeData.contact },
     { id: 'projects', name: 'Projects', icon: 'Rocket', color: '#FFB300', lat: -30, lon: 180, orbitRadius: 16.5, content: resumeData.projects },
-    { id: 'open_source', name: 'Open Source', icon: 'Globe', color: '#00E5FF', lat: 60, lon: -45, orbitRadius: 18.0, content: resumeData.openSource },
+    { id: 'open_source', name: 'Open Source', icon: 'Globe', color: '#4f8cff', lat: 60, lon: -45, orbitRadius: 18.0, content: resumeData.openSource },
     { id: 'education', name: 'Education', icon: 'GraduationCap', color: '#a485ff', lat: 0, lon: -90, orbitRadius: 19.5, content: resumeData.education },
-    { id: 'interests', name: 'Interests', icon: 'Heart', color: '#ff0055', lat: 80, lon: 0, orbitRadius: 21.0, content: resumeData.interests }
+    { id: 'interests', name: 'Interests', icon: 'Heart', color: '#ff7ad9', lat: 80, lon: 0, orbitRadius: 21.0, content: resumeData.interests }
 ]
 

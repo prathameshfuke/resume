@@ -1,0 +1,47 @@
+# Rebuilds public/resume.pdf and public/cv.pdf from src/data/resumeData.js whenever the site's
+# content changes, and commits them; Netlify then deploys the new PDFs with the site.
+name: resume
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/data/resumeData.js
+      - scripts/resume.mjs
+      - .github/workflows/resume.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resume
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cache LaTeX packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: tectonic-${{ hashFiles('scripts/resume.mjs') }}
+          restore-keys: tectonic-
+      - name: Install tectonic
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo mv tectonic /usr/local/bin/
+      - name: Build the PDFs
+        run: npm run resume
+      - name: Commit them if they changed
+        run: |
+          git add public/resume.pdf public/cv.pdf
+          if git diff --cached --quiet; then echo "PDFs unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild resume and CV PDFs"
+          git push
