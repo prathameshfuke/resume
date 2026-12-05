@@ -81,40 +81,48 @@ export default function LandingPage() {
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         to="/experience"
-                        className="px-4 py-2 bg-black/50 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        aria-label="Experience"
+                        title="Experience"
+                        className="px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         <Briefcase size={14} />
-                        Experience
+                        <span className="hidden xl:inline">Experience</span>
                     </MotionLink>
                     <MotionLink
                         variants={navItem}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         to="/projects"
-                        className="px-4 py-2 bg-black/50 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        aria-label="Projects"
+                        title="Projects"
+                        className="px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         <Rocket size={14} />
-                        Projects
+                        <span className="hidden xl:inline">Projects</span>
                     </MotionLink>
                     <MotionLink
                         variants={navItem}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         to="/about"
-                        className="px-4 py-2 bg-black/50 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        aria-label="About"
+                        title="About"
+                        className="px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         <User size={14} />
-                        About
+                        <span className="hidden xl:inline">About</span>
                     </MotionLink>
                     <MotionLink
                         variants={navItem}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         to="/contact"
-                        className="px-4 py-2 bg-black/50 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-all duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        aria-label="Connect"
+                        title="Connect"
+                        className="px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         <Mail size={14} />
-                        Connect
+                        <span className="hidden xl:inline">Connect</span>
                     </MotionLink>
                     <motion.a
                         variants={navItem}
@@ -123,7 +131,7 @@ export default function LandingPage() {
                         href={resumeData.cvLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-4 py-2 bg-white text-black rounded-full hover:bg-neutral-200 transition-all duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        className="px-4 py-2 bg-white text-black rounded-full hover:bg-neutral-200 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         CV
                     </motion.a>
