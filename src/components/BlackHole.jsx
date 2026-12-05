@@ -12,7 +12,7 @@ const HORIZON = 2
 const DISK_INNER = 2.7
 const DISK_OUTER = 9.5
 
-const NOISE = /* glsl */ `
+export const NOISE = /* glsl */ `
   float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
   float noise(vec3 x) {
     vec3 i = floor(x), f = fract(x);

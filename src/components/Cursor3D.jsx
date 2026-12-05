@@ -82,7 +82,7 @@ export default function Cursor3D() {
                     style={{
                         width: isHovered ? 12 : 8,
                         height: isHovered ? 12 : 8,
-                        boxShadow: '0 0 10px #00E5FF, 0 0 20px #00E5FF',
+                        boxShadow: '0 0 10px rgba(255, 196, 140, 0.9), 0 0 22px rgba(255, 140, 70, 0.5)',
                         transition: 'width 0.15s ease-out, height 0.15s ease-out'
                     }}
                 />
@@ -91,7 +91,7 @@ export default function Cursor3D() {
             {/* Trailing ring */}
             <div
                 ref={ringRef}
-                className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-[#00E5FF]/60 bg-[#00E5FF]/10"
+                className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-[#ffc48c]/60 bg-[#ffc48c]/10"
                 style={{
                     width: isHovered ? 24 : 20,
                     height: isHovered ? 24 : 20,
