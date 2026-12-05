@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import Scene from './Scene'
 import { Link, useNavigate } from 'react-router-dom'
 import { resumeData } from '../data/resumeData'
-import { Briefcase, Rocket, Mail, Menu, X, User } from 'lucide-react'
+import { Briefcase, Rocket, Mail, Menu, X, User, ArrowUpRight } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import RevealText from './RevealText'
 
@@ -176,9 +176,23 @@ export default function LandingPage() {
                 </motion.p>
             </motion.div>
 
+            {/* Shortcut to the whole portfolio on one page. */}
+            <MotionLink
+                to="/portfolio"
+                className="absolute bottom-5 right-5 md:bottom-8 md:right-8 z-40 group inline-flex items-center gap-2 pl-4 pr-3 py-2 rounded-full bg-black/60 backdrop-blur-md border border-orange-300/30 text-orange-100 text-[11px] md:text-xs uppercase tracking-[0.2em] font-semibold shadow-[0_0_24px_rgba(251,146,60,0.15)] hover:border-orange-300/60 hover:shadow-[0_0_32px_rgba(251,146,60,0.3)] transition-[border-color,box-shadow] duration-300"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.8, duration: 0.7, ease: EASE }}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+            >
+                Full portfolio
+                <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </MotionLink>
+
             {/* Hint: how to use the scene. */}
             <motion.p
-                className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none text-[10px] md:text-xs text-white/45 tracking-[0.25em] uppercase whitespace-nowrap"
+                className="absolute bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none text-[10px] md:text-xs text-white/45 tracking-[0.25em] uppercase whitespace-nowrap"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: [0, 1, 0.6] }}
                 transition={{ delay: 2.4, duration: 2.4, times: [0, 0.4, 1] }}

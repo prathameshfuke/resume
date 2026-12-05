@@ -11,7 +11,7 @@ import {
   ArrowLeft, ArrowUpRight, ExternalLink, Github, Mail, Phone, MapPin,
   Linkedin, Download, Terminal, Cpu, Database, Layout, Cloud,
   ShieldCheck, Award, Sparkles, ChevronRight, CheckCircle2,
-  Copy, Check, GitMerge, FileText, Layers, Grid, List
+  Copy, Check, GitMerge, FileText, Layers, Grid, List, Trophy, BadgeCheck
 } from 'lucide-react'
 
 const NAV_LINKS = [
@@ -23,6 +23,23 @@ const NAV_LINKS = [
   { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' }
 ]
+
+// Credentials: honors get an icon by kind; certifications are grouped by issuer.
+function honorIcon(title) {
+  const t = title.toLowerCase()
+  if (t.includes('patent')) return FileText
+  if (t.includes('codeforces')) return Terminal
+  if (t.includes('rank')) return Award
+  if (t.includes('award') || t.includes('finalist') || t.includes('vibecon')) return Trophy
+  return Sparkles
+}
+
+function certIssuer(title) {
+  const i = title.indexOf(':')
+  return i > 0
+    ? { issuer: title.slice(0, i), name: title.slice(i + 1).trim() }
+    : { issuer: title.split(' ')[0], name: title }
+}
 
 const PROJECT_CATEGORIES = ['All', 'AI/ML', 'Full Stack', 'Research', 'IoT & Hardware']
 
@@ -113,20 +130,11 @@ export default function PortfolioPage() {
   const activeProject = filteredProjects[activeProjectIndex] || filteredProjects[0]
 
   return (
-    <div className="min-h-screen bg-[#08090c] text-neutral-100 font-sans selection:bg-white selection:text-neutral-900 relative">
+    <div className="min-h-screen bg-[#07070a] text-neutral-100 font-sans selection:bg-orange-300 selection:text-neutral-950 relative">
 
-      {/* Subtle architectural grid guidelines */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 1px, transparent 1px)
-          `,
-          backgroundSize: '96px 96px'
-        }}
-        aria-hidden="true"
-      />
+      {/* Black-hole sky: warm glow from above and a sparse starfield. */}
+      <div className="pointer-events-none fixed inset-0 z-0 bh-sky" aria-hidden="true" />
+      <div className="pointer-events-none fixed inset-0 z-0 bh-stars" aria-hidden="true" />
 
       {/* ═══ FLOATING STUDIO NAVIGATION ═══ */}
       {/* Reading progress */}
@@ -136,7 +144,7 @@ export default function PortfolioPage() {
         style={{ scaleX: progress }}
       />
       <header className="sticky top-0 z-40 px-4 sm:px-6 pt-5 pb-3">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-2.5 rounded-full bg-[#0d0f14]/85 border border-white/10 backdrop-blur-xl shadow-2xl">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-2.5 rounded-full bg-[#0c0a0a]/80 border border-white/10 backdrop-blur-xl shadow-2xl">
           
           {/* Left: Return to 3D Orbit Gateway */}
           <Link
@@ -162,7 +170,7 @@ export default function PortfolioPage() {
                   {isActive && (
                     <motion.div
                       layoutId="active-nav-indicator"
-                      className="absolute inset-0 rounded-full bg-white/10 border border-white/15 -z-10"
+                      className="absolute inset-0 rounded-full bg-orange-400/[0.12] border border-orange-300/25 shadow-[0_0_18px_rgba(251,146,60,0.18)] -z-10"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -310,7 +318,7 @@ export default function PortfolioPage() {
 
         {/* ═══ 2. FEATURED PROJECTS (INTERACTIVE SHOWCASE) ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="projects" className="scroll-mt-28">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 warm-rule mb-8">
             <div>
               <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 Featured Projects
@@ -656,7 +664,7 @@ export default function PortfolioPage() {
           const merged = prs.filter((pr) => pr.status === 'merged').length
           return (
             <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="open-source" className="scroll-mt-28">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 warm-rule mb-8">
                 <div>
                   <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                     Open Source
@@ -701,13 +709,13 @@ export default function PortfolioPage() {
                               rel="noreferrer"
                               className="flex items-center gap-3 px-2 py-1.5 -mx-2 rounded-md hover:bg-white/[0.04] group"
                             >
-                              <GitMerge size={14} className={pr.status === 'merged' ? 'text-violet-300' : 'text-emerald-300'} />
+                              <GitMerge size={14} className={pr.status === 'merged' ? 'text-amber-300' : 'text-neutral-400'} />
                               <span className="font-mono text-xs text-neutral-400 w-12 shrink-0">#{pr.number}</span>
                               <span className="text-sm leading-snug text-neutral-200 group-hover:text-white flex-1 min-w-0">{pr.title}</span>
                               <span className={`px-2 py-0.5 rounded text-[11px] font-mono border shrink-0 ${
                                 pr.status === 'merged'
-                                  ? 'bg-violet-500/10 text-violet-200 border-violet-500/25'
-                                  : 'bg-emerald-500/10 text-emerald-200 border-emerald-500/25'
+                                  ? 'bg-amber-400/10 text-amber-200 border-amber-400/30'
+                                  : 'bg-white/[0.04] text-neutral-300 border-white/15'
                               }`}>
                                 {pr.status === 'merged' ? 'Merged' : 'In review'}
                               </span>
@@ -725,7 +733,7 @@ export default function PortfolioPage() {
 
         {/* ═══ 3. WORK EXPERIENCE ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="experience" className="scroll-mt-28">
-          <div className="pb-6 border-b border-white/10 mb-8">
+          <div className="pb-6 warm-rule mb-8">
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Work Experience
             </h2>
@@ -804,7 +812,7 @@ export default function PortfolioPage() {
 
         {/* ═══ 4. TECHNICAL SKILLS MATRIX ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="skills" className="scroll-mt-28">
-          <div className="pb-6 border-b border-white/10 mb-8">
+          <div className="pb-6 warm-rule mb-8">
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Technical Skills Matrix
             </h2>
@@ -934,7 +942,7 @@ export default function PortfolioPage() {
 
         {/* ═══ 5. EDUCATION & SGPA TRAJECTORY ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="education" className="scroll-mt-28">
-          <div className="pb-6 border-b border-white/10 mb-8">
+          <div className="pb-6 warm-rule mb-8">
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Education
             </h2>
@@ -1017,61 +1025,130 @@ export default function PortfolioPage() {
         </motion.section>
 
         {/* ═══ 6. CREDENTIALS, PATENTS & HONORS ═══ */}
+        {(() => {
+          const all = resumeData.achievements || []
+          const honors = all.filter((a) => a.kind !== 'certification')
+          const patent = honors.find((h) => h.title.toLowerCase().includes('patent'))
+          const others = honors.filter((h) => h !== patent)
+          const groups = []
+          for (const c of all.filter((a) => a.kind === 'certification')) {
+            const { issuer, name } = certIssuer(c.title)
+            let g = groups.find((x) => x.issuer === issuer)
+            if (!g) groups.push((g = { issuer, items: [] }))
+            g.items.push({ ...c, name })
+          }
+          const certCount = groups.reduce((n, g) => n + g.items.length, 0)
+          return (
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="credentials" className="scroll-mt-28">
-          <div className="pb-6 border-b border-white/10 mb-8">
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Honors, Patents & Credentials
-            </h2>
-            <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
-              Verified accreditations, fellowships, and government intellectual property filings
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 warm-rule mb-10">
+            <div>
+              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Honors & Credentials
+              </h2>
+              <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
+                Awards, a government patent filing, and verifiable certifications
+              </p>
+            </div>
+            <p className="font-mono text-xs text-neutral-400 shrink-0">
+              {honors.length} honors · {certCount} certifications
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {resumeData.achievements?.map((ach, i) => {
-              const isPatent = ach.title.toLowerCase().includes('patent')
-
+          {/* Honors */}
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-orange-300/80 mb-4">Honors</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {patent && (
+              <MotionCard
+                index={0}
+                className="sm:col-span-2 lg:col-span-1 lg:row-span-2 p-6 sm:p-7 rounded-2xl border border-orange-300/25 bg-gradient-to-br from-orange-500/[0.10] via-amber-500/[0.03] to-transparent flex flex-col justify-between gap-6 overflow-hidden"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-orange-400/20 blur-3xl"
+                />
+                <div className="relative">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-orange-200">
+                    <FileText size={13} /> Government of India
+                  </span>
+                  <h4 className="mt-4 font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                    {patent.title}
+                  </h4>
+                  <p className="mt-3 text-sm sm:text-base text-neutral-300 leading-relaxed">{patent.description}</p>
+                </div>
+                <span className="relative font-mono text-xs text-orange-200/80">{patent.year}</span>
+              </MotionCard>
+            )}
+            {others.map((h, i) => {
+              const Icon = honorIcon(h.title)
               return (
-                <MotionCard index={i}
-                  key={i}
-                  className={`p-6 rounded-xl border flex flex-col justify-between gap-4 ${
-                    isPatent
-                      ? 'bg-amber-500/[0.03] border-amber-500/25'
-                      : 'bg-white/[0.02] border-white/10'
-                  }`}
+                <MotionCard
+                  key={h.title}
+                  index={i + 1}
+                  className="p-5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-orange-300/25 transition-colors flex gap-4"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-2">
-                      <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                        {ach.title}
-                      </h3>
-                      <span className="font-mono text-xs text-neutral-400 bg-white/[0.04] px-2.5 py-0.5 rounded-md border border-white/10 shrink-0">
-                        {ach.year}
-                      </span>
+                  <span className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-orange-400/[0.08] border border-orange-300/20 text-orange-200">
+                    <Icon size={17} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h4 className="text-[15px] font-semibold text-white leading-snug">{h.title}</h4>
+                      <span className="font-mono text-[11px] text-neutral-500 shrink-0">{h.year}</span>
                     </div>
-                    <p className="text-sm text-neutral-300 leading-relaxed">
-                      {ach.description}
-                    </p>
+                    <p className="mt-1 text-sm text-neutral-400 leading-relaxed">{h.description}</p>
                   </div>
-
-                  {ach.verifyLink && (
-                    <div className="pt-3 border-t border-white/10">
-                      <a
-                        href={ach.verifyLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-white hover:underline"
-                      >
-                        <ExternalLink size={12} /> Verify Credential
-                      </a>
-                    </div>
-                  )}
                 </MotionCard>
               )
             })}
           </div>
 
+          {/* Certifications, grouped by issuer */}
+          <h3 className="mt-14 font-mono text-[11px] uppercase tracking-[0.25em] text-orange-300/80 mb-4">Certifications</h3>
+          <div className="columns-1 md:columns-2 gap-4">
+            {groups.map((g, gi) => (
+              <MotionCard
+                key={g.issuer}
+                index={gi}
+                lift={false}
+                className="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden break-inside-avoid mb-4"
+              >
+                <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-white/[0.015]">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-white">
+                    <BadgeCheck size={16} className="text-orange-300" /> {g.issuer}
+                  </span>
+                  <span className="font-mono text-[11px] text-neutral-500">{g.items.length}</span>
+                </div>
+                <ul className="divide-y divide-white/[0.06]">
+                  {g.items.map((c) => (
+                    <li key={c.title} className="flex items-center justify-between gap-4 px-5 py-3.5">
+                      <div className="min-w-0">
+                        <p className="text-sm text-neutral-100 leading-snug">{c.name}</p>
+                        <p className="mt-0.5 text-xs text-neutral-500">
+                          {c.description.startsWith('Verified credential')
+                            ? (c.description.includes('beta') ? 'Beta · ' : '')
+                            : `${c.description} · `}
+                          <span className="font-mono">{c.year}</span>
+                        </p>
+                      </div>
+                      {c.verifyLink && (
+                        <a
+                          href={c.verifyLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Verify ${c.name}`}
+                          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono text-orange-200 border border-orange-300/25 hover:bg-orange-400/10 hover:border-orange-300/50 transition-colors"
+                        >
+                          Verify <ArrowUpRight size={11} />
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </MotionCard>
+            ))}
+          </div>
         </motion.section>
+          )
+        })()}
 
         {/* ═══ 7. CONTACT & OUTREACH ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="contact" className="scroll-mt-28">

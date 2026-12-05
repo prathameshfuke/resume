@@ -588,3 +588,28 @@ body {
   background: rgba(255, 255, 255, 0.25);
 }
 
+
+/* ── Portfolio: black-hole theme ───────────────────────────────────────── */
+/* A warm accretion glow from above, a faint ember low on the right, and a sparse starfield. */
+.bh-sky {
+  background:
+    radial-gradient(ellipse 70% 42% at 50% -8%, rgba(255, 150, 70, 0.13), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 100% 100%, rgba(220, 80, 50, 0.06), transparent 70%),
+    #07070a;
+}
+.bh-stars {
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 117px 163px, rgba(255, 236, 210, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 181px 77px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 61px 211px, rgba(200, 220, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 239px 251px, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 151px 29px, rgba(255, 220, 180, 0.4), transparent);
+  background-size: 263px 281px;
+  opacity: 0.55;
+}
+/* Section rule: hot at the left edge, cooling to nothing, like the disk. */
+.warm-rule {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, rgba(251, 146, 60, 0.55), rgba(255, 255, 255, 0.1) 40%, transparent 85%) 1;
+}
