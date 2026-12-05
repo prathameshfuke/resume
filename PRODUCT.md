@@ -21,7 +21,7 @@ Final-year B.E. student in Electronics and Telecommunication Engineering (Honour
 - Filed Government of India patent (App. No. 202621035936) on IoT-enabled healthcare hardware.
 - Graph-based fraud ring detection platform (ARGUS) with Louvain community clustering and calibrated triage.
 - Academic Rank 1 for two consecutive years with 9.56/10.0 CGPA.
-- Upstream contributor to scientific Python libraries (DIPY, FURY-GL).
+- Upstream contributor with merged PRs in DIPY, ChunkHound and Mesa.
 
 The portfolio is the proof layer for claims that would otherwise read as noise on a standard student resume.
 
@@ -75,9 +75,12 @@ Writing rules (binding):
   - SIH 2025 Semi-finalist (2nd of 120 teams in internal round).
   - ET India Hackathon Semi-finalist (solo participant).
   - VibeCon 2026: Top 300 of 3,000+ applicants.
-- **Open Source Contributions**:
-  - DIPY (Diffusion MRI in Python): PR #3793 merged, PR #3800 in review.
-  - FURY-GL (Scientific 3D Visualization): OpenGL rendering components, Windows documentation fix.
+- **Open Source Contributions** (source of truth: `openSource` in `src/data/resumeData.js`, statuses checked on GitHub Dec 2026):
+  - DIPY: #3793 and #3800 merged, released in 1.12.0.
+  - ChunkHound: #590 and #591 merged.
+  - Mesa: #4286 merged.
+  - Accord Project Template Playground: #1183 and #1185 in review.
+  - FURY-GL: OpenGL components, Windows docs build fix (no PR found under prathameshfuke; confirm before claiming merged).
 - **Live Deployments**:
   - ARGUS: `argus-ten-topaz.vercel.app`
   - AgeWell: `agewell-pi.vercel.app`

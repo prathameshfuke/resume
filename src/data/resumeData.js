@@ -24,9 +24,13 @@ export const resumeData = {
             role: 'Full Stack Developer Intern',
             duration: 'Sep 2026 - Present',
             location: 'Pune',
-            description: 'Current role. Details to be confirmed.',
-            achievements: [],
-            skills: [],
+            description: 'Building AdsGPT, an AI-first workspace to create, govern and analyze ad campaigns across Meta Ads, Google Ads, Amazon Ads and DV360.',
+            achievements: [
+                'Built a usage analytics platform: a read-only Python and PostgreSQL service with daily caching that computes 20+ metrics (active users, retention cohorts, feature adoption, churn-risk and customer-value scores), with a responsive React and TypeScript admin dashboard. Shipped with a CI workflow and about 195 automated tests, each metric verified against independent queries.',
+                'Building governance features for the AI ad-management assistant: campaign group rules, threshold and period-comparison alerts, overspend protection and confirmed campaign actions, on a common adapter for Meta and Google Ads.',
+                'Building automated quality control: upload a rulebook (PDF, DOCX, XLSX, CSV), parse it into rules and evaluate campaigns as Pass, Fail or N/A with explanations, through cancellable background jobs with progress tracking and Excel reports.'
+            ],
+            skills: ['Python', 'Django', 'React', 'TypeScript', 'PostgreSQL', 'Claude Code', 'CI/CD'],
             active: true
         },
         {
@@ -123,6 +127,41 @@ export const resumeData = {
 
     projects: [
         {
+            title: 'Smriti',
+            subtitle: 'Offline-First Companion for Dementia Care',
+            tags: ['AI/ML', 'Web Dev'],
+            description: 'Offline-first progressive web app for elderly dementia patients and their caregivers in North Eastern India (Smart India Hackathon problem SIH26003).',
+            details: [
+                '"Ask Smriti" companion grounded in each patient\'s Memory Bank, running on Groq with an OpenRouter fallback.',
+                '15 cognitive games, 7 languages with Bhashini speech, Web Push reminders and encrypted backup.',
+                'Works offline first, so it stays usable on unreliable rural connections.',
+                'Built with AI-driven development: I directed product and architecture.'
+            ],
+            tech: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Groq', 'Bhashini', 'PWA'],
+            metrics: { games: 15, languages: 7 },
+            github: 'https://github.com/prathameshfuke/smriti',
+            demo: 'https://smritimemory.vercel.app',
+            year: '2026'
+        },
+        {
+            title: 'nuace-db',
+            subtitle: 'Version Control for the Reasoning Behind AI-Written Code',
+            tags: ['AI/ML', 'Open Source'],
+            description: 'git blame tells you who changed a line; git why tells you why. Records every edit an AI coding agent makes between commits, with the prompt and the agent\'s reasoning, inside the git repo. An open-source, local-first take on the idea behind Zed\'s DeltaDB, written in Rust.',
+            details: [
+                'Every edit is a delta with a permanent id, stored in a Loro CRDT document, so a line keeps its history as code moves and teammates\' histories merge without conflicts.',
+                'git why <file>:<line> returns the prompt, the reasoning and the session behind any line.',
+                'Visual timeline: lines coloured by the agent session that wrote them, file replay edit by edit, live refresh while an agent works.',
+                'MCP server so agents check why code exists before changing it; sync through the normal git remote, no server.',
+                '2 MB binary for macOS, Linux and Windows; desktop app of about 2.5 MB built with Tauri; one-line install.'
+            ],
+            tech: ['Rust', 'Loro CRDT', 'MCP', 'Tauri', 'Git', 'GitHub Actions'],
+            metrics: { binary: '2 MB', platforms: 5 },
+            github: 'https://github.com/prathameshfuke/nuace-db',
+            demo: 'https://prathameshfuke.github.io/nuace-db/',
+            year: '2026'
+        },
+        {
             title: 'ARGUS',
             subtitle: 'Abuse-Ring Graph-based User Sentinel',
             tags: ['AI/ML', 'Web Dev'],
@@ -147,7 +186,7 @@ export const resumeData = {
             tags: ['AI/ML', 'Web Dev', 'IoT'],
             description: 'Real-time elderly health monitoring platform using ESP32 sensors for SpO2, heart rate, temperature and blood pressure. Government of India patent filed.',
             details: [
-                'React + Vite frontend, Flask backend, Supabase (PostgreSQL). Not Flutter, FastAPI or raw PostgreSQL.',
+                'React + Vite frontend, Flask backend, Supabase (PostgreSQL), with an LLM health assistant on Groq and Gemini.',
                 'Kalman filter sensor fusion cut sensor noise by 40%, with false caregiver alerts under 2% in production.',
                 'Prescription OCR at 95% accuracy, multi-channel emergency alerting, caregiver-elder linking through 6-character codes.',
                 'Patent App. No. 202621035936 (IoT-Enabled Automated Medicine Dispensing System).'
@@ -196,9 +235,9 @@ export const resumeData = {
             title: 'L-EXEC',
             subtitle: 'Execution-Aware Loss for Limit Order Book Prediction',
             tags: ['Research'],
-            description: 'Custom PyTorch loss that penalises LOB price predictions by real execution costs (spread, queue depth, fill probability). Preprint in preparation; NOT published.',
+            description: 'Custom PyTorch loss that penalises limit order book price predictions by real execution costs (spread, queue depth, fill probability). Preprint in preparation.',
             details: [
-                'Sharpe 1.87 against a 1.24 CrossEntropy baseline, about +1.8% PnL and +0.5 Sharpe (p < 0.001).',
+                'Sharpe 1.87 against a 1.24 CrossEntropy baseline and about +1.8% PnL (p < 0.001).',
                 'Validated with Diebold-Mariano tests across 3 volatility regimes, with a full ablation over the 3 loss components.',
                 'Trained on the FI-2010 benchmark with a DeepLOB backbone.'
             ],
@@ -221,6 +260,21 @@ export const resumeData = {
             tech: ['Python', 'SQLite', 'FTS5', 'sqlite-vec', 'FastMCP', 'sentence-transformers'],
             metrics: { tools: 15 },
             github: 'https://github.com/prathameshfuke/contextweave',
+            demo: null,
+            year: '2026'
+        },
+        {
+            title: 'nash',
+            subtitle: 'Competing Agents for Claude Code',
+            tags: ['AI/ML', 'Open Source'],
+            description: 'Claude Code plugin with 5 agent skills (decide, review, debug, test, loop) where parallel agents compete on the same problem and the best answer wins.',
+            details: [
+                'In development runs, 5 agents produced 5 distinct approaches where a single agent produced 1.',
+                'The test skill raised mutation score from 38% to 100%.'
+            ],
+            tech: ['Claude Code', 'Agent Skills', 'Parallel Agents'],
+            metrics: { skills: 5, mutationScore: '38% to 100%' },
+            github: 'https://github.com/prathameshfuke/nash',
             demo: null,
             year: '2026'
         },
@@ -343,26 +397,65 @@ export const resumeData = {
         { title: 'Anthropic: Introduction to Model Context Protocol', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/65opg2ksk5qv' },
         { title: 'Anthropic: Model Context Protocol: Advanced Topics', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a830d2f6543f1dc97cf510c8eb246174' },
         { title: 'Anthropic: AI Fluency Framework and Foundations', description: 'Verified credential.', year: '2026', verifyLink: 'https://verify.skilljar.com/c/9gf2un6427s6' },
+        { title: 'Anthropic: Building Effective Human-Agent Teams', description: 'Verified credential (beta).', year: '2026', verifyLink: 'https://academy.claude.com/verify/dfc0a08aa56b61fcf32258c119835203' },
         { title: 'Anthropic: AI Fluency for Builders', description: 'Verified credential.', year: '2026', verifyLink: 'https://academy.claude.com/verify/a78aff1c18abffbfd7fe087ed523b2d3' },
         { title: 'Oracle Cloud AI Foundations (1Z0-1122-25)', description: 'Credential 102972266OCI25AICFA.', year: '2025' },
         { title: 'Google Cloud: 47 Skill Badges', description: 'Vertex AI, Kubernetes, BigQuery ML, and more.', year: '2025', verifyLink: 'https://www.skills.google/public_profiles/51593f1b-e3d7-4e4d-bdea-9322678914bd' },
         { title: 'Infosys Springboard AI/ML', description: '15 certifications.', year: '2025' }
     ],
 
+    // Each pull request: status 'merged' or 'open'. Keep descriptions factual; link every PR.
     openSource: [
         {
             title: 'DIPY',
             subtitle: 'Diffusion MRI in Python',
             link: 'https://github.com/dipy/dipy',
-            description: 'PR #3793 merged. PR #3800 in review.',
-            details: 'Contributions to diffusion MRI processing and tractography.'
+            description: 'Documentation and tutorials for the diffusion MRI library. Both PRs merged and released in DIPY 1.12.0.',
+            details: 'Shipped in DIPY 1.12.0.',
+            prs: [
+                { number: 3793, title: 'Add documentation for the PAM5 file format', url: 'https://github.com/dipy/dipy/pull/3793', status: 'merged' },
+                { number: 3800, title: 'Tutorial for saving and loading QuickBundles clustering results', url: 'https://github.com/dipy/dipy/pull/3800', status: 'merged' }
+            ]
+        },
+        {
+            title: 'ChunkHound',
+            subtitle: 'Local-first codebase search for AI agents',
+            link: 'https://github.com/chunkhound/chunkhound',
+            description: 'A storage fix in the DuckDB backend and clearer UI. Both PRs merged.',
+            details: 'DuckDB, UI.',
+            prs: [
+                { number: 590, title: 'Count overflow blocks when measuring DuckDB fragmentation', url: 'https://github.com/chunkhound/chunkhound/pull/590', status: 'merged' },
+                { number: 591, title: 'Hover tooltips for the site navigation icons', url: 'https://github.com/chunkhound/chunkhound/pull/591', status: 'merged' }
+            ]
+        },
+        {
+            title: 'Mesa',
+            subtitle: 'Agent-based modeling in Python',
+            link: 'https://github.com/mesa/mesa',
+            description: 'Fix for a crash in the Schelling segregation model when the grid is full.',
+            details: 'Bug fix.',
+            prs: [
+                { number: 4286, title: 'Keep unhappy Schelling agents in place when the grid is full', url: 'https://github.com/mesa/mesa/pull/4286', status: 'merged' }
+            ]
+        },
+        {
+            title: 'Accord Project',
+            subtitle: 'Smart legal contract templates',
+            link: 'https://github.com/accordproject/template-playground',
+            description: 'Clearer, more accurate error states in the Template Playground editor.',
+            details: 'Developer experience.',
+            prs: [
+                { number: 1183, title: 'Stop reporting request and response types as missing when the model has errors', url: 'https://github.com/accordproject/template-playground/pull/1183', status: 'open' },
+                { number: 1185, title: 'Hide the trigger link for a message that was not sent', url: 'https://github.com/accordproject/template-playground/pull/1185', status: 'open' }
+            ]
         },
         {
             title: 'FURY-GL',
-            subtitle: 'Scientific 3D Visualization',
+            subtitle: 'Scientific 3D visualization',
             link: 'https://github.com/fury-gl/fury',
-            description: 'OpenGL rendering components, Windows documentation build crash fix, RST warning resolution.',
-            details: 'Contributions to OpenGL-based scientific visualization.'
+            description: 'OpenGL rendering components, a fix for a Windows documentation build crash, and RST warning cleanup.',
+            details: 'OpenGL, docs.',
+            prs: []
         }
     ],
 

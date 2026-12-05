@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { resumeData } from '../data/resumeData'
@@ -13,6 +13,7 @@ import {
 
 const NAV_LINKS = [
   { id: 'projects', label: 'Projects' },
+  { id: 'open-source', label: 'Open Source' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
@@ -638,6 +639,79 @@ export default function PortfolioPage() {
           )}
         </section>
 
+        {/* ═══ OPEN SOURCE ═══ */}
+        {resumeData.openSource?.length > 0 && (() => {
+          const prs = resumeData.openSource.flatMap((p) => p.prs || [])
+          const merged = prs.filter((pr) => pr.status === 'merged').length
+          return (
+            <section id="open-source" className="scroll-mt-28">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+                <div>
+                  <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Open Source
+                  </h2>
+                  <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
+                    Upstream pull requests to libraries other people depend on
+                  </p>
+                </div>
+                <p className="font-mono text-xs text-neutral-400 shrink-0">
+                  {merged} merged · {prs.length} pull requests · {resumeData.openSource.length} projects
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {resumeData.openSource.map((proj) => (
+                  <article key={proj.title} className="p-5 sm:p-6 rounded-xl bg-white/[0.02] border border-white/10 flex flex-col gap-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="font-heading text-lg font-bold text-white">{proj.title}</h3>
+                        <p className="text-xs text-neutral-400 mt-0.5">{proj.subtitle}</p>
+                      </div>
+                      {proj.link && (
+                        <a
+                          href={proj.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${proj.title} repository on GitHub`}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-neutral-200 hover:text-white shrink-0"
+                        >
+                          <Github size={12} /> Repo
+                        </a>
+                      )}
+                    </div>
+                    <p className="text-sm text-neutral-300 leading-relaxed">{proj.description}</p>
+                    {proj.prs?.length > 0 && (
+                      <ul className="flex flex-col gap-1.5 pt-3 border-t border-white/10">
+                        {proj.prs.map((pr) => (
+                          <li key={pr.number}>
+                            <a
+                              href={pr.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="flex items-center gap-3 px-2 py-1.5 -mx-2 rounded-md hover:bg-white/[0.04] group"
+                            >
+                              <GitMerge size={14} className={pr.status === 'merged' ? 'text-violet-300' : 'text-emerald-300'} />
+                              <span className="font-mono text-xs text-neutral-400 w-12 shrink-0">#{pr.number}</span>
+                              <span className="text-sm leading-snug text-neutral-200 group-hover:text-white flex-1 min-w-0">{pr.title}</span>
+                              <span className={`px-2 py-0.5 rounded text-[11px] font-mono border shrink-0 ${
+                                pr.status === 'merged'
+                                  ? 'bg-violet-500/10 text-violet-200 border-violet-500/25'
+                                  : 'bg-emerald-500/10 text-emerald-200 border-emerald-500/25'
+                              }`}>
+                                {pr.status === 'merged' ? 'Merged' : 'In review'}
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )
+        })()}
+
         {/* ═══ 3. WORK EXPERIENCE ═══ */}
         <section id="experience" className="scroll-mt-28">
           <div className="pb-6 border-b border-white/10 mb-8">
@@ -986,42 +1060,6 @@ export default function PortfolioPage() {
             })}
           </div>
 
-          {/* Open Source Contributions */}
-          {resumeData.openSource && resumeData.openSource.length > 0 && (
-            <div className="mt-8 pt-8 border-t border-white/10">
-              <h3 className="font-heading text-xl font-bold text-white mb-4">
-                Open Source Contributions
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {resumeData.openSource.map((proj, i) => (
-                  <div key={i} className="p-5 rounded-xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-start justify-between gap-3 mb-2">
-                        <div className="flex items-center gap-2">
-                          <GitMerge size={16} className="text-neutral-400" />
-                          <h4 className="font-heading text-lg font-bold text-white">{proj.title}</h4>
-                        </div>
-                        {proj.link && (
-                          <a
-                            href={proj.link}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs font-mono text-neutral-200 hover:text-white"
-                          >
-                            <Github size={12} /> Repo
-                          </a>
-                        )}
-                      </div>
-                      <p className="text-sm text-neutral-300 leading-relaxed mt-2">{proj.description}</p>
-                      {proj.details && (
-                        <p className="text-xs text-neutral-400 mt-2 font-mono">{proj.details}</p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </section>
 
         {/* ═══ 7. CONTACT & OUTREACH ═══ */}
