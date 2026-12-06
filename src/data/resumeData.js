@@ -103,18 +103,6 @@ export const resumeData = {
             skills: ['React', 'Vite', 'Flask', 'Supabase', 'ESP32', 'MQTT', 'Groq', 'Gemini', 'PyTorch']
         },
         {
-            company: 'Ruvah',
-            role: 'Co-Founder',
-            duration: '2025 - Present',
-            location: 'Pune',
-            description: 'B2B creative-tech studio co-founded with Kashish Oswal.',
-            achievements: [
-                'Built the Ruvah website in React with IntersectionObserver scroll reveals, Framer Motion and a signature animated SVG "Breath Line" concept. Palette: burgundy and ice-mint.',
-                'Built a verified lead list for Pune outreach.'
-            ],
-            skills: ['React', 'Framer Motion', 'SVG Animation']
-        },
-        {
             company: 'IUCAA',
             role: 'Research Intern',
             duration: 'May 2019',
