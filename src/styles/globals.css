@@ -146,121 +146,6 @@ body {
 }
 
 /* ═══════════════════════════════════════════
-   SECTION 1 — HYPERSPACE LOADER
-═══════════════════════════════════════════ */
-
-/* Vortex keyframes */
-@keyframes vortex-spin-cw {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes vortex-spin-ccw {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(-360deg); }
-}
-@keyframes vortex-pulse {
-  0%, 100% { opacity: 0.15; transform: scale(1); }
-  50%       { opacity: 0.5;  transform: scale(1.08); }
-}
-
-/* Loader overlay — full-screen, top of stack */
-.loader-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Vortex container */
-.vortex-container {
-  position: relative;
-  width: 200px;
-  height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Vortex ring base */
-.vortex-ring-outer,
-.vortex-ring-mid,
-.vortex-ring-inner,
-.vortex-ping {
-  position: absolute;
-  border-radius: 50%;
-  border-style: solid;
-}
-
-.vortex-ring-outer {
-  inset: 0;
-  border-width: 1px;
-  border-color: rgba(139, 92, 246, 0.2);
-  animation: vortex-spin-cw 10s linear infinite;
-}
-.vortex-ring-mid {
-  inset: 20px;
-  border-width: 1px;
-  border-color: rgba(109, 40, 217, 0.35);
-  animation: vortex-spin-ccw 6s linear infinite;
-}
-.vortex-ring-inner {
-  inset: 40px;
-  border-width: 1px;
-  border-color: rgba(79, 70, 229, 0.5);
-  animation: vortex-spin-cw 3s linear infinite;
-}
-.vortex-ping {
-  inset: 55px;
-  border-width: 1px;
-  border-color: rgba(139, 92, 246, 0.35);
-  animation: vortex-pulse 2s ease-in-out infinite;
-}
-
-/* Core radial black hole */
-.vortex-core {
-  position: absolute;
-  inset: 60px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #0d0025 0%, #000000 70%);
-  box-shadow:
-    0 0 30px rgba(139, 92, 246, 0.5),
-    0 0 60px rgba(79, 70, 229, 0.25),
-    inset 0 0 20px rgba(0, 0, 0, 1);
-}
-
-/* Center singularity point */
-.vortex-center-point {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 12px 4px rgba(255, 255, 255, 0.8), 0 0 30px 10px rgba(139, 92, 246, 0.6);
-}
-
-/* Progress bar */
-.loader-progress-track {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 260px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 9999px;
-  overflow: hidden;
-}
-.loader-progress-fill {
-  height: 100%;
-  border-radius: 9999px;
-  background: linear-gradient(to right, #7C3AED, #4F46E5, #818cf8);
-}
-
-/* ═══════════════════════════════════════════
    SECTION 2 — PAGE TRANSITION
 ═══════════════════════════════════════════ */
 
@@ -613,3 +498,41 @@ body {
   border-bottom: 1px solid transparent;
   border-image: linear-gradient(90deg, rgba(251, 146, 60, 0.55), rgba(255, 255, 255, 0.1) 40%, transparent 85%) 1;
 }
+
+/* Infinite project gallery */
+@keyframes gallery-scroll {
+  to { transform: translateX(-50%); }
+}
+.gallery-track { animation: gallery-scroll linear infinite; }
+.gallery-row:hover .gallery-track,
+.gallery-row:focus-within .gallery-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track { animation: none; }
+  .gallery-row { overflow-x: auto !important; }
+}
+
+/* Landing CTA: pearl pill with a slow sheen and drifting specks, in the spirit of threeui's Star Portal button. */
+.portal-btn {
+  position: relative;
+  overflow: hidden;
+  color: #1c130b;
+  background: linear-gradient(115deg, #f8f2ea 0%, #ecdcc8 38%, #dde6f0 68%, #f8efe3 100%);
+  background-size: 240% 100%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 6px 30px rgba(251, 146, 60, 0.28);
+  transition: background-position 0.9s ease, box-shadow 0.3s ease;
+}
+.portal-btn:hover { background-position: 100% 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 8px 40px rgba(251, 146, 60, 0.5); }
+.portal-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(120, 80, 40, 0.55) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 62% 72%, rgba(120, 80, 40, 0.45) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 84% 24%, rgba(80, 100, 160, 0.5) 0 1px, transparent 1.5px);
+  background-size: 60px 36px;
+  animation: portal-drift 6s linear infinite;
+}
+@keyframes portal-drift { to { background-position: -60px 0; } }
+@media (prefers-reduced-motion: reduce) { .portal-btn::after { animation: none; } }

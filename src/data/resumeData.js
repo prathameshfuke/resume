@@ -118,6 +118,7 @@ export const resumeData = {
     projects: [
         {
             title: 'Smriti',
+            logo: '/logos/smriti.png',
             subtitle: 'Offline-First Companion for Dementia Care',
             tags: ['AI/ML', 'Web Dev'],
             description: 'Offline-first progressive web app for elderly dementia patients and their caregivers in North Eastern India (Smart India Hackathon problem SIH26003).',
@@ -135,6 +136,7 @@ export const resumeData = {
         },
         {
             title: 'nuace-db',
+            logo: '/logos/nuace-db.svg',
             subtitle: 'Version Control for the Reasoning Behind AI-Written Code',
             tags: ['AI/ML', 'Open Source'],
             description: 'git blame tells you who changed a line; git why tells you why. Records every edit an AI coding agent makes between commits, with the prompt and the agent\'s reasoning, inside the git repo. An open-source, local-first take on the idea behind Zed\'s DeltaDB, written in Rust.',
@@ -153,6 +155,7 @@ export const resumeData = {
         },
         {
             title: 'ARGUS',
+            logo: '/logos/argus.svg',
             subtitle: 'Abuse-Ring Graph-based User Sentinel',
             tags: ['AI/ML', 'Web Dev'],
             description: 'Graph-based collusion detection and analyst triage platform for merchant fraud prevention. Fraud rings are invisible to rule-based engines because each account looks legitimate on its own.',
@@ -172,6 +175,7 @@ export const resumeData = {
         },
         {
             title: 'AgeWell',
+            logo: '/logos/agewell.svg',
             subtitle: 'AI-Powered Elderly Health Monitoring Platform',
             tags: ['AI/ML', 'Web Dev', 'IoT'],
             description: 'Real-time elderly health monitoring platform using ESP32 sensors for SpO2, heart rate, temperature and blood pressure. Government of India patent filed.',
@@ -190,6 +194,8 @@ export const resumeData = {
         },
         {
             title: 'ScoreSight',
+            logo: '/logos/scoresight.svg',
+            logoFull: true,
             subtitle: 'EPL Match and Season Outcome Prediction',
             tags: ['AI/ML', 'Research'],
             description: 'End-to-end ML system predicting EPL match outcomes and season results. Built during the Infosys Springboard internship.',
@@ -206,6 +212,8 @@ export const resumeData = {
         },
         {
             title: 'TenderExtractPro',
+            logo: '/logos/tenderextractpro.svg',
+            logoFull: true,
             subtitle: 'Production Hybrid RAG Pipeline',
             tags: ['AI/ML'],
             description: 'Hybrid retrieval pipeline for structured data extraction from government tender documents at zero infrastructure cost.',
@@ -223,6 +231,8 @@ export const resumeData = {
         },
         {
             title: 'L-EXEC',
+            logo: '/logos/l-exec.svg',
+            logoFull: true,
             subtitle: 'Execution-Aware Loss for Limit Order Book Prediction',
             tags: ['Research'],
             description: 'Custom PyTorch loss that penalises limit order book price predictions by real execution costs (spread, queue depth, fill probability). Preprint in preparation.',
@@ -239,6 +249,7 @@ export const resumeData = {
         },
         {
             title: 'ContextWeave',
+            logo: '/logos/contextweave.png',
             subtitle: 'Persistent Agentic Memory Layer',
             tags: ['AI/ML', 'Open Source'],
             description: 'Local-first memory and knowledge graph for AI coding agents. Hybrid BM25 and vector search, cosine-similarity memory consolidation, 15 MCP tools, Claude Code integration.',
@@ -255,6 +266,8 @@ export const resumeData = {
         },
         {
             title: 'nash',
+            logo: '/logos/nash.svg',
+            logoFull: true,
             subtitle: 'Competing Agents for Claude Code',
             tags: ['AI/ML', 'Open Source'],
             description: 'Claude Code plugin with 5 agent skills (decide, review, debug, test, loop) where parallel agents compete on the same problem and the best answer wins.',
@@ -270,6 +283,8 @@ export const resumeData = {
         },
         {
             title: 'GyanBit',
+            logo: '/logos/gyanbit.svg',
+            logoFull: true,
             subtitle: 'DIY 8-Bit STEM Game Console',
             tags: ['Hackathon', 'IoT'],
             description: 'Complete software stack for a STEM game console aimed at students aged 12 to 17. A working game takes about 10 lines of code.',
@@ -285,6 +300,8 @@ export const resumeData = {
         },
         {
             title: 'HealthSentinel',
+            logo: '/logos/healthsentinel.svg',
+            logoFull: true,
             subtitle: 'Medical NER and Outbreak Detection',
             tags: ['AI/ML', 'Hackathon'],
             description: 'SIH 2025 semi-finalist, 2nd of 120 teams in the internal round.',
@@ -301,6 +318,8 @@ export const resumeData = {
         },
         {
             title: 'AgentBoard',
+            logo: '/logos/agentboard.svg',
+            logoFull: true,
             subtitle: 'Multi-Agent Enterprise Advisory Platform',
             tags: ['AI/ML'],
             description: 'Built at Multiverz. 4-agent enterprise advisory system for a public listed company in Sri Lanka.',
@@ -317,6 +336,8 @@ export const resumeData = {
         },
         {
             title: 'PrimeTrade',
+            logo: '/logos/primetrade.svg',
+            logoFull: true,
             subtitle: 'Crypto Behavioural Finance Analysis',
             tags: ['AI/ML'],
             description: 'NLP sentiment analysis linking the Bitcoin Fear and Greed Index to 10,000+ trader records.',

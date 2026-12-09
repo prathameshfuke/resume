@@ -82,17 +82,17 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
           <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-300 font-semibold">
             Semester-Wise SGPA Performance Trajectory
           </h4>
-          <div className="flex items-center gap-3 mt-1 text-xs font-mono text-neutral-500">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs font-mono text-neutral-500 whitespace-nowrap">
             <span>SPPU Grade Scale (8.5 - 10.0)</span>
             <span>•</span>
             <span className="text-[#00f59b]">CGPA: {cgpa} / 10.0</span>
           </div>
         </div>
 
-        {/* Dynamic Telemetry Badge */}
-        <div>
+        {/* Dynamic Telemetry Badge: fixed-height slot so swapping states never shifts the header. */}
+        <div className="h-8 flex items-center sm:justify-end shrink-0">
           {activePoint ? (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/[0.06] border border-white/15 text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/[0.06] border border-white/15 text-xs font-mono whitespace-nowrap">
               <span className="text-neutral-400">Sem {activePoint.sem}:</span>
               <span className={`font-bold ${activePoint.isPerfect ? 'text-[#00f59b]' : 'text-white'}`}>
                 {activePoint.sgpa} SGPA
@@ -109,7 +109,7 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
               )}
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#00f59b]/10 border border-[#00f59b]/25 text-[#00f59b] text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#00f59b]/10 border border-[#00f59b]/25 text-[#00f59b] text-xs font-mono whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00f59b] animate-pulse" />
               <span>Semesters IV & VI: 10.00 SGPA</span>
             </div>
@@ -231,6 +231,7 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
                   cx={pt.x}
                   cy={pt.y}
                   r={isHovered ? '5' : '4'}
+                  style={{ transition: 'r 0.18s ease-out' }}
                   fill={pt.isPerfect ? '#00f59b' : '#ffffff'}
                   stroke="#090b10"
                   strokeWidth="2"
@@ -241,7 +242,7 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
                   x={pt.x}
                   y={baselineY + 20}
                   textAnchor="middle"
-                  className={`font-mono text-xs uppercase transition-colors ${
+                  className={`font-mono text-xs uppercase transition-colors duration-200 ${
                     isHovered
                       ? 'fill-white font-bold'
                       : pt.isPerfect
@@ -268,12 +269,12 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
               key={pt.sem}
               onMouseEnter={() => setActiveSemIndex(i)}
               onMouseLeave={() => setActiveSemIndex(null)}
-              className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
+              className={`p-3.5 rounded-xl border cursor-pointer transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out will-change-transform ${
                 isHovered
-                  ? 'bg-white/[0.08] border-white/30 scale-[1.02]'
+                  ? 'bg-white/[0.08] border-white/30 -translate-y-0.5 shadow-[0_8px_24px_rgba(0,0,0,0.35)]'
                   : pt.isPerfect
                   ? 'bg-[#00f59b]/[0.06] border-[#00f59b]/35 shadow-[0_0_12px_rgba(0,245,155,0.1)]'
-                  : 'bg-white/[0.02] border-white/[0.06] hover:border-white/20'
+                  : 'bg-white/[0.02] border-white/[0.06]'
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400">

@@ -7,6 +7,8 @@ import CountUp from '../components/CountUp'
 import { resumeData } from '../data/resumeData'
 import ProjectDossierDrawer from '../components/ProjectDossierDrawer'
 import SGPATrajectoryChart from '../components/SGPATrajectoryChart'
+import ProjectLogo from '../components/ProjectLogo'
+import ProjectGallery from '../components/ProjectGallery'
 import {
   ArrowLeft, ArrowUpRight, ExternalLink, Github, Mail, Phone, MapPin,
   Linkedin, Download, Terminal, Cpu, Database, Layout, Cloud,
@@ -48,7 +50,7 @@ export default function PortfolioPage() {
   const [activeSection, setActiveSection] = useState('projects')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [activeProjectIndex, setActiveProjectIndex] = useState(0)
-  const [viewMode, setViewMode] = useState('interactive') // 'interactive' or 'catalog'
+  const [viewMode, setViewMode] = useState('interactive') // 'interactive', 'catalog' or 'gallery'
   const [selectedProject, setSelectedProject] = useState(null)
   const [isDossierOpen, setIsDossierOpen] = useState(false)
   const [copiedKey, setCopiedKey] = useState(null)
@@ -351,6 +353,16 @@ export default function PortfolioPage() {
                   <List size={13} />
                   <span>List</span>
                 </button>
+                <button
+                  onClick={() => setViewMode('gallery')}
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    viewMode === 'gallery' ? 'bg-white text-neutral-950 font-bold' : 'text-neutral-400 hover:text-white'
+                  }`}
+                  aria-label="Infinite gallery view"
+                >
+                  <Grid size={13} />
+                  <span>Gallery</span>
+                </button>
               </div>
             </div>
           </div>
@@ -393,6 +405,9 @@ export default function PortfolioPage() {
                           : 'bg-transparent border-white/5 text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.02] hover:border-white/10'
                       }`}
                     >
+                      <div className="flex items-start gap-3">
+                      <ProjectLogo project={project} size={40} className="mt-0.5" />
+                      <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-3 mb-1">
                         <span className="font-mono text-xs uppercase tracking-wider text-neutral-400">
                           0{idx + 1}
@@ -412,6 +427,8 @@ export default function PortfolioPage() {
                       <p className="text-xs text-neutral-400 mt-1 line-clamp-1">
                         {project.subtitle}
                       </p>
+                      </div>
+                      </div>
                     </button>
                   )
                 })}
@@ -450,7 +467,9 @@ export default function PortfolioPage() {
                         </div>
 
                         {/* Title & Subtitle */}
-                        <div className="mt-6">
+                        <div className="mt-6 flex items-center gap-4">
+                          <ProjectLogo project={activeProject} size={64} />
+                          <div>
                           <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                             {activeProject.title}
                           </h3>
@@ -459,6 +478,7 @@ export default function PortfolioPage() {
                               {activeProject.subtitle}
                             </p>
                           )}
+                          </div>
                         </div>
 
                         {/* Quantitative Benchmarks */}
@@ -561,6 +581,9 @@ export default function PortfolioPage() {
             </div>
           )}
 
+          {/* INFINITE GALLERY VIEW */}
+          {viewMode === 'gallery' && <ProjectGallery projects={filteredProjects} onOpen={openDossier} />}
+
           {/* FULL CATALOG LIST VIEW */}
           {viewMode === 'catalog' && (
             <div className="flex flex-col gap-6">
@@ -570,6 +593,8 @@ export default function PortfolioPage() {
                   className="p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all flex flex-col gap-6"
                 >
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                    <div className="flex items-start gap-4">
+                    <ProjectLogo project={project} size={52} />
                     <div>
                       <div className="flex items-center gap-3 mb-2">
                         <span className="font-mono text-xs text-neutral-400">
@@ -593,6 +618,7 @@ export default function PortfolioPage() {
                           {project.subtitle}
                         </p>
                       )}
+                    </div>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">

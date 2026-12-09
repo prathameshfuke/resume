@@ -188,7 +188,7 @@ export default function LandingPage() {
             {/* Shortcut to the whole portfolio on one page. */}
             <MotionLink
                 to="/portfolio"
-                className="absolute bottom-5 right-5 md:bottom-8 md:right-8 z-40 group inline-flex items-center gap-2 pl-4 pr-3 py-2 rounded-full bg-black/60 backdrop-blur-md border border-orange-300/30 text-orange-100 text-[11px] md:text-xs uppercase tracking-[0.2em] font-semibold shadow-[0_0_24px_rgba(251,146,60,0.15)] hover:border-orange-300/60 hover:shadow-[0_0_32px_rgba(251,146,60,0.3)] transition-[border-color,box-shadow] duration-300"
+                className="portal-btn absolute bottom-5 right-5 md:bottom-8 md:right-8 z-40 group inline-flex items-center gap-2 pl-4 pr-3 py-2 rounded-full text-[11px] md:text-xs uppercase tracking-[0.2em] font-semibold"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.8, duration: 0.7, ease: EASE }}

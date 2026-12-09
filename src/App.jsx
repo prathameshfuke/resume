@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
 import LandingPage from './components/LandingPage'
@@ -50,32 +50,27 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  const [showLoader, setShowLoader] = useState(() => {
-    // Respect prefers-reduced-motion — skip loader entirely if active
-    if (typeof window === 'undefined') return false
-    if (window.location.pathname.startsWith('/portfolio')) return false
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) return false
-    return true
+  // 'warp' (intro only) -> 'reveal' (landing mounted under the fading intro) -> 'done'
+  const [phase, setPhase] = useState(() => {
+    // Respect prefers-reduced-motion and deep links to the portfolio: no intro.
+    if (typeof window === 'undefined') return 'done'
+    if (window.location.pathname.startsWith('/portfolio')) return 'done'
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'warp'
   })
-
-  const handleLoaderComplete = () => {
-    setShowLoader(false)
-  }
-
-  // During loading, only render the loader — prevents 3D scene HTML portals from bleeding through
-  if (showLoader) {
-    return <HyperspaceLoader onComplete={handleLoaderComplete} />
-  }
+  const reveal = useCallback(() => setPhase((p) => (p === 'warp' ? 'reveal' : p)), [])
+  const done = useCallback(() => setPhase('done'), [])
 
   return (
     <MotionConfig reducedMotion="user">
-    <Router>
-      <ErrorBoundary>
-        <CursorWrapper />
-        <AnimatedRoutes />
-      </ErrorBoundary>
-    </Router>
+      {phase !== 'warp' && (
+        <Router>
+          <ErrorBoundary>
+            <CursorWrapper />
+            <AnimatedRoutes />
+          </ErrorBoundary>
+        </Router>
+      )}
+      {phase !== 'done' && <HyperspaceLoader onReveal={reveal} onDone={done} />}
     </MotionConfig>
   )
 }
