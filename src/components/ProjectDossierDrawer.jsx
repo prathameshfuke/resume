@@ -59,22 +59,22 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="dossier-title"
-            className="relative w-full max-w-2xl h-full bg-[#08090d] border-l border-white/[0.08] shadow-[0_0_60px_rgba(0,0,0,0.9)] flex flex-col z-10 overflow-hidden text-neutral-100 font-sans"
+            className="relative w-full max-w-2xl h-full bg-[#07070a] border-l border-white/[0.08] shadow-[0_0_60px_rgba(0,0,0,0.9)] flex flex-col z-10 overflow-hidden text-neutral-100 font-sans"
           >
             {/* Ambient subtle glow at top of drawer */}
             <div
               className="absolute top-0 right-0 w-96 h-96 pointer-events-none opacity-20 -z-0"
               style={{
-                background: 'radial-gradient(circle at 100% 0%, #00f59b 0%, transparent 60%)'
+                background: 'radial-gradient(circle at 100% 0%, #fb923c 0%, transparent 60%)'
               }}
               aria-hidden="true"
             />
 
             {/* Top Bar */}
-            <div className="px-6 py-4 sm:py-5 border-b border-white/[0.08] flex items-center justify-between bg-[#0b0d13]/90 backdrop-blur-xl shrink-0 z-10">
+            <div className="px-6 py-4 sm:py-5 border-b border-white/[0.08] flex items-center justify-between bg-[#0b0a08]/90 backdrop-blur-xl shrink-0 z-10">
               <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#00f59b] shadow-[0_0_10px_#00f59b]" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-300">
+                <span className="w-2 h-2 rounded-full bg-[#fb923c] shadow-[0_0_10px_#fb923c]" />
+                <span className="text-xs font-semibold text-neutral-300">
                   Engineering Dossier
                 </span>
                 <span className="text-neutral-700">•</span>
@@ -126,7 +126,7 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                       href={project.demo}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00f59b] text-neutral-950 font-bold text-xs sm:text-sm hover:bg-[#22ffad] transition-all shadow-[0_0_20px_rgba(0,245,155,0.25)] hover:shadow-[0_0_28px_rgba(0,245,155,0.4)]"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#fb923c] text-neutral-950 font-bold text-xs sm:text-sm hover:bg-[#fdba74] transition-all shadow-[0_0_20px_rgba(251,146,60,0.25)] hover:shadow-[0_0_28px_rgba(251,146,60,0.4)]"
                     >
                       <ExternalLink size={14} /> Live Deployment
                     </a>
@@ -170,7 +170,7 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                             : 'text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.03]'
                         }`}
                       >
-                        <Icon size={13} className={isActive ? 'text-[#00f59b]' : 'text-neutral-500'} />
+                        <Icon size={13} className={isActive ? 'text-[#fb923c]' : 'text-neutral-500'} />
                         <span>{tab.label}</span>
                       </button>
                     )
@@ -188,8 +188,8 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                 >
                   {/* System Abstract */}
                   <div>
-                    <h3 className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2.5 flex items-center gap-2">
-                      <Binary size={13} className="text-[#00f59b]" /> Problem & Architectural Thesis
+                    <h3 className="text-xs text-neutral-400 mb-2.5 flex items-center gap-2">
+                      <Binary size={13} className="text-[#fb923c]" /> Problem & Architectural Thesis
                     </h3>
                     <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] text-neutral-200 text-sm sm:text-base leading-relaxed">
                       {project.description}
@@ -199,7 +199,7 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                   {/* Detailed Engineering Steps */}
                   {project.details && project.details.length > 0 && (
                     <div>
-                      <h3 className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+                      <h3 className="text-xs text-neutral-400 mb-3 flex items-center gap-2">
                         <Layers size={13} className="text-neutral-400" /> Technical Implementation Breakdown
                       </h3>
                       <div className="space-y-3">
@@ -208,7 +208,7 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                             key={idx}
                             className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/15 transition-all flex items-start gap-3.5 group"
                           >
-                            <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-white/[0.04] border border-white/10 text-[#00f59b] font-mono text-xs font-bold shrink-0 mt-0.5 group-hover:border-[#00f59b]/40 transition-colors">
+                            <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-white/[0.04] border border-white/10 text-[#fb923c] font-mono text-xs font-bold shrink-0 mt-0.5 group-hover:border-[#fb923c]/40 transition-colors">
                               0{idx + 1}
                             </span>
                             <p className="text-neutral-300 text-sm leading-relaxed">
@@ -231,8 +231,8 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                   className="space-y-6"
                 >
                   <div>
-                    <h3 className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
-                      <Activity size={13} className="text-[#00f59b]" /> Quantitative Evaluation Results
+                    <h3 className="text-xs text-neutral-400 mb-3 flex items-center gap-2">
+                      <Activity size={13} className="text-[#fb923c]" /> Quantitative Evaluation Results
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
                       {Object.entries(project.metrics).map(([key, val]) => (
@@ -240,10 +240,10 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                           key={key}
                           className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] flex flex-col justify-between"
                         >
-                          <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+                          <span className="text-xs text-neutral-400">
                             {formatKey(key)}
                           </span>
-                          <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#00f59b] mt-2">
+                          <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#fb923c] mt-2">
                             {val}
                           </span>
                         </div>
@@ -251,9 +251,9 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#0c0e14] border border-white/[0.08]">
-                    <div className="flex items-center gap-2 mb-2 text-xs font-mono text-neutral-300 uppercase">
-                      <CheckCircle2 size={13} className="text-[#00f59b]" /> Rigorous Validation
+                  <div className="p-4 rounded-xl bg-[#0a0907] border border-white/[0.08]">
+                    <div className="flex items-center gap-2 mb-2 text-xs text-neutral-300 ">
+                      <CheckCircle2 size={13} className="text-[#fb923c]" /> Rigorous Validation
                     </div>
                     <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
                       Evaluated through statistical benchmarks, ablation studies, and automated end-to-end testing suites.
@@ -271,14 +271,14 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
                   className="space-y-6"
                 >
                   <div>
-                    <h3 className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+                    <h3 className="text-xs text-neutral-400 mb-3 flex items-center gap-2">
                       <Cpu size={13} className="text-neutral-400" /> Technologies, Models & Infrastructure
                     </h3>
                     <div className="flex flex-wrap gap-2.5">
                       {project.tech.map((t) => (
                         <span
                           key={t}
-                          className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-white/[0.04] text-neutral-200 border border-white/10 hover:border-[#00f59b]/40 hover:text-[#00f59b] transition-all"
+                          className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-white/[0.04] text-neutral-200 border border-white/10 hover:border-[#fb923c]/40 hover:text-[#fb923c] transition-all"
                         >
                           {t}
                         </span>
@@ -290,7 +290,7 @@ export default function ProjectDossierDrawer({ project, isOpen, onClose }) {
             </div>
 
             {/* Bottom Status & Dismissal Footer */}
-            <div className="px-6 py-4 border-t border-white/[0.08] bg-[#0b0d13]/90 backdrop-blur-xl flex items-center justify-between text-xs font-mono text-neutral-500 shrink-0 z-10">
+            <div className="px-6 py-4 border-t border-white/[0.08] bg-[#0b0a08]/90 backdrop-blur-xl flex items-center justify-between text-xs font-mono text-neutral-500 shrink-0 z-10">
               <span className="hidden sm:inline">
                 Press <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-neutral-300 font-mono text-xs">Esc</kbd> to dismiss
               </span>

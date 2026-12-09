@@ -18,10 +18,10 @@
   --color-neutral-300: #d4d4d4;
   --color-neutral-200: #e5e5e5;
   
-  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
-  --font-sans: 'Plus Jakarta Sans', 'Outfit', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', var(--font-sans);
-  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', var(--font-sans);
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
 
   /* Space / cosmic theme tokens (landing page) */
   --color-cosmic-violet: #7C3AED;
@@ -35,8 +35,8 @@
   --color-cyber-surface: #0e121a;
   --color-cyber-elevated: #151b26;
   --color-cyber-border: rgba(255, 255, 255, 0.08);
-  --color-cyber-mint: #00f59b;
-  --color-cyber-mint-dim: rgba(0, 245, 155, 0.12);
+  --color-cyber-mint: #fb923c;
+  --color-cyber-mint-dim: rgba(251, 146, 60, 0.12);
   --color-cyber-violet: #818cf8;
   --color-cyber-violet-dim: rgba(129, 140, 248, 0.12);
   --color-cyber-cyan: #38bdf8;
@@ -48,8 +48,8 @@
   --color-console-dark: #07080b;
   --color-console-panel: #0e121a;
   --color-console-border: rgba(255, 255, 255, 0.08);
-  --color-phosphor-green: #00f59b;
-  --color-phosphor-green-dim: rgba(0, 245, 155, 0.12);
+  --color-phosphor-green: #fb923c;
+  --color-phosphor-green-dim: rgba(251, 146, 60, 0.12);
   --color-console-amber: #fbbf24;
   --color-console-amber-dim: rgba(251, 191, 36, 0.12);
   --color-signal-red: #ff4d4d;
@@ -71,8 +71,8 @@ html {
   --color-console-dark: #07080b;
   --color-console-panel: #0e121a;
   --color-console-border: rgba(255, 255, 255, 0.08);
-  --color-phosphor-green: #00f59b;
-  --color-phosphor-green-dim: rgba(0, 245, 155, 0.12);
+  --color-phosphor-green: #fb923c;
+  --color-phosphor-green-dim: rgba(251, 146, 60, 0.12);
   --color-console-amber: #fbbf24;
   --color-console-amber-dim: rgba(251, 191, 36, 0.12);
   --color-signal-red: #ff4d4d;
@@ -365,17 +365,17 @@ body {
 
 /* Text selection theming */
 .cyber-page ::selection, .console-page ::selection {
-  background: rgba(0, 245, 155, 0.25);
+  background: rgba(251, 146, 60, 0.25);
   color: #ffffff;
 }
 .cyber-page ::-moz-selection, .console-page ::-moz-selection {
-  background: rgba(0, 245, 155, 0.25);
+  background: rgba(251, 146, 60, 0.25);
   color: #ffffff;
 }
 
 /* Focus ring */
 .cyber-page *:focus-visible, .console-page *:focus-visible {
-  outline: 2px solid #00f59b;
+  outline: 2px solid #fb923c;
   outline-offset: 2px;
 }
 
@@ -414,9 +414,9 @@ body {
   color: #f8fafc;
 }
 .cyber-filter-active, .console-filter-active {
-  background: rgba(0, 245, 155, 0.12);
-  border-color: rgba(0, 245, 155, 0.4);
-  color: #00f59b;
+  background: rgba(251, 146, 60, 0.12);
+  border-color: rgba(251, 146, 60, 0.4);
+  color: #fb923c;
 }
 
 /* Metric chip */
@@ -426,9 +426,9 @@ body {
   gap: 0.375rem;
   padding: 0.25rem 0.625rem;
   border-radius: 6px;
-  background: rgba(0, 245, 155, 0.08);
-  border: 1px solid rgba(0, 245, 155, 0.25);
-  color: #00f59b;
+  background: rgba(251, 146, 60, 0.08);
+  border: 1px solid rgba(251, 146, 60, 0.25);
+  color: #fb923c;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
@@ -536,3 +536,6 @@ body {
 }
 @keyframes portal-drift { to { background-position: -60px 0; } }
 @media (prefers-reduced-motion: reduce) { .portal-btn::after { animation: none; } }
+
+/* Instrument Serif ships one weight; keep headings at it instead of faking bold. */
+.font-heading, .font-display { font-weight: 400; letter-spacing: -0.01em; }

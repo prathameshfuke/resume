@@ -432,21 +432,86 @@ export const resumeData = {
             title: 'ChunkHound',
             subtitle: 'Local-first codebase search for AI agents',
             link: 'https://github.com/chunkhound/chunkhound',
-            description: 'A storage fix in the DuckDB backend and clearer UI. Both PRs merged.',
-            details: 'DuckDB, UI.',
+            description: 'A storage fix in the DuckDB backend, a clearer error for a packaging trap, and clearer UI. All three PRs merged.',
+            details: 'DuckDB, packaging, UI.',
             prs: [
                 { number: 590, title: 'Count overflow blocks when measuring DuckDB fragmentation', url: 'https://github.com/chunkhound/chunkhound/pull/590', status: 'merged' },
-                { number: 591, title: 'Hover tooltips for the site navigation icons', url: 'https://github.com/chunkhound/chunkhound/pull/591', status: 'merged' }
+                { number: 591, title: 'Hover tooltips for the site navigation icons', url: 'https://github.com/chunkhound/chunkhound/pull/591', status: 'merged' },
+                { number: 600, title: 'Explain a source-tree stub that shadows the installed wheel', url: 'https://github.com/chunkhound/chunkhound/pull/600', status: 'merged' }
             ]
         },
         {
             title: 'Mesa',
             subtitle: 'Agent-based modeling in Python',
             link: 'https://github.com/mesa/mesa',
-            description: 'Fix for a crash in the Schelling segregation model when the grid is full.',
-            details: 'Bug fix.',
+            description: 'Fixes in the core library and the examples repo: a Schelling model crash, pickling and deepcopy of models with meta-agents, and warehouse robot behaviour. All merged.',
+            details: 'Bug fixes.',
             prs: [
-                { number: 4286, title: 'Keep unhappy Schelling agents in place when the grid is full', url: 'https://github.com/mesa/mesa/pull/4286', status: 'merged' }
+                { number: 4286, title: 'Keep unhappy Schelling agents in place when the grid is full', url: 'https://github.com/mesa/mesa/pull/4286', status: 'merged' },
+                { number: 4302, title: 'Make models with meta-agents picklable', url: 'https://github.com/mesa/mesa/pull/4302', status: 'merged' },
+                { number: 4307, title: 'Make ContinuousState and Threshold handlers follow a deepcopy', url: 'https://github.com/mesa/mesa/pull/4307', status: 'merged' },
+                { number: 511, title: 'Keep warehouse robots on the floor while driving', url: 'https://github.com/mesa/mesa-examples/pull/511', status: 'merged' },
+                { number: 512, title: 'Drive warehouse robots to the loading dock before finishing a task', url: 'https://github.com/mesa/mesa-examples/pull/512', status: 'merged' }
+            ]
+        },
+        {
+            title: 'mpmath',
+            subtitle: 'Arbitrary-precision arithmetic in Python',
+            link: 'https://github.com/mpmath/mpmath',
+            description: 'Correctness fixes in numeric edge cases: zeta zeros, poles of psi, reflected floor division and invalid complex strings. All four merged.',
+            details: 'Numerics.',
+            prs: [
+                { number: 1263, title: 'Fix AttributeError converting invalid complex strings', url: 'https://github.com/mpmath/mpmath/pull/1263', status: 'merged' },
+                { number: 1265, title: 'Add mpf.__rfloordiv__ and __rdivmod__', url: 'https://github.com/mpmath/mpmath/pull/1265', status: 'merged' },
+                { number: 1271, title: 'Raise ValueError from psi() at poles for order m >= 1', url: 'https://github.com/mpmath/mpmath/pull/1271', status: 'merged' },
+                { number: 1272, title: 'Fix nzeros() near zeta zeros at higher precision', url: 'https://github.com/mpmath/mpmath/pull/1272', status: 'merged' }
+            ]
+        },
+        {
+            title: 'PySPEDAS',
+            subtitle: 'Space physics data analysis',
+            link: 'https://github.com/spedas/pyspedas',
+            description: 'Fixes to data cleaning: deflag with several flags and integer data, and NaN handling in smoothing. All three merged.',
+            details: 'Data cleaning.',
+            prs: [
+                { number: 1599, title: 'Fix deflag with multiple flags and method=linear/repeat', url: 'https://github.com/spedas/pyspedas/pull/1599', status: 'merged' },
+                { number: 1601, title: 'Fix deflag on integer data with method=linear or replace', url: 'https://github.com/spedas/pyspedas/pull/1601', status: 'merged' },
+                { number: 1603, title: 'Fix NaN handling in smooth/tsmooth for numpy arrays', url: 'https://github.com/spedas/pyspedas/pull/1603', status: 'merged' }
+            ]
+        },
+        {
+            title: 'Stingray',
+            subtitle: 'Time-series analysis for X-ray astronomy',
+            link: 'https://github.com/StingraySoftware/stingray',
+            description: 'Indexing and slicing fixes in Stingray, plus two I/O fixes in its HENDRICS command-line tools. All five merged.',
+            details: 'Indexing, I/O.',
+            prs: [
+                { number: 1055, title: 'Clip out-of-range slice bounds in Lightcurve.__getitem__', url: 'https://github.com/StingraySoftware/stingray/pull/1055', status: 'merged' },
+                { number: 1057, title: 'Handle negative and out-of-range integer indices in StingrayObject.__getitem__', url: 'https://github.com/StingraySoftware/stingray/pull/1057', status: 'merged' },
+                { number: 1060, title: 'Fix fold_events failing with a single event', url: 'https://github.com/StingraySoftware/stingray/pull/1060', status: 'merged' },
+                { number: 212, title: 'Read one-element arrays back from NetCDF files as arrays', url: 'https://github.com/StingraySoftware/HENDRICS/pull/212', status: 'merged' },
+                { number: 214, title: 'Respect the start value and the length of np.arange in memmapped_arange', url: 'https://github.com/StingraySoftware/HENDRICS/pull/214', status: 'merged' }
+            ]
+        },
+        {
+            title: 'pvlib',
+            subtitle: 'Solar energy modelling in Python',
+            link: 'https://github.com/pvlib/pvlib-python',
+            description: 'NaN and integer handling fixes in the clear-sky and shading models. Both merged.',
+            details: 'Bug fixes.',
+            prs: [
+                { number: 2977, title: 'Return NaN from masking_angle_passias for NaN surface_tilt', url: 'https://github.com/pvlib/pvlib-python/pull/2977', status: 'merged' },
+                { number: 2978, title: 'Fix clearsky.haurwitz for integer and NaN zenith', url: 'https://github.com/pvlib/pvlib-python/pull/2978', status: 'merged' }
+            ]
+        },
+        {
+            title: 'Particle',
+            subtitle: 'Particle physics data in Python',
+            link: 'https://github.com/scikit-hep/particle',
+            description: 'Corrected the antiparticle flag for two resonances. Merged.',
+            details: 'Data fix.',
+            prs: [
+                { number: 837, title: 'Fix antiparticle flag of a(4)(1970)+ and pi(2)(1880)+', url: 'https://github.com/scikit-hep/particle/pull/837', status: 'merged' }
             ]
         },
         {

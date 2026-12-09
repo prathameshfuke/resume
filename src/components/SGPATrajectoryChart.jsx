@@ -79,13 +79,13 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
       {/* Clean Header Bar with Live Telemetry */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.06]">
         <div>
-          <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-300 font-semibold">
+          <h4 className="text-xs text-neutral-300 font-semibold">
             Semester-Wise SGPA Performance Trajectory
           </h4>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs font-mono text-neutral-500 whitespace-nowrap">
             <span>SPPU Grade Scale (8.5 - 10.0)</span>
             <span>•</span>
-            <span className="text-[#00f59b]">CGPA: {cgpa} / 10.0</span>
+            <span className="text-[#fb923c]">CGPA: {cgpa} / 10.0</span>
           </div>
         </div>
 
@@ -94,23 +94,23 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
           {activePoint ? (
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/[0.06] border border-white/15 text-xs font-mono whitespace-nowrap">
               <span className="text-neutral-400">Sem {activePoint.sem}:</span>
-              <span className={`font-bold ${activePoint.isPerfect ? 'text-[#00f59b]' : 'text-white'}`}>
+              <span className={`font-bold ${activePoint.isPerfect ? 'text-[#fb923c]' : 'text-white'}`}>
                 {activePoint.sgpa} SGPA
               </span>
               {activePoint.isPerfect && (
-                <span className="px-1.5 py-0.5 rounded bg-[#00f59b]/20 text-[#00f59b] font-semibold text-xs">
+                <span className="px-1.5 py-0.5 rounded bg-[#fb923c]/20 text-[#fb923c] font-semibold text-xs">
                   PERFECT 10
                 </span>
               )}
               {activePoint.delta !== null && (
-                <span className={`text-xs ${parseFloat(activePoint.delta) >= 0 ? 'text-[#00f59b]' : 'text-amber-400'}`}>
+                <span className={`text-xs ${parseFloat(activePoint.delta) >= 0 ? 'text-[#fb923c]' : 'text-rose-400'}`}>
                   ({parseFloat(activePoint.delta) > 0 ? `+${activePoint.delta}` : activePoint.delta})
                 </span>
               )}
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#00f59b]/10 border border-[#00f59b]/25 text-[#00f59b] text-xs font-mono whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00f59b] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#fb923c]/10 border border-[#fb923c]/25 text-[#fb923c] text-xs font-mono whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#fb923c] animate-pulse" />
               <span>Semesters IV & VI: 10.00 SGPA</span>
             </div>
           )}
@@ -126,9 +126,9 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
           <defs>
             {/* Area gradient fill */}
             <linearGradient id="clean-trajectory-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#00f59b" stopOpacity="0.22" />
-              <stop offset="80%" stopColor="#00f59b" stopOpacity="0.04" />
-              <stop offset="100%" stopColor="#00f59b" stopOpacity="0.00" />
+              <stop offset="0%" stopColor="#fb923c" stopOpacity="0.22" />
+              <stop offset="80%" stopColor="#fb923c" stopOpacity="0.04" />
+              <stop offset="100%" stopColor="#fb923c" stopOpacity="0.00" />
             </linearGradient>
           </defs>
 
@@ -161,7 +161,7 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
             y1={cgpaY}
             x2={width - padding.right}
             y2={cgpaY}
-            stroke="rgba(0, 245, 155, 0.25)"
+            stroke="rgba(251, 146, 60, 0.25)"
             strokeDasharray="6 4"
             strokeWidth="1"
           />
@@ -176,7 +176,7 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
           <path
             d={linePath}
             fill="none"
-            stroke="#00f59b"
+            stroke="#fb923c"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -220,7 +220,7 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
                     cy={pt.y}
                     r={isHovered ? '9' : '7'}
                     fill="none"
-                    stroke="#00f59b"
+                    stroke="#fb923c"
                     strokeWidth="1.5"
                     strokeOpacity={isHovered ? '0.9' : '0.4'}
                   />
@@ -232,7 +232,7 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
                   cy={pt.y}
                   r={isHovered ? '5' : '4'}
                   style={{ transition: 'r 0.18s ease-out' }}
-                  fill={pt.isPerfect ? '#00f59b' : '#ffffff'}
+                  fill={pt.isPerfect ? '#fb923c' : '#ffffff'}
                   stroke="#090b10"
                   strokeWidth="2"
                 />
@@ -242,11 +242,11 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
                   x={pt.x}
                   y={baselineY + 20}
                   textAnchor="middle"
-                  className={`font-mono text-xs uppercase transition-colors duration-200 ${
+                  className={`text-xs transition-colors duration-200 ${
                     isHovered
                       ? 'fill-white font-bold'
                       : pt.isPerfect
-                      ? 'fill-[#00f59b] font-semibold'
+                      ? 'fill-[#fb923c] font-semibold'
                       : 'fill-neutral-400'
                   }`}
                 >
@@ -273,14 +273,14 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
                 isHovered
                   ? 'bg-white/[0.08] border-white/30 -translate-y-0.5 shadow-[0_8px_24px_rgba(0,0,0,0.35)]'
                   : pt.isPerfect
-                  ? 'bg-[#00f59b]/[0.06] border-[#00f59b]/35 shadow-[0_0_12px_rgba(0,245,155,0.1)]'
+                  ? 'bg-[#fb923c]/[0.06] border-[#fb923c]/35 shadow-[0_0_12px_rgba(0,245,155,0.1)]'
                   : 'bg-white/[0.02] border-white/[0.06]'
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                <span className="font-semibold uppercase">Sem {pt.sem}</span>
+                <span className="font-semibold ">Sem {pt.sem}</span>
                 {pt.isPerfect ? (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00f59b] shadow-[0_0_6px_#00f59b]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#fb923c] shadow-[0_0_6px_#fb923c]" />
                 ) : (
                   <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
                 )}
@@ -289,7 +289,7 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
               <div className="flex items-baseline justify-between mt-2">
                 <span
                   className={`font-mono text-xl font-extrabold ${
-                    pt.isPerfect ? 'text-[#00f59b]' : 'text-white'
+                    pt.isPerfect ? 'text-[#fb923c]' : 'text-white'
                   }`}
                 >
                   {pt.sgpa}
@@ -298,18 +298,18 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
                 {deltaNum !== null && (
                   <div className="flex items-center gap-0.5 text-xs font-mono">
                     {deltaNum > 0 ? (
-                      <TrendingUp size={12} className="text-[#00f59b]" />
+                      <TrendingUp size={12} className="text-[#fb923c]" />
                     ) : deltaNum < 0 ? (
-                      <TrendingDown size={12} className="text-amber-400" />
+                      <TrendingDown size={12} className="text-rose-400" />
                     ) : (
                       <Minus size={12} className="text-neutral-500" />
                     )}
                     <span
                       className={
                         deltaNum > 0
-                          ? 'text-[#00f59b] font-medium'
+                          ? 'text-[#fb923c] font-medium'
                           : deltaNum < 0
-                          ? 'text-amber-400'
+                          ? 'text-rose-400'
                           : 'text-neutral-500'
                       }
                     >
@@ -320,11 +320,11 @@ export default function SGPATrajectoryChart({ semesters = [], cgpa = '9.56' }) {
               </div>
 
               <div className="mt-2 pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                <span className={pt.isPerfect ? 'text-[#00f59b] font-medium' : 'text-neutral-400'}>
+                <span className={pt.isPerfect ? 'text-[#fb923c] font-medium' : 'text-neutral-400'}>
                   {pt.isPerfect ? 'Perfect Score' : 'Distinction'}
                 </span>
                 {pt.isPerfect && (
-                  <Award size={13} className="text-[#00f59b] shrink-0" />
+                  <Award size={13} className="text-[#fb923c] shrink-0" />
                 )}
               </div>
             </motion.div>
