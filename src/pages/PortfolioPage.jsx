@@ -154,7 +154,7 @@ export default function PortfolioPage() {
             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium text-neutral-300 hover:text-white hover:bg-white/[0.08] transition-colors shrink-0 group cursor-pointer"
           >
             <ArrowLeft size={14} className="text-neutral-400 group-hover:text-white group-hover:-translate-x-0.5 transition-transform" />
-            <span className="font-mono text-xs uppercase tracking-wider">3D Orbit</span>
+            <span className="text-xs ">3D Orbit</span>
           </Link>
 
           {/* Center: In-page navigation links */}
@@ -225,8 +225,8 @@ export default function PortfolioPage() {
 
             {/* High-Status Verified Provenance Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
-                <span className="text-xs font-mono text-neutral-400 block uppercase tracking-wider">
+              <div className="p-4 border-t border-white/10">
+                <span className="text-xs text-neutral-400 block ">
                   Academic Rank 1
                 </span>
                 <div className="flex items-baseline gap-1 mt-1">
@@ -238,8 +238,8 @@ export default function PortfolioPage() {
                 </span>
               </div>
 
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
-                <span className="text-xs font-mono text-neutral-400 block uppercase tracking-wider">
+              <div className="p-4 border-t border-white/10">
+                <span className="text-xs text-neutral-400 block ">
                   Government Patent
                 </span>
                 <div className="flex items-baseline gap-1 mt-1">
@@ -251,8 +251,8 @@ export default function PortfolioPage() {
                 </span>
               </div>
 
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
-                <span className="text-xs font-mono text-neutral-400 block uppercase tracking-wider">
+              <div className="p-4 border-t border-white/10">
+                <span className="text-xs text-neutral-400 block ">
                   Elite Trainee
                 </span>
                 <div className="flex items-baseline gap-1 mt-1">
@@ -263,8 +263,8 @@ export default function PortfolioPage() {
                 </span>
               </div>
 
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
-                <span className="text-xs font-mono text-neutral-400 block uppercase tracking-wider">
+              <div className="p-4 border-t border-white/10">
+                <span className="text-xs text-neutral-400 block ">
                   Competitive Coding
                 </span>
                 <div className="flex items-baseline gap-1 mt-1">
@@ -322,7 +322,7 @@ export default function PortfolioPage() {
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="projects" className="scroll-mt-28">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 warm-rule mb-8">
             <div>
-              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
                 Featured Projects
               </h2>
               <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
@@ -332,7 +332,7 @@ export default function PortfolioPage() {
 
             {/* View Mode Toggle & Category Filters */}
             <div className="flex items-center gap-3 shrink-0">
-              <div className="flex items-center p-1 rounded-lg bg-white/[0.03] border border-white/10">
+              <div className="flex items-center p-1 border-t border-white/10">
                 <button
                   onClick={() => setViewMode('interactive')}
                   className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
@@ -392,24 +392,24 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
               {/* Left Column: Project Selector List */}
-              <div className="lg:col-span-5 flex flex-col gap-2">
+              <div className="lg:col-span-5 flex flex-col border-t border-white/10">
                 {filteredProjects.map((project, idx) => {
                   const isSelected = (filteredProjects[activeProjectIndex]?.title || filteredProjects[0]?.title) === project.title
                   return (
                     <button
                       key={project.title}
                       onClick={() => setActiveProjectIndex(idx)}
-                      className={`w-full text-left p-4 rounded-xl transition-all border cursor-pointer group ${
+                      className={`w-full text-left py-4 pl-4 pr-2 border-b border-white/10 border-l-2 transition-[color,background-color,border-color] duration-200 cursor-pointer group ${
                         isSelected
-                          ? 'bg-white/[0.06] border-white/25 text-white'
-                          : 'bg-transparent border-white/5 text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.02] hover:border-white/10'
+                          ? 'border-l-orange-400 bg-white/[0.04] text-white'
+                          : 'border-l-transparent text-neutral-400 hover:text-neutral-100 hover:bg-white/[0.02]'
                       }`}
                     >
                       <div className="flex items-start gap-3">
                       <ProjectLogo project={project} size={40} className="mt-0.5" />
                       <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-3 mb-1">
-                        <span className="font-mono text-xs uppercase tracking-wider text-neutral-400">
+                        <span className="text-xs text-neutral-400">
                           0{idx + 1}
                         </span>
                         <span className="font-mono text-xs text-neutral-400">
@@ -444,7 +444,7 @@ export default function PortfolioPage() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -12 }}
                       transition={{ duration: 0.3, ease: 'easeOut' }}
-                      className="p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-white/15 flex flex-col justify-between gap-6"
+                      className="p-6 sm:p-8 border-t border-white/10 flex flex-col justify-between gap-6"
                     >
                       <div>
                         {/* Header Row */}
@@ -485,8 +485,8 @@ export default function PortfolioPage() {
                         {activeProject.metrics && Object.keys(activeProject.metrics).length > 0 && (
                           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
                             {Object.entries(activeProject.metrics).map(([key, val]) => (
-                              <div key={key} className="p-3 rounded-xl bg-white/[0.02] border border-white/10">
-                                <span className="font-mono text-xs text-neutral-400 block uppercase tracking-wider">
+                              <div key={key} className="p-3 border-t border-white/10">
+                                <span className="text-xs text-neutral-400 block ">
                                   {formatMetricKey(key)}
                                 </span>
                                 <span className="font-mono text-lg font-bold text-white block mt-1">
@@ -499,7 +499,7 @@ export default function PortfolioPage() {
 
                         {/* Description & Problem Narrative */}
                         <div className="mt-6">
-                          <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                          <h4 className="text-xs text-neutral-400 mb-2">
                             System Architecture
                           </h4>
                           <p className="text-base text-neutral-200 leading-relaxed font-normal">
@@ -510,7 +510,7 @@ export default function PortfolioPage() {
                         {/* Technical Implementation Bullets */}
                         {activeProject.details && activeProject.details.length > 0 && (
                           <div className="mt-6">
-                            <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
+                            <h4 className="text-xs text-neutral-400 mb-2">
                               Engineering Decisions
                             </h4>
                             <ul className="space-y-2.5">
@@ -527,7 +527,7 @@ export default function PortfolioPage() {
                         {/* Technology Stack Tags */}
                         {activeProject.tech && (
                           <div className="mt-6 pt-5 border-t border-white/10">
-                            <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 block mb-2">
+                            <span className="text-xs text-neutral-400 block mb-2">
                               Technologies
                             </span>
                             <div className="flex flex-wrap gap-1.5">
@@ -590,7 +590,7 @@ export default function PortfolioPage() {
               {filteredProjects.map((project, idx) => (
                 <MotionCard index={idx}
                   key={project.title}
-                  className="p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all flex flex-col gap-6"
+                  className="p-6 sm:p-8 border-t border-white/10 hover:border-white/30 transition-all flex flex-col gap-6"
                 >
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                     <div className="flex items-start gap-4">
@@ -661,7 +661,7 @@ export default function PortfolioPage() {
                     <div className="flex flex-wrap gap-2">
                       {Object.entries(project.metrics).map(([key, val]) => (
                         <span key={key} className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] border border-white/10 text-neutral-200">
-                          <span className="text-neutral-400 uppercase">{formatMetricKey(key)}:</span>{' '}
+                          <span className="text-neutral-400 ">{formatMetricKey(key)}:</span>{' '}
                           <span className="font-bold text-white">{val}</span>
                         </span>
                       ))}
@@ -692,7 +692,7 @@ export default function PortfolioPage() {
             <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="open-source" className="scroll-mt-28">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 warm-rule mb-8">
                 <div>
-                  <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
                     Open Source
                   </h2>
                   <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
@@ -706,7 +706,7 @@ export default function PortfolioPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {resumeData.openSource.map((proj) => (
-                  <MotionCard as="article" key={proj.title} className="p-5 sm:p-6 rounded-xl bg-white/[0.02] border border-white/10 flex flex-col gap-4">
+                  <MotionCard as="article" key={proj.title} className="p-5 sm:p-6 border-t border-white/10 flex flex-col gap-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h3 className="font-heading text-lg font-bold text-white">{proj.title}</h3>
@@ -760,7 +760,7 @@ export default function PortfolioPage() {
         {/* ═══ 3. WORK EXPERIENCE ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="experience" className="scroll-mt-28">
           <div className="pb-6 warm-rule mb-8">
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
               Work Experience
             </h2>
             <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
@@ -839,7 +839,7 @@ export default function PortfolioPage() {
         {/* ═══ 4. TECHNICAL SKILLS MATRIX ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="skills" className="scroll-mt-28">
           <div className="pb-6 warm-rule mb-8">
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
               Technical Skills Matrix
             </h2>
             <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
@@ -849,7 +849,7 @@ export default function PortfolioPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* AI / ML */}
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+            <div className="p-6 border-t border-white/10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-4 text-white">
                   <Sparkles size={18} />
@@ -866,7 +866,7 @@ export default function PortfolioPage() {
             </div>
 
             {/* LLMs & Agents */}
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+            <div className="p-6 border-t border-white/10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-4 text-white">
                   <Terminal size={18} />
@@ -883,7 +883,7 @@ export default function PortfolioPage() {
             </div>
 
             {/* Backend & Databases */}
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+            <div className="p-6 border-t border-white/10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-4 text-white">
                   <Database size={18} />
@@ -900,7 +900,7 @@ export default function PortfolioPage() {
             </div>
 
             {/* Frontend */}
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+            <div className="p-6 border-t border-white/10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-4 text-white">
                   <Layout size={18} />
@@ -917,7 +917,7 @@ export default function PortfolioPage() {
             </div>
 
             {/* Cloud & DevOps */}
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+            <div className="p-6 border-t border-white/10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-4 text-white">
                   <Cloud size={18} />
@@ -934,7 +934,7 @@ export default function PortfolioPage() {
             </div>
 
             {/* Embedded & Hardware */}
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+            <div className="p-6 border-t border-white/10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2.5 mb-4 text-white">
                   <Cpu size={18} />
@@ -952,8 +952,8 @@ export default function PortfolioPage() {
           </div>
 
           {/* Languages Bar */}
-          <div className="mt-6 p-4 rounded-xl bg-white/[0.02] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+          <div className="mt-6 p-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span className="text-xs text-neutral-400">
               Primary Programming Languages:
             </span>
             <div className="flex items-center gap-2">
@@ -969,7 +969,7 @@ export default function PortfolioPage() {
         {/* ═══ 5. EDUCATION & SGPA TRAJECTORY ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="education" className="scroll-mt-28">
           <div className="pb-6 warm-rule mb-8">
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
               Education
             </h2>
             <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
@@ -980,7 +980,7 @@ export default function PortfolioPage() {
           {resumeData.education && (
             <div className="flex flex-col gap-6">
               {/* Undergraduate Degree */}
-              <div className="p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/15">
+              <div className="p-6 sm:p-8 border-t border-white/10">
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
                   <div>
                     <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -1001,9 +1001,9 @@ export default function PortfolioPage() {
                 </div>
 
                 {/* CGPA & Academic Rank */}
-                <div className="p-5 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row sm:items-center gap-6 mb-8">
+                <div className="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center gap-6 mb-8">
                   <div>
-                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 block">
+                    <span className="text-xs text-neutral-400 block">
                       Cumulative CGPA
                     </span>
                     <div className="flex items-baseline gap-1 mt-0.5">
@@ -1033,7 +1033,7 @@ export default function PortfolioPage() {
               {resumeData.education.secondary?.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {resumeData.education.secondary.map((sec, i) => (
-                    <div key={i} className="p-5 sm:p-6 rounded-xl bg-white/[0.02] border border-white/10 flex justify-between items-start gap-4">
+                    <div key={i} className="p-5 sm:p-6 border-t border-white/10 flex justify-between items-start gap-4">
                       <div>
                         <h4 className="text-base font-bold text-white">{sec.name}</h4>
                         <p className="text-sm text-neutral-400 mt-1">{sec.institution}</p>
@@ -1068,7 +1068,7 @@ export default function PortfolioPage() {
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="credentials" className="scroll-mt-28">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 warm-rule mb-10">
             <div>
-              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
                 Honors & Credentials
               </h2>
               <p className="mt-1.5 text-sm sm:text-base text-neutral-400">
@@ -1081,7 +1081,7 @@ export default function PortfolioPage() {
           </div>
 
           {/* Honors */}
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-orange-300/80 mb-4">Honors</h3>
+          <h3 className="text-[11px] text-orange-300/80 mb-4">Honors</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {patent && (
               <MotionCard
@@ -1093,7 +1093,7 @@ export default function PortfolioPage() {
                   className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-orange-400/20 blur-3xl"
                 />
                 <div className="relative">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-orange-200">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] text-orange-200">
                     <FileText size={13} /> Government of India
                   </span>
                   <h4 className="mt-4 font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
@@ -1110,7 +1110,7 @@ export default function PortfolioPage() {
                 <MotionCard
                   key={h.title}
                   index={i + 1}
-                  className="p-5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-orange-300/25 transition-colors flex gap-4"
+                  className="p-5 border-t border-white/10 hover:border-orange-300/25 transition-colors flex gap-4"
                 >
                   <span className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-orange-400/[0.08] border border-orange-300/20 text-orange-200">
                     <Icon size={17} />
@@ -1128,14 +1128,14 @@ export default function PortfolioPage() {
           </div>
 
           {/* Certifications, grouped by issuer */}
-          <h3 className="mt-14 font-mono text-[11px] uppercase tracking-[0.25em] text-orange-300/80 mb-4">Certifications</h3>
+          <h3 className="mt-14 text-[11px] text-orange-300/80 mb-4">Certifications</h3>
           <div className="columns-1 md:columns-2 gap-4">
             {groups.map((g, gi) => (
               <MotionCard
                 key={g.issuer}
                 index={gi}
                 lift={false}
-                className="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden break-inside-avoid mb-4"
+                className="border-t border-white/10 overflow-hidden break-inside-avoid mb-4"
               >
                 <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-white/[0.015]">
                   <span className="flex items-center gap-2 text-sm font-semibold text-white">
@@ -1178,7 +1178,7 @@ export default function PortfolioPage() {
 
         {/* ═══ 7. CONTACT & OUTREACH ═══ */}
         <motion.section initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} id="contact" className="scroll-mt-28">
-          <div className="p-8 sm:p-12 rounded-2xl bg-white/[0.03] border border-white/15">
+          <div className="p-8 sm:p-12 border-t border-white/10">
             <h2 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
               Let's connect.
             </h2>
@@ -1188,7 +1188,7 @@ export default function PortfolioPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Email */}
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center justify-between group">
+              <div className="p-4 border-t border-white/10 flex items-center justify-between group">
                 <a
                   href={`mailto:${resumeData.contact?.email}`}
                   className="flex items-center gap-3 text-sm sm:text-base text-neutral-200 group-hover:text-white transition-colors truncate"
@@ -1206,7 +1206,7 @@ export default function PortfolioPage() {
               </div>
 
               {/* Phone */}
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center justify-between group">
+              <div className="p-4 border-t border-white/10 flex items-center justify-between group">
                 <a
                   href={`tel:${resumeData.contact?.phone}`}
                   className="flex items-center gap-3 text-sm sm:text-base text-neutral-200 group-hover:text-white transition-colors"
@@ -1224,7 +1224,7 @@ export default function PortfolioPage() {
               </div>
 
               {/* Location */}
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center gap-3 text-sm sm:text-base text-neutral-300">
+              <div className="p-4 border-t border-white/10 flex items-center gap-3 text-sm sm:text-base text-neutral-300">
                 <MapPin size={18} className="text-neutral-400 shrink-0" />
                 <span>{resumeData.contact?.location}</span>
               </div>
@@ -1252,7 +1252,7 @@ export default function PortfolioPage() {
       {/* ═══ FOOTER ═══ */}
       <footer className="border-t border-white/10 py-10 bg-[#050609] relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-mono text-xs text-neutral-400 uppercase tracking-wider">
+          <span className="text-xs text-neutral-400 ">
             {resumeData.name} • {new Date().getFullYear()}
           </span>
 
