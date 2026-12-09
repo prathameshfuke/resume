@@ -198,7 +198,7 @@ export default function PortfolioPage() {
       </header>
 
       {/* ═══ MAIN STUDIO WORKSPACE ═══ */}
-      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-36 flex flex-col gap-28">
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-32 flex flex-col gap-24">
 
         {/* ═══ 1. EDITORIAL HERO SECTION ═══ */}
         <motion.section className="pt-6 sm:pt-12 border-b border-white/10 pb-16">
@@ -435,7 +435,7 @@ export default function PortfolioPage() {
               </div>
 
               {/* Right Column: Active Project Case Study Stage */}
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto no-scrollbar">
                 <AnimatePresence mode="wait">
                   {activeProject && (
                     <motion.div
