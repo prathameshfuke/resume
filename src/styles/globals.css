@@ -513,7 +513,6 @@ body {
 
 /* Landing CTA: pearl pill with a slow sheen and drifting specks, in the spirit of threeui's Star Portal button. */
 .portal-btn {
-  position: relative;
   overflow: hidden;
   color: #1c130b;
   background: linear-gradient(115deg, #f8f2ea 0%, #ecdcc8 38%, #dde6f0 68%, #f8efe3 100%);
@@ -539,3 +538,7 @@ body {
 
 /* Instrument Serif ships one weight; keep headings at it instead of faking bold. */
 .font-heading, .font-display { font-weight: 400; letter-spacing: -0.01em; }
+
+/* Landing nav pills drop in one after another. Plain CSS (not framer's WAAPI opacity), which could get stuck at 0 while the 3D scene mounts. */
+.nav-pill { animation: nav-pill-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes nav-pill-in { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }

@@ -8,13 +8,6 @@ import RevealText from './RevealText'
 
 const MotionLink = motion.create(Link)
 const EASE = [0.16, 1, 0.3, 1]
-// Nav pills drop in one after another once the name has started to appear.
-// No filter here: Safari hides elements that combine filter with backdrop-filter (the pills' frosted glass).
-const navList = { hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.6 } } }
-const navItem = {
-    hidden: { opacity: 0, y: -14 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-}
 const menuItem = {
     hidden: { opacity: 0, y: 24 },
     show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
@@ -75,67 +68,67 @@ export default function LandingPage() {
 
             {/* Navigation Links - Desktop */}
             {!isMobile && (
-                <motion.div className="absolute top-8 right-8 z-50 flex gap-3" variants={navList} initial="hidden" animate="show">
+                <div className="absolute top-8 right-8 z-50 flex gap-3">
                     <MotionLink
-                        variants={navItem}
+                        style={{ animationDelay: '0.60s' }}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         to="/experience"
                         aria-label="Experience"
                         title="Experience"
-                        className="px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        className="nav-pill px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         <Briefcase size={14} />
                         <span className="hidden xl:inline">Experience</span>
                     </MotionLink>
                     <MotionLink
-                        variants={navItem}
+                        style={{ animationDelay: '0.68s' }}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         to="/projects"
                         aria-label="Projects"
                         title="Projects"
-                        className="px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        className="nav-pill px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         <Rocket size={14} />
                         <span className="hidden xl:inline">Projects</span>
                     </MotionLink>
                     <MotionLink
-                        variants={navItem}
+                        style={{ animationDelay: '0.76s' }}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         to="/about"
                         aria-label="About"
                         title="About"
-                        className="px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        className="nav-pill px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         <User size={14} />
                         <span className="hidden xl:inline">About</span>
                     </MotionLink>
                     <MotionLink
-                        variants={navItem}
+                        style={{ animationDelay: '0.84s' }}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         to="/contact"
                         aria-label="Connect"
                         title="Connect"
-                        className="px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        className="nav-pill px-3 xl:px-4 py-2 bg-[#0b0a0a]/85 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-white/40 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         <Mail size={14} />
                         <span className="hidden xl:inline">Connect</span>
                     </MotionLink>
                     <motion.a
-                        variants={navItem}
+                        style={{ animationDelay: '0.92s' }}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.96 }}
                         href={resumeData.cvLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-4 py-2 bg-white text-black rounded-full hover:bg-neutral-200 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
+                        className="nav-pill px-4 py-2 bg-white text-black rounded-full hover:bg-neutral-200 transition-colors duration-300 uppercase tracking-widest text-xs font-bold flex items-center gap-2"
                     >
                         CV
                     </motion.a>
-                </motion.div>
+                </div>
             )}
 
             {/* Mobile Menu */}
