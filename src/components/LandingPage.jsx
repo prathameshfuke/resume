@@ -50,9 +50,12 @@ export default function LandingPage() {
             {!(isMobile && menuOpen) && (
                 <motion.div
                     className="absolute inset-0"
-                    initial={{ opacity: 0, scale: 1.08 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 2.2, ease: EASE }}
+                    // Held hidden and slightly close while the intro curtain is down, then one long ease out into
+                    // place as it lifts: a single continuous arrival at the black hole.
+                    initial={{ opacity: 0, scale: 1.25 }}
+                    animate={introOver ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.25 }}
+                    transition={{ opacity: { duration: 1.4, ease: EASE }, scale: { duration: 2.8, ease: EASE } }}
+                    style={{ willChange: 'transform, opacity' }}
                 >
                     <Scene onNavigate={handleNavigate} mousePosition={mousePosition} />
                 </motion.div>

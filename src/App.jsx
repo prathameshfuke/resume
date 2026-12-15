@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion'
 import LandingPage from './components/LandingPage'
 import PortfolioPage from './pages/PortfolioPage'
 import Cursor3D from './components/Cursor3D'
-import HyperspaceLoader from './components/HyperspaceLoader'
+import IntroCurtain from './components/IntroCurtain'
 import PageTransition from './components/PageTransition'
 import ErrorBoundary from './components/ErrorBoundary'
 
@@ -51,7 +51,7 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  // 'warp' (landing mounted under the opaque intro, warming up its 3D scene) -> 'fade' -> 'done'
+  // 'warp' (landing mounted under the black curtain, warming up its 3D scene) -> 'fade' -> 'done'
   const [phase, setPhase] = useState(() => {
     // Respect prefers-reduced-motion and deep links to the portfolio: no intro.
     if (typeof window === 'undefined') return 'done'
@@ -71,7 +71,7 @@ function App() {
           </ErrorBoundary>
         </Router>
       </IntroContext.Provider>
-      {phase !== 'done' && <HyperspaceLoader onFade={fade} onDone={done} />}
+      {phase !== 'done' && <IntroCurtain onFade={fade} onDone={done} />}
     </MotionConfig>
   )
 }
