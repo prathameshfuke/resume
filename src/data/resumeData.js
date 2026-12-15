@@ -355,6 +355,8 @@ export const resumeData = {
     skills: {
         languages: ['Python', 'JavaScript'],
         ai_ml: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'LightGBM', 'HuggingFace Transformers', 'BERT', 'LoRA/PEFT', 'SHAP', 'Optuna', 'MLflow', 'YOLOv5'],
+        agentic_tools: ['Claude Code', 'Codex', 'Cursor', 'Kiro'],
+        agent_orchestration: ['Multi-agent orchestration', 'Parallel and competing agents', 'Claude Code subagents', 'Agent Skills and plugins', 'Hooks', 'MCP servers', 'LangGraph', 'CrewAI'],
         llms_agents: ['LangChain', 'LangGraph', 'CrewAI', 'FAISS', 'BM25', 'LLaMA', 'Mistral', 'GGUF quantization', 'RAG', 'RAGAS', 'MCP (FastMCP)', 'Prompt Engineering', 'NLP'],
         backend_db: ['FastAPI', 'Flask', 'REST APIs', 'SQL', 'PostgreSQL', 'Supabase', 'Firebase', 'Redis', 'SQLite', 'MongoDB basics'],
         frontend: ['React', 'React Native', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS', 'Framer Motion'],
@@ -505,6 +507,27 @@ export const resumeData = {
             ]
         },
         {
+            title: 'PlasmaPy',
+            subtitle: 'Plasma physics in Python',
+            link: 'https://github.com/PlasmaPy/PlasmaPy',
+            description: 'A numerically stable kappa distribution normalisation and a copy fix for ParticleList. Both merged.',
+            details: 'Numerics.',
+            prs: [
+                { number: 3415, title: 'Fix copy.copy for ParticleList', url: 'https://github.com/PlasmaPy/PlasmaPy/pull/3415', status: 'merged' },
+                { number: 3417, title: 'Use gammaln for the kappa distribution normalization', url: 'https://github.com/PlasmaPy/PlasmaPy/pull/3417', status: 'merged' }
+            ]
+        },
+        {
+            title: 'Cantera',
+            subtitle: 'Chemical kinetics and thermodynamics',
+            link: 'https://github.com/Cantera/cantera',
+            description: 'Made the ck2yaml mechanism converter handle an empty THERMO section. Merged.',
+            details: 'Parser fix.',
+            prs: [
+                { number: 2220, title: '[ck2yaml] Handle an empty THERMO section', url: 'https://github.com/Cantera/cantera/pull/2220', status: 'merged' }
+            ]
+        },
+        {
             title: 'Particle',
             subtitle: 'Particle physics data in Python',
             link: 'https://github.com/scikit-hep/particle',
@@ -533,6 +556,20 @@ export const resumeData = {
             details: 'OpenGL, docs.',
             prs: []
         }
+    ],
+
+    // Open upstream PRs awaiting review (from GitHub, Dec 2026).
+    openSourceInReview: [
+        { repo: 'PlasmaPy/PlasmaPy', title: 'Fix Linear.curve_fit intercept uncertainty and list input', url: 'https://github.com/PlasmaPy/PlasmaPy/pull/3419' },
+        { repo: 'spacepy/spacepy', title: 'datamodel, pycdf: write scalar variables as NRV', url: 'https://github.com/spacepy/spacepy/pull/862' },
+        { repo: 'spacepy/spacepy', title: 'pycdf.istp: validrange reports NaN values', url: 'https://github.com/spacepy/spacepy/pull/863' },
+        { repo: 'opencobra/cobrapy', title: 'Keep the objective direction in JSON and YAML models', url: 'https://github.com/opencobra/cobrapy/pull/1514' },
+        { repo: 'wradlib/wradlib', title: 'cum_beam_block_frac no longer raises for all-NaN beams', url: 'https://github.com/wradlib/wradlib/pull/818' },
+        { repo: 'lmmentel/mendeleev', title: 'Return a float from interpolate_property', url: 'https://github.com/lmmentel/mendeleev/pull/291' },
+        { repo: 'scikit-bio/scikit-bio', title: 'Keep the root in TreeNode.shear when no tip is retained', url: 'https://github.com/scikit-bio/scikit-bio/pull/2716' },
+        { repo: 'chunkhound/chunkhound', title: 'Replace chunks whose line range moved on incremental reindex', url: 'https://github.com/chunkhound/chunkhound/pull/629' },
+        { repo: 'mesa/mesa-geo', title: 'Keep RasterLayer total_bounds and transform in agreement after to_crs', url: 'https://github.com/mesa/mesa-geo/pull/347' },
+        { repo: 'herdrdev/herdr-app', title: 'Keep folded agents off the divider above them', url: 'https://github.com/herdrdev/herdr-app/pull/1842' }
     ],
 
     interests: [

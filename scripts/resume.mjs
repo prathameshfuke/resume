@@ -127,7 +127,7 @@ ${items(bullets.slice(0, cap(i)))}`
 function skills() {
     const s = d.skills
     const groups = [
-        ['Languages', s.languages], ['AI/ML', s.ai_ml], ['LLMs and Agents', s.llms_agents],
+        ['Languages', s.languages], ['AI/ML', s.ai_ml], ['Agentic AI Tools', s.agentic_tools], ['Agent Orchestration', s.agent_orchestration], ['LLMs and Agents', s.llms_agents],
         ['Backend and Data', s.backend_db], ['Frontend', s.frontend], ['Cloud and Tools', s.cloud_devops],
         ['Embedded', s.embedded],
     ].filter(([, v]) => v?.length)

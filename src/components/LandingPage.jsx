@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useContext } from 'react'
+import { IntroContext } from '../introContext'
 import Scene from './Scene'
 import { Link, useNavigate } from 'react-router-dom'
 import { resumeData } from '../data/resumeData'
@@ -18,6 +19,7 @@ export default function LandingPage() {
     const [mousePosition, setMousePosition] = useState({ x: 0.5, y: 0.5 })
     const [isMobile, setIsMobile] = useState(false)
     const [menuOpen, setMenuOpen] = useState(false)
+    const introOver = useContext(IntroContext)
 
     useEffect(() => {
         const checkMobile = () => setIsMobile(window.innerWidth < 768)
@@ -43,7 +45,7 @@ export default function LandingPage() {
     }
 
     return (
-        <div className={`w-full h-screen relative overflow-hidden ${!isMobile ? 'cursor-none' : ''}`} style={{ background: '#000000' }}>
+        <div className={`w-full h-screen h-[100dvh] relative overflow-hidden ${!isMobile ? 'cursor-none' : ''}`} style={{ background: '#000000' }}>
             {/* Hide 3D scene when mobile menu is open */}
             {!(isMobile && menuOpen) && (
                 <motion.div
@@ -140,6 +142,9 @@ export default function LandingPage() {
                     animate={{ opacity: 1, transition: { staggerChildren: 0.07, delayChildren: 0.1 } }}
                     exit={{ opacity: 0 }}
                 >
+                    <MotionLink variants={menuItem} initial="hidden" animate="show" to="/portfolio" onClick={() => setMenuOpen(false)} className="text-xl text-black bg-white px-6 py-2 uppercase tracking-widest flex items-center gap-3">
+                        Full portfolio <ArrowUpRight size={20} />
+                    </MotionLink>
                     <MotionLink variants={menuItem} initial="hidden" animate="show" to="/experience" onClick={() => setMenuOpen(false)} className="text-xl text-white uppercase tracking-widest flex items-center gap-3">
                         <Briefcase size={20} /> Experience
                     </MotionLink>
@@ -159,11 +164,9 @@ export default function LandingPage() {
             )}
             </AnimatePresence>
 
-            {/* Title Overlay */}
-            <motion.div
+            {/* Title Overlay: waits for the intro warp so its reveal is seen. */}
+            {introOver && <motion.div
                 className="absolute top-4 left-4 right-20 md:right-auto md:top-8 md:left-8 z-30 pointer-events-none md:max-w-md"
-                animate={{ x: (0.5 - mousePosition.x) * 14, y: (0.5 - mousePosition.y) * 10 }}
-                transition={{ type: 'spring', stiffness: 60, damping: 20, mass: 0.6 }}
             >
                 <h1 className="text-2xl md:text-5xl font-heading text-white tracking-widest uppercase">
                     <RevealText text={resumeData.name} delay={0.2} />
@@ -176,31 +179,26 @@ export default function LandingPage() {
                 >
                     {resumeData.role}
                 </motion.p>
-            </motion.div>
+            </motion.div>}
 
             {/* Shortcut to the whole portfolio on one page. */}
             <MotionLink
                 to="/portfolio"
-                className="portal-btn absolute bottom-5 right-5 md:bottom-8 md:right-8 z-40 group inline-flex items-center gap-2 pl-4 pr-3 py-2 rounded-full text-[11px] md:text-xs uppercase tracking-[0.2em] font-semibold"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.8, duration: 0.7, ease: EASE }}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.96 }}
+                className="portal-btn absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 md:bottom-8 md:right-8 z-40 group inline-flex items-center gap-2 pl-4 pr-3 py-2 text-[11px] md:text-xs uppercase tracking-[0.2em] font-semibold"
             >
                 Full portfolio
                 <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </MotionLink>
 
             {/* Hint: how to use the scene. */}
-            <motion.p
+            {introOver && <motion.p
                 className="absolute bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none text-[10px] md:text-xs text-white/45 tracking-[0.25em] uppercase whitespace-nowrap"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: [0, 1, 0.6] }}
                 transition={{ delay: 2.4, duration: 2.4, times: [0, 0.4, 1] }}
             >
                 {isMobile ? 'Tap a planet to explore' : 'Drag to orbit · click a planet to explore'}
-            </motion.p>
+            </motion.p>}
 
         </div>
     )

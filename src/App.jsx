@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react'
+import { IntroContext } from './introContext'
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
 import LandingPage from './components/LandingPage'
@@ -50,27 +51,27 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  // 'warp' (intro only) -> 'reveal' (landing mounted under the fading intro) -> 'done'
+  // 'warp' (landing mounted under the opaque intro, warming up its 3D scene) -> 'fade' -> 'done'
   const [phase, setPhase] = useState(() => {
     // Respect prefers-reduced-motion and deep links to the portfolio: no intro.
     if (typeof window === 'undefined') return 'done'
     if (window.location.pathname.startsWith('/portfolio')) return 'done'
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'warp'
   })
-  const reveal = useCallback(() => setPhase((p) => (p === 'warp' ? 'reveal' : p)), [])
+  const fade = useCallback(() => setPhase((p) => (p === 'warp' ? 'fade' : p)), [])
   const done = useCallback(() => setPhase('done'), [])
 
   return (
     <MotionConfig reducedMotion="user">
-      {phase !== 'warp' && (
+      <IntroContext.Provider value={phase !== 'warp'}>
         <Router>
           <ErrorBoundary>
             <CursorWrapper />
             <AnimatedRoutes />
           </ErrorBoundary>
         </Router>
-      )}
-      {phase !== 'done' && <HyperspaceLoader onReveal={reveal} onDone={done} />}
+      </IntroContext.Provider>
+      {phase !== 'done' && <HyperspaceLoader onFade={fade} onDone={done} />}
     </MotionConfig>
   )
 }

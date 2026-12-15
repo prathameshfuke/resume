@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 // Warp intro: stars stretch into streaks, curl inward, and a dark tunnel closes on the centre until only a warm
 // photon ring is left, the same size and place as the landing page's black hole. The landing page is mounted
-// under this overlay at REVEAL_AT and the overlay fades out, so the two black holes simply swap.
-const REVEAL_AT = 2.8
+// under this overlay from the start; the warp waits on its first frame until the 3D scene has compiled (frames
+// are smooth again), so the expensive work never lands mid-flight. Then the overlay fades and the holes swap.
 const FADE_AT = 3.1
 const END_AT = 4.1
 
@@ -67,21 +67,26 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`
 
-export default function HyperspaceLoader({ onReveal, onDone }) {
+export default function HyperspaceLoader({ onFade, onDone }) {
   const canvas = useRef(null)
   const [fading, setFading] = useState(false)
   const [textGone, setTextGone] = useState(false)
-  const cb = useRef({ onReveal, onDone })
-  useEffect(() => { cb.current = { onReveal, onDone } })
+  const cb = useRef({ onFade, onDone })
+  useEffect(() => { cb.current = { onFade, onDone } })
 
   useEffect(() => {
     const el = canvas.current
     const gl = el.getContext('webgl', { antialias: false, alpha: false })
     let raf = 0
-    let revealed = false
-    let skipAt = null
-    const t0 = performance.now()
-    const finish = () => { cancelAnimationFrame(raf); cb.current.onReveal(); cb.current.onDone() }
+    let faded = false
+    let textOff = false
+    let skip = false
+    let t = 0
+    let last = performance.now()
+    const born = last
+    let smooth = 0 // consecutive smooth frames while warming up
+    let warm = false
+    const finish = () => { cancelAnimationFrame(raf); cb.current.onFade(); cb.current.onDone() }
     if (!gl) { finish(); return }
 
     const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x }
@@ -108,28 +113,37 @@ export default function HyperspaceLoader({ onReveal, onDone }) {
     resize()
     window.addEventListener('resize', resize)
 
-    const frame = () => {
-      // Any click or key skips ahead to the reveal.
-      const t = Math.max((performance.now() - t0) / 1000, skipAt ?? 0)
+    const frame = (now) => {
+      const dt = (now - last) / 1000
+      last = now
+      // Hold the first frame until the landing's 3D scene has stopped stalling the main thread (max 2.5s).
+      if (!warm) {
+        smooth = dt < 0.034 ? smooth + 1 : 0
+        warm = smooth >= 6 || now - born > 2500
+      } else {
+        // ponytail: capped step, so a dropped frame slows the warp for a moment instead of skipping it.
+        t += Math.min(dt, 1 / 30)
+      }
+      if (skip) t = Math.max(t, FADE_AT - 0.3)
       gl.uniform2f(uRes, el.width, el.height)
       gl.uniform1f(uT, Math.min(t, 3.6))
       gl.drawArrays(gl.TRIANGLES, 0, 3)
-      if (t > 1.8) setTextGone(true)
-      if (t >= REVEAL_AT && !revealed) { revealed = true; cb.current.onReveal() }
-      if (t >= FADE_AT) setFading(true)
+      if (t > 1.8 && !textOff) { textOff = true; setTextGone(true) }
+      if (t >= FADE_AT && !faded) { faded = true; setFading(true); cb.current.onFade() }
       if (t >= END_AT) return cb.current.onDone()
       raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
 
-    const skip = () => { skipAt = Math.max(skipAt ?? 0, (performance.now() - t0) / 1000, REVEAL_AT - 0.5) + 0.0 }
-    window.addEventListener('keydown', skip)
-    window.addEventListener('pointerdown', skip)
+    // Any click or key skips ahead to the fade.
+    const onSkip = () => { skip = true }
+    window.addEventListener('keydown', onSkip)
+    window.addEventListener('pointerdown', onSkip)
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
-      window.removeEventListener('keydown', skip)
-      window.removeEventListener('pointerdown', skip)
+      window.removeEventListener('keydown', onSkip)
+      window.removeEventListener('pointerdown', onSkip)
     }
   }, [])
 

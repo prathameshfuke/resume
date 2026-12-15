@@ -1,0 +1,318 @@
+# Prathamesh Surendra Fuke
+
+> Full Stack Developer Intern at VenXR | AI/ML Engineer. Building production AI systems, from agentic workflows and RAG pipelines to fine-tuned LLMs and applied ML research.
+
+Final-year B.E. student in Electronics and Telecommunication Engineering (Honours in Data Science) at MMCOE Pune. Full Stack Developer Intern at VenXR. Previously shipped a hybrid RAG pipeline that cut government document review by 95%, filed a patent on IoT healthcare hardware, and built graph-based fraud detection systems.
+
+- Location: Pune, India
+- Email: prathameshfuke@icloud.com
+- GitHub: https://github.com/prathameshfuke
+- LinkedIn: https://linkedin.com/in/prathamesh-fuke-094642282
+- CV (PDF): https://prathameshfukeresume.netlify.app/cv.pdf
+- Structured data (JSON): https://prathameshfukeresume.netlify.app/profile.json
+- Availability: Open to new opportunities and collaborations.
+
+## Recruiter brief
+
+Target roles: AI/ML engineer, LLM and agentic systems engineer, full stack engineer. Graduating 2027; open to internships and full-time roles.
+
+Strongest evidence, each verifiable from the links below:
+- Production RAG: cut government tender review from 4+ hours to under 3 minutes per document (95%+) on CPU-only infrastructure, 85 to 90% extraction accuracy across 50+ PDF types (AIGenity).
+- Open source: merged contributions to 10 maintained scientific Python libraries (DIPY, ChunkHound, Mesa, mpmath, PySPEDAS, Stingray, pvlib, PlasmaPy, Cantera, Particle). Every PR is linked under "Open source".
+- Shipping now: full stack intern at VenXR on AdsGPT, with an analytics service backed by about 195 automated tests.
+- Hardware and research: Government of India patent application 202621035936; L-EXEC loss with Sharpe 1.87 vs a 1.24 baseline.
+- Academics: CGPA 9.56/10, academic rank 1 for two consecutive years. Amazon ML Summer School 2026 (selected from 1,34,000+ applicants).
+
+Fastest way to verify: the GitHub profile and PR links, the CV PDF, and the live project demos listed under "Projects".
+
+## Experience
+
+### Full Stack Developer Intern, VenXR (Sep 2026 - Present, Pune)
+Building AdsGPT, an AI-first workspace to create, govern and analyze ad campaigns across Meta Ads, Google Ads, Amazon Ads and DV360.
+- Built a usage analytics platform: a read-only Python and PostgreSQL service with daily caching that computes 20+ metrics (active users, retention cohorts, feature adoption, churn-risk and customer-value scores), with a responsive React and TypeScript admin dashboard. Shipped with a CI workflow and about 195 automated tests, each metric verified against independent queries.
+- Building governance features for the AI ad-management assistant: campaign group rules, threshold and period-comparison alerts, overspend protection and confirmed campaign actions, on a common adapter for Meta and Google Ads.
+- Building automated quality control: upload a rulebook (PDF, DOCX, XLSX, CSV), parse it into rules and evaluate campaigns as Pass, Fail or N/A with explanations, through cancellable background jobs with progress tracking and Excel reports.
+Stack: Python, Django, React, TypeScript, PostgreSQL, Claude Code, CI/CD
+
+### Generative AI Engineer Intern, AIGenity (formerly Datasmith AI) (Feb 2026 - Aug 2026, Hybrid, Pune)
+Architected production RAG systems for government tender document processing. The company was called Datasmith AI during the internship and has since rebranded to AIGenity.
+- Reduced government tender document review time by over 95% (4+ hours to under 3 minutes per document) by architecting a production hybrid RAG pipeline combining BM25 and FAISS via LangChain with GGUF-quantized LLaMA and Mistral at zero GPU infrastructure cost.
+- Achieved 85 to 90% structured extraction accuracy across 50+ complex PDF types by designing a dedicated table extraction stage evaluated end to end with RAGAS (semantic similarity, answer relevance, factual correctness).
+- Engineered multi-turn stateful LangGraph agentic workflows with tool-calling, persistent memory and structured JSON output, served through a FastAPI backend with PostgreSQL storage and Redis caching.
+Stack: LangChain, LangGraph, FAISS, BM25, LLaMA, Mistral, GGUF, FastAPI, RAGAS, PostgreSQL, Redis
+
+### Developer Advocate, Research and Evaluation, Kombai (Jan 2026 - Feb 2026, Remote)
+Evaluated an AI-to-frontend code generation agent for reliability and accuracy.
+- Identified and documented 3 major failure categories (hallucinations, layout drift, CSS misattribution) across 100+ test cases by building adversarial prompt suites against an AI-to-frontend code generation agent.
+- Produced structured root-cause taxonomy reports that informed pipeline improvements.
+Stack: Prompt Engineering, LLM Evaluation, Frontend Systems
+
+### AI/ML Intern, Infosys Springboard (Oct 2025 - Dec 2025, Remote)
+Led a team of 5 on applied ML research. Built ScoreSight, an EPL match and season outcome predictor.
+- Led a team of 5 on applied ML research and built ScoreSight, an EPL match and season outcome predictor, with 54 leakage-safe features, strict temporal train-test splits and a LightGBM and XGBoost ensemble. Result: 97.2% accuracy for league winner classification and R-squared of 0.977 for score regression.
+- Reduced preprocessing code by 70% across 10 MLflow-tracked experiments by designing reusable Scikit-learn pipelines with ColumnTransformer.
+- Applied SHAP for post-hoc interpretability in publication-ready visuals for senior researchers.
+- Completed 15 AI/ML certifications (90% on the AI Primer test).
+Stack: Python, Scikit-learn, LightGBM, XGBoost, SHAP, Optuna, MLflow, Pandas
+
+### Agentic AI Intern, Multiverz (Nov 2025 - Dec 2025, Remote)
+Designed a multi-agent enterprise advisory platform for a Sri Lankan listed company.
+- Delivered board-ready strategic insights in under 30 minutes by designing AgentBoard, a 4-agent enterprise advisory platform (Growth, Strategy and Ops, ESG, M&A) for a Sri Lankan listed company, orchestrated with LangGraph and CrewAI over a hybrid RAG layer combining a vector database and a knowledge graph.
+Stack: LangGraph, CrewAI, Vector DB, Knowledge Graph, Python
+
+### Forward Deployed Engineer, Nelviq (Aug 2025 - Sep 2026, Pune)
+Built AgeWell (eldercare IoT health monitoring) and SAHA (agentic meeting intelligence). Patent filed with the Government of India.
+- AgeWell: eldercare IoT health monitoring platform. React + Vite frontend, Flask backend, Supabase (PostgreSQL), Groq and Gemini APIs for the LLM health assistant.
+- Real-time monitoring of SpO2, heart rate, temperature and blood pressure via ESP32 sensors over MQTT. Kalman filter sensor fusion cut sensor noise by 40%, with false caregiver alerts under 2% in production.
+- Prescription OCR at 95% accuracy, multi-channel emergency alerting (WhatsApp and push), caregiver-elder linking through 6-character codes, and medication dispensing hardware integration.
+- Government of India patent filed: App. No. 202621035936.
+- Top 300 of 3,000+ applicants at VibeCon 2026. Produced the MMRPS seed funding proposal and NDA.
+- SAHA: agentic meeting intelligence platform with multi-GPU inference, multilingual ASR, speaker diarisation, and semantic search.
+Stack: React, Vite, Flask, Supabase, ESP32, MQTT, Groq, Gemini, PyTorch
+
+### Research Intern, IUCAA (May 2019, Pune)
+School Students Summer Programme at the Inter-University Centre for Astronomy and Astrophysics.
+- Studied Mars retrograde motion and its gravitational effects, developed IoT-based instrumentation, and worked with senior researchers on computational data analysis.
+Stack: Physics, IoT, Computational Analysis
+
+## Open source
+
+Merged contributions to 10 maintained upstream libraries, plus more in review.
+
+### DIPY: Diffusion MRI in Python (https://github.com/dipy/dipy)
+Documentation and tutorials for the diffusion MRI library. Both PRs merged and released in DIPY 1.12.0.
+- [merged] Add documentation for the PAM5 file format: https://github.com/dipy/dipy/pull/3793
+- [merged] Tutorial for saving and loading QuickBundles clustering results: https://github.com/dipy/dipy/pull/3800
+
+### ChunkHound: Local-first codebase search for AI agents (https://github.com/chunkhound/chunkhound)
+A storage fix in the DuckDB backend, a clearer error for a packaging trap, and clearer UI. All three PRs merged.
+- [merged] Count overflow blocks when measuring DuckDB fragmentation: https://github.com/chunkhound/chunkhound/pull/590
+- [merged] Hover tooltips for the site navigation icons: https://github.com/chunkhound/chunkhound/pull/591
+- [merged] Explain a source-tree stub that shadows the installed wheel: https://github.com/chunkhound/chunkhound/pull/600
+
+### Mesa: Agent-based modeling in Python (https://github.com/mesa/mesa)
+Fixes in the core library and the examples repo: a Schelling model crash, pickling and deepcopy of models with meta-agents, and warehouse robot behaviour. All merged.
+- [merged] Keep unhappy Schelling agents in place when the grid is full: https://github.com/mesa/mesa/pull/4286
+- [merged] Make models with meta-agents picklable: https://github.com/mesa/mesa/pull/4302
+- [merged] Make ContinuousState and Threshold handlers follow a deepcopy: https://github.com/mesa/mesa/pull/4307
+- [merged] Keep warehouse robots on the floor while driving: https://github.com/mesa/mesa-examples/pull/511
+- [merged] Drive warehouse robots to the loading dock before finishing a task: https://github.com/mesa/mesa-examples/pull/512
+
+### mpmath: Arbitrary-precision arithmetic in Python (https://github.com/mpmath/mpmath)
+Correctness fixes in numeric edge cases: zeta zeros, poles of psi, reflected floor division and invalid complex strings. All four merged.
+- [merged] Fix AttributeError converting invalid complex strings: https://github.com/mpmath/mpmath/pull/1263
+- [merged] Add mpf.__rfloordiv__ and __rdivmod__: https://github.com/mpmath/mpmath/pull/1265
+- [merged] Raise ValueError from psi() at poles for order m >= 1: https://github.com/mpmath/mpmath/pull/1271
+- [merged] Fix nzeros() near zeta zeros at higher precision: https://github.com/mpmath/mpmath/pull/1272
+
+### PySPEDAS: Space physics data analysis (https://github.com/spedas/pyspedas)
+Fixes to data cleaning: deflag with several flags and integer data, and NaN handling in smoothing. All three merged.
+- [merged] Fix deflag with multiple flags and method=linear/repeat: https://github.com/spedas/pyspedas/pull/1599
+- [merged] Fix deflag on integer data with method=linear or replace: https://github.com/spedas/pyspedas/pull/1601
+- [merged] Fix NaN handling in smooth/tsmooth for numpy arrays: https://github.com/spedas/pyspedas/pull/1603
+
+### Stingray: Time-series analysis for X-ray astronomy (https://github.com/StingraySoftware/stingray)
+Indexing and slicing fixes in Stingray, plus two I/O fixes in its HENDRICS command-line tools. All five merged.
+- [merged] Clip out-of-range slice bounds in Lightcurve.__getitem__: https://github.com/StingraySoftware/stingray/pull/1055
+- [merged] Handle negative and out-of-range integer indices in StingrayObject.__getitem__: https://github.com/StingraySoftware/stingray/pull/1057
+- [merged] Fix fold_events failing with a single event: https://github.com/StingraySoftware/stingray/pull/1060
+- [merged] Read one-element arrays back from NetCDF files as arrays: https://github.com/StingraySoftware/HENDRICS/pull/212
+- [merged] Respect the start value and the length of np.arange in memmapped_arange: https://github.com/StingraySoftware/HENDRICS/pull/214
+
+### pvlib: Solar energy modelling in Python (https://github.com/pvlib/pvlib-python)
+NaN and integer handling fixes in the clear-sky and shading models. Both merged.
+- [merged] Return NaN from masking_angle_passias for NaN surface_tilt: https://github.com/pvlib/pvlib-python/pull/2977
+- [merged] Fix clearsky.haurwitz for integer and NaN zenith: https://github.com/pvlib/pvlib-python/pull/2978
+
+### PlasmaPy: Plasma physics in Python (https://github.com/PlasmaPy/PlasmaPy)
+A numerically stable kappa distribution normalisation and a copy fix for ParticleList. Both merged.
+- [merged] Fix copy.copy for ParticleList: https://github.com/PlasmaPy/PlasmaPy/pull/3415
+- [merged] Use gammaln for the kappa distribution normalization: https://github.com/PlasmaPy/PlasmaPy/pull/3417
+
+### Cantera: Chemical kinetics and thermodynamics (https://github.com/Cantera/cantera)
+Made the ck2yaml mechanism converter handle an empty THERMO section. Merged.
+- [merged] [ck2yaml] Handle an empty THERMO section: https://github.com/Cantera/cantera/pull/2220
+
+### Particle: Particle physics data in Python (https://github.com/scikit-hep/particle)
+Corrected the antiparticle flag for two resonances. Merged.
+- [merged] Fix antiparticle flag of a(4)(1970)+ and pi(2)(1880)+: https://github.com/scikit-hep/particle/pull/837
+
+### Accord Project: Smart legal contract templates (https://github.com/accordproject/template-playground)
+Clearer, more accurate error states in the Template Playground editor.
+- [open] Stop reporting request and response types as missing when the model has errors: https://github.com/accordproject/template-playground/pull/1183
+- [open] Hide the trigger link for a message that was not sent: https://github.com/accordproject/template-playground/pull/1185
+
+### FURY-GL: Scientific 3D visualization (https://github.com/fury-gl/fury)
+OpenGL rendering components, a fix for a Windows documentation build crash, and RST warning cleanup.
+
+
+### In review
+- PlasmaPy/PlasmaPy: Fix Linear.curve_fit intercept uncertainty and list input: https://github.com/PlasmaPy/PlasmaPy/pull/3419
+- spacepy/spacepy: datamodel, pycdf: write scalar variables as NRV: https://github.com/spacepy/spacepy/pull/862
+- spacepy/spacepy: pycdf.istp: validrange reports NaN values: https://github.com/spacepy/spacepy/pull/863
+- opencobra/cobrapy: Keep the objective direction in JSON and YAML models: https://github.com/opencobra/cobrapy/pull/1514
+- wradlib/wradlib: cum_beam_block_frac no longer raises for all-NaN beams: https://github.com/wradlib/wradlib/pull/818
+- lmmentel/mendeleev: Return a float from interpolate_property: https://github.com/lmmentel/mendeleev/pull/291
+- scikit-bio/scikit-bio: Keep the root in TreeNode.shear when no tip is retained: https://github.com/scikit-bio/scikit-bio/pull/2716
+- chunkhound/chunkhound: Replace chunks whose line range moved on incremental reindex: https://github.com/chunkhound/chunkhound/pull/629
+- mesa/mesa-geo: Keep RasterLayer total_bounds and transform in agreement after to_crs: https://github.com/mesa/mesa-geo/pull/347
+- herdrdev/herdr-app: Keep folded agents off the divider above them: https://github.com/herdrdev/herdr-app/pull/1842
+
+## Projects
+
+### Smriti: Offline-First Companion for Dementia Care (2026)
+Offline-first progressive web app for elderly dementia patients and their caregivers in North Eastern India (Smart India Hackathon problem SIH26003).
+- "Ask Smriti" companion grounded in each patient's Memory Bank, running on Groq with an OpenRouter fallback.
+- 15 cognitive games, 7 languages with Bhashini speech, Web Push reminders and encrypted backup.
+- Works offline first, so it stays usable on unreliable rural connections.
+- Built with AI-driven development: I directed product and architecture.
+Tech: Next.js, React, TypeScript, Supabase, Groq, Bhashini, PWA
+Source: https://github.com/prathameshfuke/smriti
+Live: https://smritimemory.vercel.app
+
+### nuace-db: Version Control for the Reasoning Behind AI-Written Code (2026)
+git blame tells you who changed a line; git why tells you why. Records every edit an AI coding agent makes between commits, with the prompt and the agent's reasoning, inside the git repo. An open-source, local-first take on the idea behind Zed's DeltaDB, written in Rust.
+- Every edit is a delta with a permanent id, stored in a Loro CRDT document, so a line keeps its history as code moves and teammates' histories merge without conflicts.
+- git why <file>:<line> returns the prompt, the reasoning and the session behind any line.
+- Visual timeline: lines coloured by the agent session that wrote them, file replay edit by edit, live refresh while an agent works.
+- MCP server so agents check why code exists before changing it; sync through the normal git remote, no server.
+- 2 MB binary for macOS, Linux and Windows; desktop app of about 2.5 MB built with Tauri; one-line install.
+Tech: Rust, Loro CRDT, MCP, Tauri, Git, GitHub Actions
+Source: https://github.com/prathameshfuke/nuace-db
+Live: https://prathameshfuke.github.io/nuace-db/
+
+### ARGUS: Abuse-Ring Graph-based User Sentinel (2026)
+Graph-based collusion detection and analyst triage platform for merchant fraud prevention. Fraud rings are invisible to rule-based engines because each account looks legitimate on its own.
+- IDF-weighted multigraph where accounts are vertices and shared identifiers are edges (device 1.0, payment token 0.9, IP 0.7, billing or shipping address 0.5).
+- Louvain community detection (gamma 1.00) with a residual re-detection pass for tight sub-rings.
+- 6-factor composite collusion score: graph density 30%, refund rate 25%, promo usage 20%, transaction velocity 10%, young account fraction 10%, edge type diversity 5%.
+- Threshold calibration: 0.50 gives 93.9% precision and 62.0% recall (31 rings, $1,325 review cost).
+- Dataset: 50,000 synthetic accounts, 587 fraud ring accounts, 50 injected rings, 2,508,209 transactions, 39,269 edges.
+- Analyst workstation: score cutoff slider, ranked triage queue, evidence dossier with 6-bar score decomposition, interactive network graph. 28 automated tests passing.
+Tech: Python, FastAPI, React 19, Cytoscape.js, NetworkX, Louvain, Docker
+Source: https://github.com/prathameshfuke/argus
+Live: https://argus-ten-topaz.vercel.app
+
+### AgeWell: AI-Powered Elderly Health Monitoring Platform (2025)
+Real-time elderly health monitoring platform using ESP32 sensors for SpO2, heart rate, temperature and blood pressure. Government of India patent filed.
+- React + Vite frontend, Flask backend, Supabase (PostgreSQL), with an LLM health assistant on Groq and Gemini.
+- Kalman filter sensor fusion cut sensor noise by 40%, with false caregiver alerts under 2% in production.
+- Prescription OCR at 95% accuracy, multi-channel emergency alerting, caregiver-elder linking through 6-character codes.
+- Patent App. No. 202621035936 (IoT-Enabled Automated Medicine Dispensing System).
+Tech: React, Vite, Flask, Supabase, ESP32, MQTT, Groq, Gemini
+Source: https://github.com/prathameshfuke/agewell
+Live: https://agewell-pi.vercel.app
+
+### ScoreSight: EPL Match and Season Outcome Prediction (2025)
+End-to-end ML system predicting EPL match outcomes and season results. Built during the Infosys Springboard internship.
+- 54 leakage-safe features with strict temporal train-test splits.
+- LightGBM and XGBoost ensemble: 97.2% classification accuracy, R-squared 0.977 for score regression.
+- 10 MLflow-tracked experiments with reusable Scikit-learn pipelines.
+Tech: Python, LightGBM, XGBoost, Scikit-learn, Streamlit, MLflow
+Source: https://github.com/prathameshfuke/scoresight
+Live: https://scoresight.streamlit.app
+
+### TenderExtractPro: Production Hybrid RAG Pipeline (2026)
+Hybrid retrieval pipeline for structured data extraction from government tender documents at zero infrastructure cost.
+- Hybrid retrieval: BM25 sparse + FAISS dense + dedicated table extraction.
+- 85 to 90% accuracy on 50+ government tender PDF types.
+- GGUF-quantized LLaMA on CPU via FastAPI, structured JSON output with per-source citations.
+- Built-in RAGAS evaluation (semantic similarity, answer relevance, factual correctness).
+Tech: Python, LangChain, BM25, FAISS, LLaMA, GGUF, FastAPI, RAGAS
+Source: https://github.com/prathameshfuke/TenderExtractPro
+
+### L-EXEC: Execution-Aware Loss for Limit Order Book Prediction (2026)
+Custom PyTorch loss that penalises limit order book price predictions by real execution costs (spread, queue depth, fill probability). Preprint in preparation.
+- Sharpe 1.87 against a 1.24 CrossEntropy baseline and about +1.8% PnL (p < 0.001).
+- Validated with Diebold-Mariano tests across 3 volatility regimes, with a full ablation over the 3 loss components.
+- Trained on the FI-2010 benchmark with a DeepLOB backbone.
+Tech: PyTorch, DeepLOB, FI-2010, NumPy, SciPy
+Source: https://github.com/prathameshfuke/quantres
+
+### ContextWeave: Persistent Agentic Memory Layer (2026)
+Local-first memory and knowledge graph for AI coding agents. Hybrid BM25 and vector search, cosine-similarity memory consolidation, 15 MCP tools, Claude Code integration.
+- SQLite (WAL mode), FTS5, sqlite-vec for hybrid search.
+- 15 tools via FastMCP server with Pre/PostToolUse hooks.
+- Obsidian vault sync and D3.js force-directed knowledge graph viewer.
+Tech: Python, SQLite, FTS5, sqlite-vec, FastMCP, sentence-transformers
+Source: https://github.com/prathameshfuke/contextweave
+
+### nash: Competing Agents for Claude Code (2026)
+Claude Code plugin with 5 agent skills (decide, review, debug, test, loop) where parallel agents compete on the same problem and the best answer wins.
+- In development runs, 5 agents produced 5 distinct approaches where a single agent produced 1.
+- The test skill raised mutation score from 38% to 100%.
+Tech: Claude Code, Agent Skills, Parallel Agents
+Source: https://github.com/prathameshfuke/nash
+
+### GyanBit: DIY 8-Bit STEM Game Console (2026)
+Complete software stack for a STEM game console aimed at students aged 12 to 17. A working game takes about 10 lines of code.
+- C HAL, PIO assembly display driver, JS interpreter in 264KB RAM, and a bit.* API.
+- Judges Choice Special Award at HackSprint v7.0 (Toycathon 2026 category, 120+ teams).
+Tech: C, PIO Assembly, Raspberry Pi RP2040, JavaScript
+
+### HealthSentinel: Medical NER and Outbreak Detection (2025)
+SIH 2025 semi-finalist, 2nd of 120 teams in the internal round.
+- bert-base-uncased fine-tuned with LoRA adapters: 95% precision on medical NER.
+- 40% fewer trainable parameters, sub-500ms inference on Firebase Cloud Functions.
+- React Native app with Firestore real-time sync.
+Tech: Python, BERT, LoRA/PEFT, HuggingFace, Firebase, React Native, TypeScript
+Source: https://github.com/prathameshfuke/healthsentinel
+Live: https://youtu.be/JUrta4EyUmA
+
+### AgentBoard: Multi-Agent Enterprise Advisory Platform (2025)
+Built at Multiverz. 4-agent enterprise advisory system for a public listed company in Sri Lanka.
+- Growth, Strategy and Ops, ESG, and M&A agents orchestrated with LangGraph and CrewAI.
+- Hybrid RAG over vector database and knowledge graph.
+- Board-ready strategic insights in under 30 minutes.
+Tech: LangGraph, CrewAI, Vector DB, Knowledge Graph
+
+### PrimeTrade: Crypto Behavioural Finance Analysis (2024)
+NLP sentiment analysis linking the Bitcoin Fear and Greed Index to 10,000+ trader records.
+- Momentum and contrarian patterns found (p < 0.05).
+Tech: Python, NLP, Pandas
+Source: https://github.com/prathameshfuke/primetrade
+
+## Skills
+
+- languages: Python, JavaScript
+- ai ml: PyTorch, TensorFlow, Scikit-learn, XGBoost, LightGBM, HuggingFace Transformers, BERT, LoRA/PEFT, SHAP, Optuna, MLflow, YOLOv5
+- agentic tools: Claude Code, Codex, Cursor, Kiro
+- agent orchestration: Multi-agent orchestration, Parallel and competing agents, Claude Code subagents, Agent Skills and plugins, Hooks, MCP servers, LangGraph, CrewAI
+- llms agents: LangChain, LangGraph, CrewAI, FAISS, BM25, LLaMA, Mistral, GGUF quantization, RAG, RAGAS, MCP (FastMCP), Prompt Engineering, NLP
+- backend db: FastAPI, Flask, REST APIs, SQL, PostgreSQL, Supabase, Firebase, Redis, SQLite, MongoDB basics
+- frontend: React, React Native, TypeScript, HTML, CSS, Tailwind CSS, Framer Motion
+- cloud devops: GCP (47 badges), Vertex AI, AWS basics, Docker, Git, GitHub, Linux, Vercel, Netlify
+- embedded: Raspberry Pi RP2040, PIO Assembly, ESP32, MQTT
+
+## Education
+
+- B.E. Electronics and Telecommunication Engineering (Honours in Data Science), Marathwada Mitra Mandal's College of Engineering (MMCOE), Pune (2023 - 2027). CGPA 9.56/10. Academic Rank 1 for two consecutive years. Top 3 across all semesters.
+- Higher Secondary Certificate (PCM), Abasaheb Garware College, Pune (2021 - 2023), 80%
+- Secondary School Certificate, Bharatiya Vidya Bhavan's Paranjpye Vidya Mandir (2021), 92%
+
+## Honors and certifications
+
+- Amazon ML Summer School 2026 Trainee (2026). Selected from 1,34,000+ applicants.
+- Academic Rank 1 at MMCOE (2023-2025). Two consecutive years.
+- Patent Filed (2026). IoT-Enabled Automated Medicine Dispensing System. App. No. 202621035936, Government of India.
+- Judges Choice Special Award, HackSprint v7.0 (2026). 120+ teams. Toycathon 2026 category.
+- ET India Hackathon Semi-finalist (2026). Solo participant.
+- VibeCon 2026 (2026). Top 300 of 3,000+ applicants.
+- SIH 2025 Semi-finalist (2025). 2nd of 120 teams, internal round.
+- Codeforces Specialist (2026). Handle: shuracodes.
+- Anthropic: Introduction to Model Context Protocol (2026). Verified credential. Verify: https://verify.skilljar.com/c/65opg2ksk5qv
+- Anthropic: Model Context Protocol: Advanced Topics (2026). Verified credential. Verify: https://academy.claude.com/verify/a830d2f6543f1dc97cf510c8eb246174
+- Anthropic: AI Fluency Framework and Foundations (2026). Verified credential. Verify: https://verify.skilljar.com/c/9gf2un6427s6
+- Anthropic: Building Effective Human-Agent Teams (2026). Verified credential (beta). Verify: https://academy.claude.com/verify/dfc0a08aa56b61fcf32258c119835203
+- Anthropic: AI Fluency for Builders (2026). Verified credential. Verify: https://academy.claude.com/verify/a78aff1c18abffbfd7fe087ed523b2d3
+- Oracle Cloud AI Foundations (1Z0-1122-25) (2025). Credential 102972266OCI25AICFA.
+- Google Cloud: 47 Skill Badges (2025). Vertex AI, Kubernetes, BigQuery ML, and more. Verify: https://www.skills.google/public_profiles/51593f1b-e3d7-4e4d-bdea-9322678914bd
+- Infosys Springboard AI/ML (2025). 15 certifications.
+
+## Interests
+
+- Quantitative Finance and Market Microstructure
+- Game Theory and Computational Social Choice
+- Generative AI and LLM Research
+- Behavioural AI and Human-AI Interaction
+- Competitive Programming
