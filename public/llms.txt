@@ -80,39 +80,44 @@ Stack: Physics, IoT, Computational Analysis
 Merged contributions to 10 maintained upstream libraries, plus more in review.
 
 ### DIPY: Diffusion MRI in Python (https://github.com/dipy/dipy)
-Documentation and tutorials for the diffusion MRI library. Both PRs merged and released in DIPY 1.12.0.
-- [merged] Add documentation for the PAM5 file format: https://github.com/dipy/dipy/pull/3793
-- [merged] Tutorial for saving and loading QuickBundles clustering results: https://github.com/dipy/dipy/pull/3800
+Documentation and tutorials for the diffusion MRI library. Released in DIPY 1.12.0.
+- [merged] DOC: Add documentation for the PAM5 file format: https://github.com/dipy/dipy/pull/3793
+- [merged] DOC: Add tutorial for saving and loading QuickBundles clustering results: https://github.com/dipy/dipy/pull/3800
 
 ### ChunkHound: Local-first codebase search for AI agents (https://github.com/chunkhound/chunkhound)
-A storage fix in the DuckDB backend, a clearer error for a packaging trap, and clearer UI. All three PRs merged.
-- [merged] Count overflow blocks when measuring DuckDB fragmentation: https://github.com/chunkhound/chunkhound/pull/590
-- [merged] Hover tooltips for the site navigation icons: https://github.com/chunkhound/chunkhound/pull/591
-- [merged] Explain a source-tree stub that shadows the installed wheel: https://github.com/chunkhound/chunkhound/pull/600
+A storage fix in the DuckDB backend, a clearer error for a packaging trap, and clearer UI.
+- [merged] fix(duckdb): count overflow blocks when measuring fragmentation: https://github.com/chunkhound/chunkhound/pull/590
+- [merged] fix(site): add hover tooltips to the nav GitHub and theme icons: https://github.com/chunkhound/chunkhound/pull/591
+- [merged] fix(native): explain a source-tree stub that shadows the installed wheel: https://github.com/chunkhound/chunkhound/pull/600
+- [open] fix(indexing): replace chunks whose line range moved on incremental reindex (#412): https://github.com/chunkhound/chunkhound/pull/629
 
 ### Mesa: Agent-based modeling in Python (https://github.com/mesa/mesa)
-Fixes in the core library and the examples repo: a Schelling model crash, pickling and deepcopy of models with meta-agents, and warehouse robot behaviour. All merged.
+Fixes in the core library and the examples repo: a Schelling model crash, pickling and deepcopy of models with meta-agents, and warehouse robot behaviour.
 - [merged] Keep unhappy Schelling agents in place when the grid is full: https://github.com/mesa/mesa/pull/4286
 - [merged] Make models with meta-agents picklable: https://github.com/mesa/mesa/pull/4302
 - [merged] Make ContinuousState and Threshold handlers follow a deepcopy: https://github.com/mesa/mesa/pull/4307
 - [merged] Keep warehouse robots on the floor while driving: https://github.com/mesa/mesa-examples/pull/511
 - [merged] Drive warehouse robots to the loading dock before finishing a task: https://github.com/mesa/mesa-examples/pull/512
+- [open] Fix two crashes in pathogen_outbreak at slider values the app allows: https://github.com/mesa/mesa-examples/pull/514
+- [open] Pass the termites model's rng to Model instead of a fixed 42: https://github.com/mesa/mesa-examples/pull/515
+- [open] Use the model's parameter names in the Hotelling app: https://github.com/mesa/mesa-examples/pull/516
+- [open] Keep RasterLayer total_bounds and transform in agreement after to_crs: https://github.com/mesa/mesa-geo/pull/347
 
 ### mpmath: Arbitrary-precision arithmetic in Python (https://github.com/mpmath/mpmath)
-Correctness fixes in numeric edge cases: zeta zeros, poles of psi, reflected floor division and invalid complex strings. All four merged.
+Correctness fixes in numeric edge cases: zeta zeros, poles of psi, reflected floor division and invalid complex strings.
 - [merged] Fix AttributeError converting invalid complex strings: https://github.com/mpmath/mpmath/pull/1263
 - [merged] Add mpf.__rfloordiv__ and __rdivmod__: https://github.com/mpmath/mpmath/pull/1265
 - [merged] Raise ValueError from psi() at poles for order m >= 1: https://github.com/mpmath/mpmath/pull/1271
 - [merged] Fix nzeros() near zeta zeros at higher precision: https://github.com/mpmath/mpmath/pull/1272
 
 ### PySPEDAS: Space physics data analysis (https://github.com/spedas/pyspedas)
-Fixes to data cleaning: deflag with several flags and integer data, and NaN handling in smoothing. All three merged.
-- [merged] Fix deflag with multiple flags and method=linear/repeat: https://github.com/spedas/pyspedas/pull/1599
-- [merged] Fix deflag on integer data with method=linear or replace: https://github.com/spedas/pyspedas/pull/1601
+Fixes to data cleaning: deflag with several flags and integer data, and NaN handling in smoothing.
+- [merged] Fix deflag with multiple flags and method='linear'/'repeat': https://github.com/spedas/pyspedas/pull/1599
+- [merged] Fix deflag on integer data with method='linear' or 'replace': https://github.com/spedas/pyspedas/pull/1601
 - [merged] Fix NaN handling in smooth/tsmooth for numpy arrays: https://github.com/spedas/pyspedas/pull/1603
 
 ### Stingray: Time-series analysis for X-ray astronomy (https://github.com/StingraySoftware/stingray)
-Indexing and slicing fixes in Stingray, plus two I/O fixes in its HENDRICS command-line tools. All five merged.
+Indexing and slicing fixes in Stingray, plus two I/O fixes in its HENDRICS command-line tools.
 - [merged] Clip out-of-range slice bounds in Lightcurve.__getitem__: https://github.com/StingraySoftware/stingray/pull/1055
 - [merged] Handle negative and out-of-range integer indices in StingrayObject.__getitem__: https://github.com/StingraySoftware/stingray/pull/1057
 - [merged] Fix fold_events failing with a single event: https://github.com/StingraySoftware/stingray/pull/1060
@@ -120,43 +125,48 @@ Indexing and slicing fixes in Stingray, plus two I/O fixes in its HENDRICS comma
 - [merged] Respect the start value and the length of np.arange in memmapped_arange: https://github.com/StingraySoftware/HENDRICS/pull/214
 
 ### pvlib: Solar energy modelling in Python (https://github.com/pvlib/pvlib-python)
-NaN and integer handling fixes in the clear-sky and shading models. Both merged.
+NaN and integer handling fixes in the clear-sky and shading models.
 - [merged] Return NaN from masking_angle_passias for NaN surface_tilt: https://github.com/pvlib/pvlib-python/pull/2977
 - [merged] Fix clearsky.haurwitz for integer and NaN zenith: https://github.com/pvlib/pvlib-python/pull/2978
 
 ### PlasmaPy: Plasma physics in Python (https://github.com/PlasmaPy/PlasmaPy)
-A numerically stable kappa distribution normalisation and a copy fix for ParticleList. Both merged.
+A numerically stable kappa distribution normalisation and a copy fix for ParticleList.
 - [merged] Fix copy.copy for ParticleList: https://github.com/PlasmaPy/PlasmaPy/pull/3415
 - [merged] Use gammaln for the kappa distribution normalization: https://github.com/PlasmaPy/PlasmaPy/pull/3417
+- [open] Fix Linear.curve_fit intercept uncertainty and list input: https://github.com/PlasmaPy/PlasmaPy/pull/3419
 
 ### Cantera: Chemical kinetics and thermodynamics (https://github.com/Cantera/cantera)
-Made the ck2yaml mechanism converter handle an empty THERMO section. Merged.
+Made the ck2yaml mechanism converter handle an empty THERMO section.
 - [merged] [ck2yaml] Handle an empty THERMO section: https://github.com/Cantera/cantera/pull/2220
 
 ### Particle: Particle physics data in Python (https://github.com/scikit-hep/particle)
-Corrected the antiparticle flag for two resonances. Merged.
-- [merged] Fix antiparticle flag of a(4)(1970)+ and pi(2)(1880)+: https://github.com/scikit-hep/particle/pull/837
+Corrected the antiparticle flag for two resonances.
+- [merged] fix: antiparticle flag of a(4)(1970)+ and pi(2)(1880)+: https://github.com/scikit-hep/particle/pull/837
 
 ### Accord Project: Smart legal contract templates (https://github.com/accordproject/template-playground)
 Clearer, more accurate error states in the Template Playground editor.
-- [open] Stop reporting request and response types as missing when the model has errors: https://github.com/accordproject/template-playground/pull/1183
-- [open] Hide the trigger link for a message that was not sent: https://github.com/accordproject/template-playground/pull/1185
+- [open] fix(design-v2): don't call the request/response types missing when model.cto has errors: https://github.com/accordproject/template-playground/pull/1183
+- [open] fix(design-v2): hide the open trigger() link for a message that was not sent: https://github.com/accordproject/template-playground/pull/1185
 
 ### FURY-GL: Scientific 3D visualization (https://github.com/fury-gl/fury)
 OpenGL rendering components, a fix for a Windows documentation build crash, and RST warning cleanup.
 
 
 ### In review
-- PlasmaPy/PlasmaPy: Fix Linear.curve_fit intercept uncertainty and list input: https://github.com/PlasmaPy/PlasmaPy/pull/3419
+- herdrdev/herdr-app: fix: keep folded agents off the divider above them: https://github.com/herdrdev/herdr-app/pull/1842
+- lmmentel/mendeleev: Return a float from interpolate_property: https://github.com/lmmentel/mendeleev/pull/291
+- lmmentel/mendeleev: Format the radius into the fetch_ionic_radii error message: https://github.com/lmmentel/mendeleev/pull/293
+- opencobra/cobrapy: fix: return None from Metabolite.formula_weight for an unparsable formula: https://github.com/opencobra/cobrapy/pull/1512
+- opencobra/cobrapy: fix: keep the objective direction in JSON and YAML models: https://github.com/opencobra/cobrapy/pull/1514
+- pyOpenSci/pyosMeta: Do not hard-wrap long strings when exporting contributor YAML: https://github.com/pyOpenSci/pyosMeta/pull/429
+- scikit-bio/scikit-bio: BUG: keep the root in TreeNode.shear when no tip is retained: https://github.com/scikit-bio/scikit-bio/pull/2716
+- sciops-org/makim: fix: do not shell-quote arguments of scheduled tasks: https://github.com/sciops-org/makim/pull/244
+- sciops-org/makim: fix: don't print 'command not found' for usage errors of existing tasks: https://github.com/sciops-org/makim/pull/246
+- sciops-org/sugar: fix: close and always remove the temp file in _execute_hooks: https://github.com/sciops-org/sugar/pull/216
+- sciops-org/sugar: fix: flush stdout before os._exit so error messages are not lost: https://github.com/sciops-org/sugar/pull/218
 - spacepy/spacepy: datamodel, pycdf: write scalar variables as NRV: https://github.com/spacepy/spacepy/pull/862
 - spacepy/spacepy: pycdf.istp: validrange reports NaN values: https://github.com/spacepy/spacepy/pull/863
-- opencobra/cobrapy: Keep the objective direction in JSON and YAML models: https://github.com/opencobra/cobrapy/pull/1514
-- wradlib/wradlib: cum_beam_block_frac no longer raises for all-NaN beams: https://github.com/wradlib/wradlib/pull/818
-- lmmentel/mendeleev: Return a float from interpolate_property: https://github.com/lmmentel/mendeleev/pull/291
-- scikit-bio/scikit-bio: Keep the root in TreeNode.shear when no tip is retained: https://github.com/scikit-bio/scikit-bio/pull/2716
-- chunkhound/chunkhound: Replace chunks whose line range moved on incremental reindex: https://github.com/chunkhound/chunkhound/pull/629
-- mesa/mesa-geo: Keep RasterLayer total_bounds and transform in agreement after to_crs: https://github.com/mesa/mesa-geo/pull/347
-- herdrdev/herdr-app: Keep folded agents off the divider above them: https://github.com/herdrdev/herdr-app/pull/1842
+- wradlib/wradlib: FIX: cum_beam_block_frac no longer raises for all-NaN beams: https://github.com/wradlib/wradlib/pull/818
 
 ## Projects
 

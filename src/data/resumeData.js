@@ -1,3 +1,5 @@
+import synced from './openSourcePRs.json' with { type: 'json' }
+
 export const resumeData = {
     name: 'Prathamesh Surendra Fuke',
     role: 'Full Stack Developer Intern at VenXR | AI/ML Engineer',
@@ -417,159 +419,106 @@ export const resumeData = {
         { kind: 'certification', title: 'Infosys Springboard AI/ML', description: '15 certifications.', year: '2025' }
     ],
 
-    // Each pull request: status 'merged' or 'open'. Keep descriptions factual; link every PR.
+    // Hand-written project cards. Their pull requests are filled in from openSourcePRs.json (synced daily from
+    // GitHub by scripts/sync-prs.mjs): every merged or open PR to the listed repos. Repos with a merged PR but no
+    // card here get an automatic card; open PRs to repos with no card go to openSourceInReview.
     openSource: [
         {
             title: 'DIPY',
+            repos: ['dipy/dipy'],
             subtitle: 'Diffusion MRI in Python',
             link: 'https://github.com/dipy/dipy',
-            description: 'Documentation and tutorials for the diffusion MRI library. Both PRs merged and released in DIPY 1.12.0.',
+            description: 'Documentation and tutorials for the diffusion MRI library. Released in DIPY 1.12.0.',
             details: 'Shipped in DIPY 1.12.0.',
-            prs: [
-                { number: 3793, title: 'Add documentation for the PAM5 file format', url: 'https://github.com/dipy/dipy/pull/3793', status: 'merged' },
-                { number: 3800, title: 'Tutorial for saving and loading QuickBundles clustering results', url: 'https://github.com/dipy/dipy/pull/3800', status: 'merged' }
-            ]
         },
         {
             title: 'ChunkHound',
+            repos: ['chunkhound/chunkhound'],
             subtitle: 'Local-first codebase search for AI agents',
             link: 'https://github.com/chunkhound/chunkhound',
-            description: 'A storage fix in the DuckDB backend, a clearer error for a packaging trap, and clearer UI. All three PRs merged.',
+            description: 'A storage fix in the DuckDB backend, a clearer error for a packaging trap, and clearer UI.',
             details: 'DuckDB, packaging, UI.',
-            prs: [
-                { number: 590, title: 'Count overflow blocks when measuring DuckDB fragmentation', url: 'https://github.com/chunkhound/chunkhound/pull/590', status: 'merged' },
-                { number: 591, title: 'Hover tooltips for the site navigation icons', url: 'https://github.com/chunkhound/chunkhound/pull/591', status: 'merged' },
-                { number: 600, title: 'Explain a source-tree stub that shadows the installed wheel', url: 'https://github.com/chunkhound/chunkhound/pull/600', status: 'merged' }
-            ]
         },
         {
             title: 'Mesa',
+            repos: ['mesa/mesa', 'mesa/mesa-examples', 'mesa/mesa-geo'],
             subtitle: 'Agent-based modeling in Python',
             link: 'https://github.com/mesa/mesa',
-            description: 'Fixes in the core library and the examples repo: a Schelling model crash, pickling and deepcopy of models with meta-agents, and warehouse robot behaviour. All merged.',
+            description: 'Fixes in the core library and the examples repo: a Schelling model crash, pickling and deepcopy of models with meta-agents, and warehouse robot behaviour.',
             details: 'Bug fixes.',
-            prs: [
-                { number: 4286, title: 'Keep unhappy Schelling agents in place when the grid is full', url: 'https://github.com/mesa/mesa/pull/4286', status: 'merged' },
-                { number: 4302, title: 'Make models with meta-agents picklable', url: 'https://github.com/mesa/mesa/pull/4302', status: 'merged' },
-                { number: 4307, title: 'Make ContinuousState and Threshold handlers follow a deepcopy', url: 'https://github.com/mesa/mesa/pull/4307', status: 'merged' },
-                { number: 511, title: 'Keep warehouse robots on the floor while driving', url: 'https://github.com/mesa/mesa-examples/pull/511', status: 'merged' },
-                { number: 512, title: 'Drive warehouse robots to the loading dock before finishing a task', url: 'https://github.com/mesa/mesa-examples/pull/512', status: 'merged' }
-            ]
         },
         {
             title: 'mpmath',
+            repos: ['mpmath/mpmath'],
             subtitle: 'Arbitrary-precision arithmetic in Python',
             link: 'https://github.com/mpmath/mpmath',
-            description: 'Correctness fixes in numeric edge cases: zeta zeros, poles of psi, reflected floor division and invalid complex strings. All four merged.',
+            description: 'Correctness fixes in numeric edge cases: zeta zeros, poles of psi, reflected floor division and invalid complex strings.',
             details: 'Numerics.',
-            prs: [
-                { number: 1263, title: 'Fix AttributeError converting invalid complex strings', url: 'https://github.com/mpmath/mpmath/pull/1263', status: 'merged' },
-                { number: 1265, title: 'Add mpf.__rfloordiv__ and __rdivmod__', url: 'https://github.com/mpmath/mpmath/pull/1265', status: 'merged' },
-                { number: 1271, title: 'Raise ValueError from psi() at poles for order m >= 1', url: 'https://github.com/mpmath/mpmath/pull/1271', status: 'merged' },
-                { number: 1272, title: 'Fix nzeros() near zeta zeros at higher precision', url: 'https://github.com/mpmath/mpmath/pull/1272', status: 'merged' }
-            ]
         },
         {
             title: 'PySPEDAS',
+            repos: ['spedas/pyspedas'],
             subtitle: 'Space physics data analysis',
             link: 'https://github.com/spedas/pyspedas',
-            description: 'Fixes to data cleaning: deflag with several flags and integer data, and NaN handling in smoothing. All three merged.',
+            description: 'Fixes to data cleaning: deflag with several flags and integer data, and NaN handling in smoothing.',
             details: 'Data cleaning.',
-            prs: [
-                { number: 1599, title: 'Fix deflag with multiple flags and method=linear/repeat', url: 'https://github.com/spedas/pyspedas/pull/1599', status: 'merged' },
-                { number: 1601, title: 'Fix deflag on integer data with method=linear or replace', url: 'https://github.com/spedas/pyspedas/pull/1601', status: 'merged' },
-                { number: 1603, title: 'Fix NaN handling in smooth/tsmooth for numpy arrays', url: 'https://github.com/spedas/pyspedas/pull/1603', status: 'merged' }
-            ]
         },
         {
             title: 'Stingray',
+            repos: ['StingraySoftware/stingray', 'StingraySoftware/HENDRICS'],
             subtitle: 'Time-series analysis for X-ray astronomy',
             link: 'https://github.com/StingraySoftware/stingray',
-            description: 'Indexing and slicing fixes in Stingray, plus two I/O fixes in its HENDRICS command-line tools. All five merged.',
+            description: 'Indexing and slicing fixes in Stingray, plus two I/O fixes in its HENDRICS command-line tools.',
             details: 'Indexing, I/O.',
-            prs: [
-                { number: 1055, title: 'Clip out-of-range slice bounds in Lightcurve.__getitem__', url: 'https://github.com/StingraySoftware/stingray/pull/1055', status: 'merged' },
-                { number: 1057, title: 'Handle negative and out-of-range integer indices in StingrayObject.__getitem__', url: 'https://github.com/StingraySoftware/stingray/pull/1057', status: 'merged' },
-                { number: 1060, title: 'Fix fold_events failing with a single event', url: 'https://github.com/StingraySoftware/stingray/pull/1060', status: 'merged' },
-                { number: 212, title: 'Read one-element arrays back from NetCDF files as arrays', url: 'https://github.com/StingraySoftware/HENDRICS/pull/212', status: 'merged' },
-                { number: 214, title: 'Respect the start value and the length of np.arange in memmapped_arange', url: 'https://github.com/StingraySoftware/HENDRICS/pull/214', status: 'merged' }
-            ]
         },
         {
             title: 'pvlib',
+            repos: ['pvlib/pvlib-python'],
             subtitle: 'Solar energy modelling in Python',
             link: 'https://github.com/pvlib/pvlib-python',
-            description: 'NaN and integer handling fixes in the clear-sky and shading models. Both merged.',
+            description: 'NaN and integer handling fixes in the clear-sky and shading models.',
             details: 'Bug fixes.',
-            prs: [
-                { number: 2977, title: 'Return NaN from masking_angle_passias for NaN surface_tilt', url: 'https://github.com/pvlib/pvlib-python/pull/2977', status: 'merged' },
-                { number: 2978, title: 'Fix clearsky.haurwitz for integer and NaN zenith', url: 'https://github.com/pvlib/pvlib-python/pull/2978', status: 'merged' }
-            ]
         },
         {
             title: 'PlasmaPy',
+            repos: ['PlasmaPy/PlasmaPy'],
             subtitle: 'Plasma physics in Python',
             link: 'https://github.com/PlasmaPy/PlasmaPy',
-            description: 'A numerically stable kappa distribution normalisation and a copy fix for ParticleList. Both merged.',
+            description: 'A numerically stable kappa distribution normalisation and a copy fix for ParticleList.',
             details: 'Numerics.',
-            prs: [
-                { number: 3415, title: 'Fix copy.copy for ParticleList', url: 'https://github.com/PlasmaPy/PlasmaPy/pull/3415', status: 'merged' },
-                { number: 3417, title: 'Use gammaln for the kappa distribution normalization', url: 'https://github.com/PlasmaPy/PlasmaPy/pull/3417', status: 'merged' }
-            ]
         },
         {
             title: 'Cantera',
+            repos: ['Cantera/cantera'],
             subtitle: 'Chemical kinetics and thermodynamics',
             link: 'https://github.com/Cantera/cantera',
-            description: 'Made the ck2yaml mechanism converter handle an empty THERMO section. Merged.',
+            description: 'Made the ck2yaml mechanism converter handle an empty THERMO section.',
             details: 'Parser fix.',
-            prs: [
-                { number: 2220, title: '[ck2yaml] Handle an empty THERMO section', url: 'https://github.com/Cantera/cantera/pull/2220', status: 'merged' }
-            ]
         },
         {
             title: 'Particle',
+            repos: ['scikit-hep/particle'],
             subtitle: 'Particle physics data in Python',
             link: 'https://github.com/scikit-hep/particle',
-            description: 'Corrected the antiparticle flag for two resonances. Merged.',
+            description: 'Corrected the antiparticle flag for two resonances.',
             details: 'Data fix.',
-            prs: [
-                { number: 837, title: 'Fix antiparticle flag of a(4)(1970)+ and pi(2)(1880)+', url: 'https://github.com/scikit-hep/particle/pull/837', status: 'merged' }
-            ]
         },
         {
             title: 'Accord Project',
+            repos: ['accordproject/template-playground'],
             subtitle: 'Smart legal contract templates',
             link: 'https://github.com/accordproject/template-playground',
             description: 'Clearer, more accurate error states in the Template Playground editor.',
             details: 'Developer experience.',
-            prs: [
-                { number: 1183, title: 'Stop reporting request and response types as missing when the model has errors', url: 'https://github.com/accordproject/template-playground/pull/1183', status: 'open' },
-                { number: 1185, title: 'Hide the trigger link for a message that was not sent', url: 'https://github.com/accordproject/template-playground/pull/1185', status: 'open' }
-            ]
         },
         {
             title: 'FURY-GL',
+            repos: ['fury-gl/fury'],
             subtitle: 'Scientific 3D visualization',
             link: 'https://github.com/fury-gl/fury',
             description: 'OpenGL rendering components, a fix for a Windows documentation build crash, and RST warning cleanup.',
-            details: 'OpenGL, docs.',
-            prs: []
+            details: 'OpenGL, docs.'
         }
-    ],
-
-    // Open upstream PRs awaiting review (from GitHub, Dec 2026).
-    openSourceInReview: [
-        { repo: 'PlasmaPy/PlasmaPy', title: 'Fix Linear.curve_fit intercept uncertainty and list input', url: 'https://github.com/PlasmaPy/PlasmaPy/pull/3419' },
-        { repo: 'spacepy/spacepy', title: 'datamodel, pycdf: write scalar variables as NRV', url: 'https://github.com/spacepy/spacepy/pull/862' },
-        { repo: 'spacepy/spacepy', title: 'pycdf.istp: validrange reports NaN values', url: 'https://github.com/spacepy/spacepy/pull/863' },
-        { repo: 'opencobra/cobrapy', title: 'Keep the objective direction in JSON and YAML models', url: 'https://github.com/opencobra/cobrapy/pull/1514' },
-        { repo: 'wradlib/wradlib', title: 'cum_beam_block_frac no longer raises for all-NaN beams', url: 'https://github.com/wradlib/wradlib/pull/818' },
-        { repo: 'lmmentel/mendeleev', title: 'Return a float from interpolate_property', url: 'https://github.com/lmmentel/mendeleev/pull/291' },
-        { repo: 'scikit-bio/scikit-bio', title: 'Keep the root in TreeNode.shear when no tip is retained', url: 'https://github.com/scikit-bio/scikit-bio/pull/2716' },
-        { repo: 'chunkhound/chunkhound', title: 'Replace chunks whose line range moved on incremental reindex', url: 'https://github.com/chunkhound/chunkhound/pull/629' },
-        { repo: 'mesa/mesa-geo', title: 'Keep RasterLayer total_bounds and transform in agreement after to_crs', url: 'https://github.com/mesa/mesa-geo/pull/347' },
-        { repo: 'herdrdev/herdr-app', title: 'Keep folded agents off the divider above them', url: 'https://github.com/herdrdev/herdr-app/pull/1842' }
     ],
 
     interests: [
@@ -591,6 +540,22 @@ export const resumeData = {
         },
         availability: 'Open to new opportunities and collaborations.'
     }
+}
+
+{
+    const byRepo = {}
+    for (const p of synced.prs) (byRepo[p.repo.toLowerCase()] ??= []).push(p)
+    const claimed = new Set()
+    const prsOf = (repos) => repos.flatMap((r) => { claimed.add(r.toLowerCase()); return byRepo[r.toLowerCase()] ?? [] })
+        .sort((a, b) => (a.status === b.status ? 0 : a.status === 'merged' ? -1 : 1))
+    const cards = resumeData.openSource.map((o) => ({ ...o, prs: prsOf(o.repos) }))
+    const rest = Object.entries(byRepo).filter(([r]) => !claimed.has(r)).map(([, prs]) => prs)
+    const auto = rest.filter((prs) => prs.some((p) => p.status === 'merged')).map((prs) => {
+        const repo = prs[0].repo
+        return { title: repo.split('/')[1], subtitle: synced.repos[repo] || repo, link: `https://github.com/${repo}`, repos: [repo], description: '', prs }
+    })
+    resumeData.openSource = [...cards, ...auto]
+    resumeData.openSourceInReview = rest.filter((prs) => prs.every((p) => p.status === 'open')).flat()
 }
 
 resumeData.sections = [

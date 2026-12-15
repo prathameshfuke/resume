@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - src/data/resumeData.js
+      - src/data/openSourcePRs.json
       - scripts/resume.mjs
       - .github/workflows/resume.yml
   workflow_dispatch:

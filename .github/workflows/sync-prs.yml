@@ -1,0 +1,39 @@
+# Daily: pull merged and open upstream PRs from GitHub into src/data/openSourcePRs.json and commit if anything
+# changed. Netlify deploys the push; the CV workflow is started by hand because bot pushes don't trigger workflows.
+name: sync-prs
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-prs
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch PRs
+        run: node scripts/sync-prs.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if changed, then rebuild the CV
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add src/data/openSourcePRs.json
+          if git diff --cached --quiet; then echo "PRs unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync open source PRs from GitHub"
+          git push
+          gh workflow run resume.yml --ref main
