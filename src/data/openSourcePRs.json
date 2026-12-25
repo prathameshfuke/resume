@@ -100,14 +100,14 @@
       "number": 291,
       "title": "Return a float from interpolate_property",
       "url": "https://github.com/lmmentel/mendeleev/pull/291",
-      "status": "open"
+      "status": "merged"
     },
     {
       "repo": "lmmentel/mendeleev",
       "number": 293,
       "title": "Format the radius into the fetch_ionic_radii error message",
       "url": "https://github.com/lmmentel/mendeleev/pull/293",
-      "status": "open"
+      "status": "merged"
     },
     {
       "repo": "mesa/mesa",
