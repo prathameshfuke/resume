@@ -210,6 +210,7 @@ A small black notch that slides out from any edge of the Mac's screen. It shows 
 - No account, server or tracking. Updates itself, and only to copies signed with the same key.
 Tech: Swift, SwiftUI, macOS, GitHub Actions
 Source: https://github.com/prathameshfuke/sideslab
+Video: https://prathameshfukeresume.netlify.app/videos/sideslab.mp4
 
 ### Lowgear: Start Small, Shift Up (2026)
 A harness for coding agents with long task lists. Every task starts on the smallest model that fits and shifts up only when it has to, and a separate grader checks each result before the next task starts.

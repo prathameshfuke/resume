@@ -191,6 +191,7 @@ export const resumeData = {
             metrics: {},
             github: 'https://github.com/prathameshfuke/sideslab',
             demo: null,
+            video: '/videos/sideslab.mp4',
             year: '2026'
         },
         {
