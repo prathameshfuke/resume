@@ -1,6 +1,8 @@
 /* Hallmark · the project's own theme, kept: flat near-black, hairlines, solid offset edges, Instrument Serif, Geist, Geist Mono
  * genre: atmospheric · built: the project · redesign: full, theme kept by request · v2.0.0 */
-/* Hallmark · waive 64, 38iii · the mono labels and the muted company name are the kept theme · 26b: no control can be disabled */
+/* Hallmark · waive 64 · mono chips, badges and captions · the kept theme's own label voice */
+/* Hallmark · waive 38iii · the company name is muted beside the role · role and employer read as two facts */
+/* Hallmark · waive 26b · no disabled style · no control on the page can be disabled */
 /* Sections are full-width rows, never card grids: rows of unequal length cannot leave holes. */
 :root {
   --pf-bg: #0d0d0d;
