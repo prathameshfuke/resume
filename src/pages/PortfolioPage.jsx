@@ -51,12 +51,9 @@ function Section({ i, aside, children }) {
   return (
     <motion.section id={id} className="pf-sec" style={{ '--p': color }} {...fade}>
       <header className="pf-sh">
-        <div className="pf-kicker"><span className="pf-planet" aria-hidden /> orbit {String(i + 1).padStart(2, '0')}</div>
-        <div className="pf-sh-row">
-          <h2>{title}</h2>
-          {aside && <div className="aside">{aside}</div>}
-        </div>
+        <h2><span className="pf-planet" aria-hidden />{title}</h2>
         <p className="pf-desc">{desc}</p>
+        {aside && <div className="aside">{aside}</div>}
       </header>
       {children}
     </motion.section>
@@ -118,7 +115,7 @@ function Ext({ href, label, children }) {
 function ExperienceStop({ e }) {
   const [open, setOpen] = useState(!!e.active)
   return (
-    <motion.article className={`pf-stop${e.active ? ' now' : ''}`} {...fade}>
+    <article className={`pf-stop${e.active ? ' now' : ''}`}>
       <motion.span
         className="pf-node"
         aria-hidden
@@ -127,19 +124,19 @@ function ExperienceStop({ e }) {
         viewport={{ once: true, margin: '0px 0px -30% 0px' }}
         transition={{ type: 'spring', stiffness: 320, damping: 16 }}
       />
-      <div className="pf-top">
-        <h3>{e.role} <span className="co">· {e.company}</span></h3>
-        <span className="pf-when">{e.duration}</span>
+      <div className="pf-side"><span>{e.duration}</span><span>{e.location}</span></div>
+      <div className="pf-main">
+        <h3>{e.role}, <span className="co">{e.company}</span></h3>
+        <p className="pf-sub">{e.description}</p>
+        {e.achievements.length > 0 && (
+          <>
+            <Toggle open={open} onClick={() => setOpen(!open)}>{open ? 'collapse log' : 'mission log'}</Toggle>
+            {open && <ul className="pf-list">{e.achievements.map((a) => <li key={a}>{a}</li>)}</ul>}
+          </>
+        )}
+        <Chips items={e.skills} />
       </div>
-      <p className="pf-sub">{e.description}</p>
-      {e.achievements.length > 0 && (
-        <>
-          <Toggle open={open} onClick={() => setOpen(!open)}>{open ? 'collapse log' : 'mission log'}</Toggle>
-          {open && <ul className="pf-list">{e.achievements.map((a) => <li key={a}>{a}</li>)}</ul>}
-        </>
-      )}
-      <div className="pf-foot"><Chips items={e.skills} /><span className="pf-when">{e.location}</span></div>
-    </motion.article>
+    </article>
   )
 }
 
@@ -161,32 +158,32 @@ function OpenSourceRow({ o }) {
   const [open, setOpen] = useState(false)
   const m = o.prs.filter((p) => p.status === 'merged').length
   return (
-    <article className="pf-card">
-      <div className="pf-card-top">
-        <h3>{o.title}</h3>
-        <Ext href={o.link} label={`${o.title} on GitHub`}><ArrowUpRight size={15} /></Ext>
-      </div>
-      <p className="pf-card-sub">{o.subtitle}</p>
-      {o.prs.length > 0 && <span className="pf-badge"><GitMerge size={11} /> {m}/{o.prs.length} merged</span>}
+    <article className="pf-lib">
       <div>
+        <h3>{o.title}</h3>
+        <p className="pf-tagline">{o.subtitle}</p>
+      </div>
+      <div className="pf-main">
         <p className="pf-sub">{o.description}</p>
         {o.prs.length > 0 && (
-          <>
-            <Toggle open={open} onClick={() => setOpen(!open)}>{o.prs.length} pull request{o.prs.length > 1 ? 's' : ''}</Toggle>
-            {open && (
-              <div className="pf-prs">
-                {o.prs.map((p) => (
-                  <a key={p.url} className="pf-pr" href={p.url} target="_blank" rel="noopener noreferrer">
-                    {p.status === 'merged' ? <GitMerge size={13} className="merged" /> : <GitPullRequest size={13} className="open" />}
-                    <span>{p.title}</span>
-                    <span className="num">#{p.number}</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </>
+          <Toggle open={open} onClick={() => setOpen(!open)}>{o.prs.length} pull request{o.prs.length > 1 ? 's' : ''}</Toggle>
         )}
       </div>
+      <div className="pf-lib-end">
+        {o.prs.length > 0 && <span className="pf-badge"><GitMerge size={12} /> {m}/{o.prs.length} merged</span>}
+        <Ext href={o.link} label={`${o.title} on GitHub`}><ArrowUpRight size={16} /></Ext>
+      </div>
+      {open && (
+        <div className="pf-prs">
+          {o.prs.map((p) => (
+            <a key={p.url} className="pf-pr" href={p.url} target="_blank" rel="noopener noreferrer">
+              {p.status === 'merged' ? <GitMerge size={13} className="merged" /> : <GitPullRequest size={13} className="open" />}
+              <span>{p.title}</span>
+              <span className="num">#{p.number}</span>
+            </a>
+          ))}
+        </div>
+      )}
     </article>
   )
 }
@@ -194,30 +191,29 @@ function OpenSourceRow({ o }) {
 function ProjectRow({ p }) {
   const [open, setOpen] = useState(false)
   return (
-    <motion.article className="pf-row" {...fade}>
+    <article className={`pf-row${p.video ? ' film' : ''}`}>
       <div className="pf-tile">{p.logo ? <img src={p.logo} alt="" loading="lazy" /> : p.title[0]}</div>
       <div className="pf-main">
-        <div className="pf-top">
-          <h3>{p.title} <span className="co">· {p.subtitle}</span></h3>
-          <span className="pf-when">{p.year}</span>
-        </div>
+        <h3>{p.title}</h3>
+        <p className="pf-tagline">{p.subtitle}</p>
         <p className="pf-sub">{p.description}</p>
+        {p.video && <Chips items={p.tech} />}
         {p.details?.length > 0 && (
-          <>
-            <Toggle open={open} onClick={() => setOpen(!open)}>{open ? 'hide notes' : 'engineering notes'}</Toggle>
-            {open && <ul className="pf-list">{p.details.map((x) => <li key={x}>{x}</li>)}</ul>}
-          </>
+          <Toggle open={open} onClick={() => setOpen(!open)}>{open ? 'hide notes' : 'engineering notes'}</Toggle>
         )}
-        {p.video && (
-          <video className="pf-video" src={p.video} poster={p.video.replace('.mp4', '.jpg')} controls preload="none" playsInline aria-label={`${p.title} film`} />
-        )}
-        <div className="pf-foot">
-          <Chips items={p.tech} />
-          <Ext href={p.github} label="Source"><Github size={15} /></Ext>
-          <Ext href={p.demo} label="Live"><ArrowUpRight size={15} /></Ext>
-        </div>
       </div>
-    </motion.article>
+      <div className="pf-end">
+        <div className="pf-end-top">
+          <span>{p.year}</span>
+          <Ext href={p.github} label={`${p.title} source`}><Github size={14} /> Source</Ext>
+          <Ext href={p.demo} label={`${p.title} live`}><ArrowUpRight size={14} /> Live</Ext>
+        </div>
+        {p.video
+          ? <video className="pf-video" src={p.video} poster={p.video.replace('.mp4', '.jpg')} controls preload="none" playsInline aria-label={`${p.title} film`} />
+          : <Chips items={p.tech} />}
+      </div>
+      {open && <ul className="pf-list">{p.details.map((x) => <li key={x}>{x}</li>)}</ul>}
+    </article>
   )
 }
 
@@ -271,16 +267,18 @@ export default function PortfolioPage() {
 
         <header className="pf-hero">
           <figure className="pf-banner">
-            <figcaption>JWST · NIRCam · Carina Nebula · 7,600 ly</figcaption>
+            <figcaption>Carina Nebula by JWST NIRCam, 7,600 ly</figcaption>
           </figure>
           <div className="pf-head">
             <img className="pf-avatar" src="https://avatars.githubusercontent.com/u/134787772?v=4" alt="Prathamesh Fuke" width="92" height="92" />
-            <h1 className="pf-name">{d.name}</h1>
-            <p className="pf-role">{d.role}</p>
-            <div className="pf-meta">
-              <span><MapPin size={11} /> 18.52° N, 73.85° E · Pune</span>
-              <span><GraduationCap size={12} /> MMCOE, class of 2027</span>
-              <span><i className="pf-dot" /> signal open</span>
+            <div className="pf-id">
+              <h1 className="pf-name">{d.name}</h1>
+              <p className="pf-role">{d.role}</p>
+              <div className="pf-meta">
+                <span><MapPin size={11} /> Pune, 18.52° N 73.85° E</span>
+                <span><GraduationCap size={12} /> MMCOE, class of 2027</span>
+                <span><i className="pf-dot" /> signal open</span>
+              </div>
             </div>
             <div className="pf-links">
               <a className="pf-btn hi" href={d.cvLink} target="_blank" rel="noopener noreferrer"><FileText size={13} /> View CV</a>
@@ -292,15 +290,17 @@ export default function PortfolioPage() {
         </header>
 
         <Section i={0}>
-          <div className="pf-body">
-            <p>{d.personal.oneLiner}</p>
-            <p>{d.personal.bio}</p>
-          </div>
-          <div className="pf-stats">
-            <div><small>review time cut, prod RAG</small><b>95%</b></div>
-            <div><small>upstream libraries</small><b>{upstream.length}</b></div>
-            <div><small>CGPA · rank 1</small><b>{deg.cgpa}</b></div>
-            <div><small>patent filed</small><b>01</b></div>
+          <div className="pf-about">
+            <div className="pf-body">
+              <p>{d.personal.oneLiner}</p>
+              <p>{d.personal.bio}</p>
+            </div>
+            <div className="pf-stats">
+              <div><b>95%</b><small>review time cut, prod RAG</small></div>
+              <div><b>{upstream.length}</b><small>upstream libraries</small></div>
+              <div><b>{deg.cgpa}</b><small>CGPA, rank 1</small></div>
+              <div><b>01</b><small>patent filed</small></div>
+            </div>
           </div>
         </Section>
 
@@ -312,20 +312,18 @@ export default function PortfolioPage() {
           i={2}
           aside={<a className="pf-ico" href={L.github} target="_blank" rel="noopener noreferrer"><GitMerge size={12} />&nbsp;{upstream.length} libraries</a>}
         >
-          <div className="pf-cards">{d.openSource.map((o) => <OpenSourceRow key={o.title} o={o} />)}</div>
+          <div className="pf-rows">{d.openSource.map((o) => <OpenSourceRow key={o.title} o={o} />)}</div>
           {d.openSourceInReview?.length > 0 && (
             <div className="pf-review">
-              <div>
-                <div className="pf-top"><h3>In review</h3><span className="pf-when">{d.openSourceInReview.length} open</span></div>
-                <div className="pf-prs">
-                  {d.openSourceInReview.map((p) => (
-                    <a key={p.url} className="pf-pr" href={p.url} target="_blank" rel="noopener noreferrer">
-                      <GitPullRequest size={13} className="open" />
-                      <span>{p.title}</span>
-                      <span className="num">{p.repo.split('/')[1]}</span>
-                    </a>
-                  ))}
-                </div>
+              <div className="pf-review-top"><h3>In review</h3><span>{d.openSourceInReview.length} open</span></div>
+              <div className="pf-prs">
+                {d.openSourceInReview.map((p) => (
+                  <a key={p.url} className="pf-pr" href={p.url} target="_blank" rel="noopener noreferrer">
+                    <GitPullRequest size={13} className="open" />
+                    <span>{p.title}</span>
+                    <span className="num">{p.repo.split('/')[1]}</span>
+                  </a>
+                ))}
               </div>
             </div>
           )}
@@ -345,9 +343,9 @@ export default function PortfolioPage() {
         </Section>
 
         <Section i={4}>
-          <div className="pf-cards">
+          <div className="pf-rows">
             {Object.entries(d.skills).map(([k, v]) => (
-              <div key={k} className="pf-card"><span className="pf-label">{SKILL_LABELS[k] ?? k}</span><Chips items={v} /></div>
+              <div key={k} className="pf-kv"><h3>{SKILL_LABELS[k] ?? k}</h3><Chips items={v} /></div>
             ))}
           </div>
         </Section>
@@ -361,60 +359,54 @@ export default function PortfolioPage() {
                 <span className="pf-badge">rank 1, two years</span>
               </div>
               <div className="pf-main">
-                <div className="pf-top"><h3>{deg.name}</h3><span className="pf-when">{deg.year}</span></div>
+                <h3>{deg.name}</h3>
+                <p className="pf-tagline">{deg.year}</p>
                 <p className="pf-sub">{deg.university}, {deg.affiliation}</p>
                 <p className="pf-sub">{deg.highlight}</p>
-                <div className="pf-sgpa" aria-label="SGPA by semester">
-                  {deg.semesters.map((s) => (
-                    <div key={s.sem} title={`Sem ${s.sem}: ${s.sgpa}`}>
-                      <small>{s.sgpa}</small>
-                      <i style={{ height: `${((s.sgpa - 8) / 2) * 48 + 6}px` }} />
-                      <small>{s.sem}</small>
-                    </div>
-                  ))}
-                </div>
+              </div>
+              <div className="pf-sgpa" role="group" aria-label="SGPA by semester">
+                {deg.semesters.map((s) => (
+                  <div key={s.sem} title={`Sem ${s.sem}: ${s.sgpa}`}>
+                    <small>{s.sgpa}</small>
+                    <i style={{ height: `${((s.sgpa - 8) / 2) * 72 + 8}px` }} />
+                    <small>{s.sem}</small>
+                  </div>
+                ))}
               </div>
             </article>
             {d.education.secondary.map((s) => (
-              <motion.article key={s.name} className="pf-row" {...fade}>
-                <div className="pf-main">
-                  <div className="pf-top"><h3>{s.name}</h3><span className="pf-when">{s.year}</span></div>
-                  <p className="pf-sub">{s.institution} · {s.score}</p>
-                </div>
-              </motion.article>
+              <article key={s.name} className="pf-rec">
+                <span>{s.year}</span>
+                <h3>{s.name}</h3>
+                <p className="pf-sub">{s.institution}, {s.score}</p>
+              </article>
             ))}
           </div>
         </Section>
 
         <Section i={6} aside={`${certs.length} certifications`}>
-          <div className="pf-cards">
+          <div className="pf-rows">
             {honors.map((a) => (
-              <div key={a.title} className="pf-card">
-                <span className="pf-label">{a.year}</span>
+              <article key={a.title} className="pf-rec">
+                <span>{a.year}</span>
                 <h3>{a.title}</h3>
                 <p className="pf-sub">{a.description}</p>
-              </div>
+              </article>
             ))}
-          </div>
-          <div className="pf-rows">
-            <div className="pf-row">
-              <div className="pf-main">
-                <div className="pf-prs" style={{ marginTop: 0 }}>
-                  {certs.map((c) => {
-                    const inner = <><BadgeCheck size={13} /><span>{c.title}</span><span className="num">{c.year}</span></>
-                    return c.verifyLink
-                      ? <a key={c.title} className="pf-pr" href={c.verifyLink} target="_blank" rel="noopener noreferrer">{inner}</a>
-                      : <div key={c.title} className="pf-pr">{inner}</div>
-                  })}
-                </div>
-              </div>
+            <div className="pf-certs">
+              {certs.map((c) => {
+                const inner = <><BadgeCheck size={14} /><span>{c.title}</span><span className="num">{c.year}</span></>
+                return c.verifyLink
+                  ? <a key={c.title} className="pf-pr" href={c.verifyLink} target="_blank" rel="noopener noreferrer">{inner}</a>
+                  : <div key={c.title} className="pf-pr">{inner}</div>
+              })}
             </div>
-            <div className="pf-kv"><span className="k">Interests</span><Chips items={d.interests} /></div>
+            <div className="pf-kv"><h3>Interests</h3><Chips items={d.interests} /></div>
           </div>
         </Section>
 
         <Section i={7} aside={d.contact.availability}>
-          <div className="pf-rows">
+          <div className="pf-channels">
             {channels.map(([k, v, href]) => (
               <a key={k} className="pf-tx" href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer">
                 <span className="k">{k}</span>
@@ -426,7 +418,7 @@ export default function PortfolioPage() {
           <footer className="pf-footer">
             Imagery from the NASA Image and Video Library: <a href="https://images.nasa.gov/details/carina_nebula" target="_blank" rel="noopener noreferrer">Cosmic Cliffs</a> (NASA, ESA, CSA, STScI) and <a href="https://images.nasa.gov/details/PIA26702" target="_blank" rel="noopener noreferrer">Webb dark matter map</a> (2026).
             <br />
-            <Link to="/">← back to the black hole</Link>
+            <Link to="/">Back to the black hole</Link>
           </footer>
         </Section>
       </main>

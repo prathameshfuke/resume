@@ -87,7 +87,7 @@ body {
   width: 100vw;
   min-height: 100vh;
   background-color: #000000;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
