@@ -188,7 +188,7 @@
 .pf-body p:first-child { color: var(--pf-fg); }
 .pf-body p:last-child { margin: 0; }
 .pf-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border-left: 1px solid var(--pf-line); background: var(--pf-line); }
-.pf-stats div { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 20px 24px; background: var(--pf-panel); }
+.pf-stats div { display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--pf-panel); }
 .pf-stats b { font-family: var(--font-heading); font-weight: 400; font-size: 40px; line-height: 1; font-variant-numeric: lining-nums; }
 .pf-stats small { font-family: var(--font-mono); font-size: 12px; line-height: 1.4; color: var(--pf-soft); }
 
@@ -225,7 +225,7 @@
 .pf-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--pf-line); background: var(--pf-bg); }
 
 .pf-kv { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 8px 24px; align-items: baseline; padding: 16px var(--pf-pad); }
-.pf-rec { display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.2fr); gap: 4px 24px; align-items: baseline; padding: 12px var(--pf-pad); }
+.pf-rec { display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 12px var(--pf-pad); }
 .pf-rec > span { font-family: var(--font-mono); font-size: 12px; color: var(--pf-soft); }
 .pf-rec .pf-sub { margin: 0; }
 .pf-lib, .pf-row, .pf-kv, .pf-rec { transition: background-color .2s; }
@@ -240,7 +240,7 @@
 .pf-prs .pf-pr:first-child { border-top: 0; }
 a.pf-pr:hover { color: var(--pf-fg); }
 .pf-pr span { min-width: 0; overflow-wrap: anywhere; }
-.pf-pr .num { margin-left: auto; font-family: var(--font-mono); font-size: 12px; white-space: nowrap; color: var(--pf-soft); }
+.pf-pr .num { flex: none; margin-left: auto; font-family: var(--font-mono); font-size: 12px; white-space: nowrap; color: var(--pf-soft); }
 .pf-pr svg { flex: none; }
 .merged { color: var(--pf-merged); }
 .open { color: var(--pf-live); }
@@ -285,6 +285,8 @@ a.pf-pr:hover { color: var(--pf-fg); }
   .pf-bar { margin: 0 -12px 12px; padding: 0 12px; }
   .pf-sec { margin-top: 16px; }
   .pf-banner { height: 180px; }
+  .pf-banner figcaption { top: 12px; bottom: auto; }
+  .pf-seg button { padding: 8px; }
   .pf-head { grid-template-columns: minmax(0, 1fr); }
   .pf-links { grid-area: auto; justify-content: flex-start; }
   .pf-name { font-size: 36px; }
