@@ -3,7 +3,15 @@
 //   node scripts/resume.mjs            -> writes build/resume/{resume,cv}.tex
 // CI compiles them with tectonic into public/{resume,cv}.pdf (.github/workflows/resume.yml).
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { resumeData as d } from '../src/data/resumeData.js'
+import { resumeData } from '../src/data/resumeData.js'
+
+// On the site but never in the PDFs: this company's role, and any mention of it in a project.
+const OFF_RESUME = 'Multiverz'
+const d = {
+    ...resumeData,
+    experience: resumeData.experience.filter((e) => e.company !== OFF_RESUME),
+    projects: resumeData.projects.map((p) => ({ ...p, description: p.description.replace(`Built at ${OFF_RESUME}. `, '') })),
+}
 
 const OUT = 'build/resume'
 // The projects on the resume, by title, so adding one to the site doesn't change it; the CV lists all.
