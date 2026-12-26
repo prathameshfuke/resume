@@ -8,8 +8,8 @@ Final-year B.E. student in Electronics and Telecommunication Engineering (Honour
 - Email: prathameshfuke@icloud.com
 - GitHub: https://github.com/prathameshfuke
 - LinkedIn: https://linkedin.com/in/prathamesh-fuke-094642282
-- CV (PDF): https://prathameshfukeresume.netlify.app/cv.pdf
-- Structured data (JSON): https://prathameshfukeresume.netlify.app/profile.json
+- CV (PDF): https://prathameshfuke.vercel.app/cv.pdf
+- Structured data (JSON): https://prathameshfuke.vercel.app/profile.json
 - Availability: Open to new opportunities and collaborations.
 
 ## Recruiter brief
@@ -180,7 +180,7 @@ Give it a radio recording and it tells you what is in it: modulation, symbol rat
 - Finds jamming, dropouts, spurs, carrier drift, I/Q imbalance, clipping and oscillator leakage, each with its frequency or time.
 - Recovers carrier, timing and phase, then the bits for BPSK, QPSK and GFSK.
 Tech: Python, PyTorch, NumPy, SciPy, FastAPI, React, TypeScript
-Video: https://prathameshfukeresume.netlify.app/videos/phasor.mp4
+Video: https://prathameshfuke.vercel.app/videos/phasor.mp4
 
 ### Airgap: Private AI Workbench for Confidential Engineering Work (2026)
 Reads scanned reports and drawings, checks them against your own procedures, and hands back Word, Excel, PowerPoint and Python files. Runs open-weight models on your own server, so nothing has to go to a cloud service.
@@ -190,7 +190,7 @@ Reads scanned reports and drawings, checks them against your own procedures, and
 - A router picks the best installed model for each request. Adding a model is one YAML entry.
 Tech: Python, FastAPI, React, Ollama, Qwen2.5, sqlite-vec, BM25, RapidOCR
 Source: https://github.com/prathameshfuke/airgap
-Video: https://prathameshfukeresume.netlify.app/videos/airgap.mp4
+Video: https://prathameshfuke.vercel.app/videos/airgap.mp4
 
 ### Quits: Split Bills with Friends (2026)
 Expense splitting for trips, homes and couples. Create a group, send one link, and friends add themselves. Repeat bills, receipt photos, budgets, group chat and UPI payments are all free.
@@ -200,7 +200,7 @@ Expense splitting for trips, homes and couples. Create a group, send one link, a
 - Each deploy first runs its tests against the real database, and stops if any check fails.
 Tech: JavaScript, PostgreSQL, Neon, Vercel, PWA
 Live: https://quits-zeta.vercel.app
-Video: https://prathameshfukeresume.netlify.app/videos/quits.mp4
+Video: https://prathameshfuke.vercel.app/videos/quits.mp4
 
 ### SideSlab: A Mac Notch for Developers (2026)
 A small black notch that slides out from any edge of the Mac's screen. It shows which Claude agents need you, which builds broke and what is next in your day, and doubles as a launcher, clipboard history and window manager.
@@ -210,7 +210,7 @@ A small black notch that slides out from any edge of the Mac's screen. It shows 
 - No account, server or tracking. Updates itself, and only to copies signed with the same key.
 Tech: Swift, SwiftUI, macOS, GitHub Actions
 Source: https://github.com/prathameshfuke/sideslab
-Video: https://prathameshfukeresume.netlify.app/videos/sideslab.mp4
+Video: https://prathameshfuke.vercel.app/videos/sideslab.mp4
 
 ### Lowgear: Start Small, Shift Up (2026)
 A harness for coding agents with long task lists. Every task starts on the smallest model that fits and shifts up only when it has to, and a separate grader checks each result before the next task starts.

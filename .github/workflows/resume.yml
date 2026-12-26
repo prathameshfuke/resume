@@ -1,5 +1,5 @@
 # Rebuilds public/resume.pdf and public/cv.pdf from src/data/resumeData.js whenever the site's
-# content changes, and commits them; Netlify then deploys the new PDFs with the site.
+# content changes, and commits them; Vercel then deploys the new PDFs with the site.
 name: resume
 on:
   push:

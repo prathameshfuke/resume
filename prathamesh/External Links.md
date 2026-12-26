@@ -14,7 +14,7 @@ External link hub for [[Prathamesh Fuke]].
 - LinkedIn: [prathamesh-fuke-094642282](https://www.linkedin.com/in/prathamesh-fuke-094642282)
 - GitHub: [prathameshfuke](https://github.com/prathameshfuke)
 - Codeforces: [shuracodes](https://codeforces.com/profile/shuracodes)
-- Portfolio: [prathameshfukeresume.netlify.app](https://prathameshfukeresume.netlify.app)
+- Portfolio: [prathameshfuke.vercel.app](https://prathameshfuke.vercel.app)
 
 ## Project Repositories
 

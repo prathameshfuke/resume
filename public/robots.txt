@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 
 # Plain-text profile for AI agents and LLM crawlers
-# https://prathameshfukeresume.netlify.app/llms.txt
+# https://prathameshfuke.vercel.app/llms.txt
 
-Sitemap: https://prathameshfukeresume.netlify.app/sitemap.xml
+Sitemap: https://prathameshfuke.vercel.app/sitemap.xml

@@ -12,7 +12,7 @@ email: prathameshfuke@icloud.com
 linkedin: "https://www.linkedin.com/in/prathamesh-fuke-094642282"
 github: "https://github.com/prathameshfuke"
 codeforces: "https://codeforces.com/profile/shuracodes"
-portfolio: "https://prathameshfukeresume.netlify.app"
+portfolio: "https://prathameshfuke.vercel.app"
 ---
 
 # Prathamesh Fuke
@@ -89,7 +89,7 @@ Through [[Seris Tech]], Prathamesh works on proactive healthcare systems and eld
 ## Links
 
 - [[External Links]]
-- Portfolio: [prathameshfukeresume.netlify.app](https://prathameshfukeresume.netlify.app)
+- Portfolio: [prathameshfuke.vercel.app](https://prathameshfuke.vercel.app)
 - LinkedIn: [prathamesh-fuke-094642282](https://www.linkedin.com/in/prathamesh-fuke-094642282)
 - GitHub: [prathameshfuke](https://github.com/prathameshfuke)
 - Codeforces: [shuracodes](https://codeforces.com/profile/shuracodes)

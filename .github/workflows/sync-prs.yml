@@ -1,5 +1,5 @@
 # Daily: pull merged and open upstream PRs from GitHub into src/data/openSourcePRs.json and commit if anything
-# changed. Netlify deploys the push; the CV workflow is started by hand because bot pushes don't trigger workflows.
+# changed. Vercel deploys the push; the CV workflow is started by hand because bot pushes don't trigger workflows.
 name: sync-prs
 on:
   schedule:

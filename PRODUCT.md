@@ -27,7 +27,7 @@ The portfolio is the proof layer for claims that would otherwise read as noise o
 
 ## Operating Context
 
-Visitors arrive from LinkedIn, GitHub, application portals, or cold email links. Most scan rapidly on desktop or mobile, evaluating across 20-30 candidate profiles per session. The site is deployed on Netlify at `prathameshfukeresume.netlify.app`. `src/data/resumeData.js` is the single source of truth for rendered portfolio content.
+Visitors arrive from LinkedIn, GitHub, application portals, or cold email links. Most scan rapidly on desktop or mobile, evaluating across 20-30 candidate profiles per session. The site is deployed on Netlify at `prathameshfuke.vercel.app`. `src/data/resumeData.js` is the single source of truth for rendered portfolio content.
 
 ## Capabilities and Constraints
 
@@ -43,7 +43,7 @@ Existing surface:
 - Name: Prathamesh Surendra Fuke
 - Handle: `shuracodes` (Codeforces), `prathameshfuke` (GitHub)
 - Headline: Full Stack Developer Intern at VenXR | AI/ML Engineer
-- Portfolio domain: `prathameshfukeresume.netlify.app`
+- Portfolio domain: `prathameshfuke.vercel.app`
 - Resume Link: `https://drive.google.com/file/d/1YUmV-TOoTW6kS7edxMDebwppdRjX0e8M/view?usp=sharing`
 
 Writing rules (binding):
