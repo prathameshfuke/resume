@@ -146,24 +146,17 @@
     },
     {
       "repo": "mesa/mesa-examples",
-      "number": 514,
-      "title": "Fix two crashes in pathogen_outbreak at slider values the app allows",
-      "url": "https://github.com/mesa/mesa-examples/pull/514",
-      "status": "open"
-    },
-    {
-      "repo": "mesa/mesa-examples",
       "number": 515,
       "title": "Pass the termites model's rng to Model instead of a fixed 42",
       "url": "https://github.com/mesa/mesa-examples/pull/515",
-      "status": "open"
+      "status": "merged"
     },
     {
       "repo": "mesa/mesa-examples",
       "number": 516,
       "title": "Use the model's parameter names in the Hotelling app",
       "url": "https://github.com/mesa/mesa-examples/pull/516",
-      "status": "open"
+      "status": "merged"
     },
     {
       "repo": "mesa/mesa-geo",
