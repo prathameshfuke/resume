@@ -293,6 +293,9 @@
 .merged { color: #b392f0; }
 .open { color: var(--live); }
 
+/* project films: nothing downloads until play */
+.pf-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border: 1px solid var(--line); background: #000; }
+
 /* filter */
 .pf-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
 .pf-seg button {

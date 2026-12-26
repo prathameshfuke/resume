@@ -59,7 +59,7 @@ ${list((d.openSourceInReview ?? []).map((p) => `${p.repo}: ${p.title}: ${p.url}`
 ${d.projects.map((p) => `### ${p.title}: ${p.subtitle} (${p.year})
 ${p.description}
 ${list(p.details)}
-Tech: ${p.tech.join(', ')}${p.github ? `\nSource: ${p.github}` : ''}${p.demo ? `\nLive: ${p.demo}` : ''}`).join('\n\n')}
+Tech: ${p.tech.join(', ')}${p.github ? `\nSource: ${p.github}` : ''}${p.demo ? `\nLive: ${p.demo}` : ''}${p.video ? `\nVideo: ${site}${p.video}` : ''}`).join('\n\n')}
 
 ## Skills
 

@@ -208,6 +208,9 @@ function ProjectRow({ p }) {
             {open && <ul className="pf-list">{p.details.map((x) => <li key={x}>{x}</li>)}</ul>}
           </>
         )}
+        {p.video && (
+          <video className="pf-video" src={p.video} poster={p.video.replace('.mp4', '.jpg')} controls preload="none" playsInline aria-label={`${p.title} film`} />
+        )}
         <div className="pf-foot">
           <Chips items={p.tech} />
           <Ext href={p.github} label="Source"><Github size={15} /></Ext>

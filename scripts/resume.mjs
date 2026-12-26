@@ -6,9 +6,8 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { resumeData as d } from '../src/data/resumeData.js'
 
 const OUT = 'build/resume'
-// The first N projects in resumeData order, skipping any already told under Experience; the CV lists all.
-const RESUME_PROJECTS = 4
-const inExperience = (p) => d.experience.some((e) => e.achievements?.some((a) => a.includes(`built ${p.title},`)))
+// The projects on the resume, by title, so adding one to the site doesn't change it; the CV lists all.
+const RESUME_PROJECTS = ['Smriti', 'nuace-db', 'ARGUS', 'AgeWell']
 
 // LaTeX-escape plain text. Applied to every string from the data file.
 export function esc(s = '') {
@@ -142,7 +141,7 @@ ${groups.map(([k, v]) => `     \\textbf{${esc(k)}}{: ${esc(v.join(', '))}}`).joi
 
 function projects(list, maxBullets, maxTech) {
     const rows = list.map((p) => {
-        const links = [p.demo && link(p.demo, 'Live'), p.github && link(p.github, 'GitHub')].filter(Boolean)
+        const links = [p.demo && link(p.demo, 'Live'), p.github && link(p.github, 'GitHub'), p.video && link(d.personal.links.portfolio + p.video, 'Video')].filter(Boolean)
         const right = links.length ? links.join(' $|$ ') : esc(p.year || '')
         return `      \\resumeProjectHeading
           {\\textbf{${esc(p.title)}} $|$ \\emph{${esc(p.tech.slice(0, maxTech).join(', '))}}}{${right}}
@@ -194,7 +193,7 @@ const doc = (body) => `${PREAMBLE}\n\\begin{document}\n\n${heading()}\n${body.jo
 export const resume = doc([
     experience((i) => (i < 2 ? 3 : i < 5 ? 2 : 1), (e) => e.company === 'IUCAA'),
     skills(),
-    projects(d.projects.filter((p) => !inExperience(p)).slice(0, RESUME_PROJECTS), 2, 6),
+    projects(d.projects.filter((p) => RESUME_PROJECTS.includes(p.title)), 2, 6),
     openSource(false),
     education(false),
     listSection('Achievements', awards),

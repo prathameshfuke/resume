@@ -119,6 +119,99 @@ export const resumeData = {
 
     projects: [
         {
+            title: 'Phasor',
+            logo: '/logos/phasor.svg',
+            subtitle: 'Blind RF Signal Analysis',
+            tags: ['AI/ML', 'Research'],
+            description: 'Give it a radio recording and it tells you what is in it: modulation, symbol rate, carrier, bandwidth, noise, faults and, for simple digital modulations, the bits. Reads .iq and .wav files and runs on a CPU.',
+            details: [
+                'Signal processing measures everything that has a unit. A neural network (1D ResNet and bidirectional GRU) only names the modulation, out of ten classes.',
+                'Named 235 of 240 synthetic test captures correctly between 0 and 20 dB SNR, and all 120 at 10 dB and above.',
+                'Finds jamming, dropouts, spurs, carrier drift, I/Q imbalance, clipping and oscillator leakage, each with its frequency or time.',
+                'Recovers carrier, timing and phase, then the bits for BPSK, QPSK and GFSK.'
+            ],
+            tech: ['Python', 'PyTorch', 'NumPy', 'SciPy', 'FastAPI', 'React', 'TypeScript'],
+            metrics: { accuracy: '235 of 240 captures' },
+            github: null,
+            demo: null,
+            video: '/videos/phasor.mp4',
+            year: '2026'
+        },
+        {
+            title: 'Airgap',
+            logo: '/logos/airgap.svg',
+            subtitle: 'Private AI Workbench for Confidential Engineering Work',
+            tags: ['AI/ML', 'Open Source'],
+            description: 'Reads scanned reports and drawings, checks them against your own procedures, and hands back Word, Excel, PowerPoint and Python files. Runs open-weight models on your own server, so nothing has to go to a cloud service.',
+            details: [
+                'The model finds readings and limits. Code confirms each number is printed in the source, then does every comparison.',
+                'Agent code runs in a sandbox with no network, and an HMAC-chained audit log records every step.',
+                'Hybrid search (sqlite-vec and BM25) cites the file, page and section behind each answer.',
+                'A router picks the best installed model for each request. Adding a model is one YAML entry.'
+            ],
+            tech: ['Python', 'FastAPI', 'React', 'Ollama', 'Qwen2.5', 'sqlite-vec', 'BM25', 'RapidOCR'],
+            metrics: {},
+            github: 'https://github.com/prathameshfuke/airgap',
+            demo: null,
+            video: '/videos/airgap.mp4',
+            year: '2026'
+        },
+        {
+            title: 'Quits',
+            logo: '/logos/quits.png',
+            subtitle: 'Split Bills with Friends',
+            tags: ['Web Dev'],
+            description: 'Expense splitting for trips, homes and couples. Create a group, send one link, and friends add themselves. Repeat bills, receipt photos, budgets, group chat and UPI payments are all free.',
+            details: [
+                'Debt simplification turns a web of who owes whom into a few direct payments.',
+                'All money is stored in whole minor units, so splits always add up exactly.',
+                'Every expense keeps its own exchange rate, so one group can mix currencies.',
+                'Each deploy first runs its tests against the real database, and stops if any check fails.'
+            ],
+            tech: ['JavaScript', 'PostgreSQL', 'Neon', 'Vercel', 'PWA'],
+            metrics: {},
+            github: null,
+            demo: 'https://quits-zeta.vercel.app',
+            video: '/videos/quits.mp4',
+            year: '2026'
+        },
+        {
+            title: 'SideSlab',
+            logo: '/logos/sideslab.png',
+            subtitle: 'A Mac Notch for Developers',
+            tags: ['Open Source'],
+            description: 'A small black notch that slides out from any edge of the Mac\'s screen. It shows which Claude agents need you, which builds broke and what is next in your day, and doubles as a launcher, clipboard history and window manager.',
+            details: [
+                'Allow or deny what a Claude Code agent wants to do, with the exact command in front of you.',
+                'Follows each GitHub push live, job by job, and alerts when a pull request needs review or has conflicts.',
+                'Native Swift and SwiftUI with no third-party packages. A few megabytes, about 30 MB of memory.',
+                'No account, server or tracking. Updates itself, and only to copies signed with the same key.'
+            ],
+            tech: ['Swift', 'SwiftUI', 'macOS', 'GitHub Actions'],
+            metrics: {},
+            github: 'https://github.com/prathameshfuke/sideslab',
+            demo: null,
+            year: '2026'
+        },
+        {
+            title: 'Lowgear',
+            logo: '/logos/lowgear.svg',
+            subtitle: 'Start Small, Shift Up',
+            tags: ['AI/ML', 'Open Source'],
+            description: 'A harness for coding agents with long task lists. Every task starts on the smallest model that fits and shifts up only when it has to, and a separate grader checks each result before the next task starts.',
+            details: [
+                'The grader scores each result from 1 to 5 on meeting the criteria, correctness and completeness. Every score has to reach 4.',
+                'Progress lives in a Markdown file, not in the chat, so a new session picks up where the last one stopped.',
+                'Blocks edits to protected tests, and stops an agent that repeats the same step 5 times in 10.',
+                'Works with Claude Code, with experimental support for Codex.'
+            ],
+            tech: ['Python', 'Claude Code', 'Codex', 'Hooks', 'Agent Skills'],
+            metrics: {},
+            github: 'https://github.com/prathameshfuke/lowgear',
+            demo: 'https://prathameshfuke.github.io/lowgear/',
+            year: '2026'
+        },
+        {
             title: 'Smriti',
             logo: '/logos/smriti.png',
             subtitle: 'Offline-First Companion for Dementia Care',
@@ -502,6 +595,14 @@ export const resumeData = {
             link: 'https://github.com/scikit-hep/particle',
             description: 'Corrected the antiparticle flag for two resonances.',
             details: 'Data fix.',
+        },
+        {
+            title: 'mendeleev',
+            repos: ['lmmentel/mendeleev'],
+            subtitle: 'Periodic table data in Python',
+            link: 'https://github.com/lmmentel/mendeleev',
+            description: 'interpolate_property now returns a plain float, and the ionic radii error message names the radius it was given.',
+            details: 'Bug fixes.',
         },
         {
             title: 'Accord Project',
