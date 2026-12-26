@@ -222,6 +222,17 @@ Tech: Python, Claude Code, Codex, Hooks, Agent Skills
 Source: https://github.com/prathameshfuke/lowgear
 Live: https://prathameshfuke.github.io/lowgear/
 
+### Laali: A Period Tracker Built for Two (2026)
+Period and cycle tracking that says how sure it is. Every prediction comes with a range, and a partner can be let in without ever seeing the logs or notes.
+- The prediction engine drops missed entries, favours recent cycles, and learns the luteal phase from temperature shifts when they are logged.
+- A cycle-length model trained on 1,665 cycles from 159 women refines the estimate, with an on-device model as the offline fallback.
+- Partners pair with a code and get a small snapshot: phase, cycle day, next expected period and what would help today.
+- Ask Laali answers cycle questions. Urgent symptoms, self-harm and medicine questions get fixed, safe replies and never reach the model.
+- Row Level Security on every table, a doctor report, CSV and JSON export, and an installable app that opens offline.
+Tech: React, TypeScript, Supabase, Clerk, Python, scikit-learn, Groq, PWA
+Source: https://github.com/prathameshfuke/laali
+Live: https://laalii.vercel.app
+
 ### Smriti: Offline-First Companion for Dementia Care (2026)
 Offline-first progressive web app for elderly dementia patients and their caregivers in North Eastern India (Smart India Hackathon problem SIH26003).
 - "Ask Smriti" companion grounded in each patient's Memory Bank, running on Groq with an OpenRouter fallback.

@@ -308,6 +308,37 @@
       "year": "2026"
     },
     {
+      "title": "Laali",
+      "logo": "/logos/laali.png",
+      "subtitle": "A Period Tracker Built for Two",
+      "tags": [
+        "AI/ML",
+        "Web Dev"
+      ],
+      "description": "Period and cycle tracking that says how sure it is. Every prediction comes with a range, and a partner can be let in without ever seeing the logs or notes.",
+      "details": [
+        "The prediction engine drops missed entries, favours recent cycles, and learns the luteal phase from temperature shifts when they are logged.",
+        "A cycle-length model trained on 1,665 cycles from 159 women refines the estimate, with an on-device model as the offline fallback.",
+        "Partners pair with a code and get a small snapshot: phase, cycle day, next expected period and what would help today.",
+        "Ask Laali answers cycle questions. Urgent symptoms, self-harm and medicine questions get fixed, safe replies and never reach the model.",
+        "Row Level Security on every table, a doctor report, CSV and JSON export, and an installable app that opens offline."
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Clerk",
+        "Python",
+        "scikit-learn",
+        "Groq",
+        "PWA"
+      ],
+      "metrics": {},
+      "github": "https://github.com/prathameshfuke/laali",
+      "demo": "https://laalii.vercel.app",
+      "year": "2026"
+    },
+    {
       "title": "Smriti",
       "logo": "/logos/smriti.png",
       "subtitle": "Offline-First Companion for Dementia Care",
