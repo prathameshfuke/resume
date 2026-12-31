@@ -366,7 +366,7 @@
       "number": 818,
       "title": "FIX: cum_beam_block_frac no longer raises for all-NaN beams",
       "url": "https://github.com/wradlib/wradlib/pull/818",
-      "status": "open"
+      "status": "merged"
     }
   ]
 }
